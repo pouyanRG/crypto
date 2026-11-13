@@ -1,0 +1,842 @@
+{
+  ".vscode/tasks.json": {
+    "mtime": 1793721489.0553234,
+    "seen": 1794077133.1493056,
+    "ast_hash": "922cd1a47146d7d0131d763f8ae4c17c",
+    "semantic_hash": "922cd1a47146d7d0131d763f8ae4c17c"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1493115,
+    "ast_hash": "bcb00e240634dd9448e57386fdff1902",
+    "semantic_hash": "bcb00e240634dd9448e57386fdff1902"
+  },
+  "next.config.mjs": {
+    "mtime": 1793902044.9580204,
+    "seen": 1794077133.1493137,
+    "ast_hash": "219a2aa7e5959f6842e18770a60c4026",
+    "semantic_hash": "219a2aa7e5959f6842e18770a60c4026"
+  },
+  "package.json": {
+    "mtime": 1790176557.1881933,
+    "seen": 1794077133.149315,
+    "ast_hash": "04c963990125db17cc43310ac08bb6b4",
+    "semantic_hash": "04c963990125db17cc43310ac08bb6b4"
+  },
+  "postcss.config.mjs": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1493163,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "src/app/api/coingecko/[...path]/route.ts": {
+    "mtime": 1793721489.1167684,
+    "seen": 1794077133.149317,
+    "ast_hash": "f203aa355cd9c95a8796a318f1857df2",
+    "semantic_hash": "f203aa355cd9c95a8796a318f1857df2"
+  },
+  "src/app/api/defillama/[dataset]/route.ts": {
+    "mtime": 1793636472.0927937,
+    "seen": 1794077133.1493182,
+    "ast_hash": "cfd5a64482a83f1efe7596c3ce15612d",
+    "semantic_hash": "cfd5a64482a83f1efe7596c3ce15612d"
+  },
+  "src/app/coin/[id]/page.jsx": {
+    "mtime": 1790378579.6284294,
+    "seen": 1794077133.149319,
+    "ast_hash": "d48b630b3c952cb911d4870a7064ad83",
+    "semantic_hash": "d48b630b3c952cb911d4870a7064ad83"
+  },
+  "src/app/compare/page.jsx": {
+    "mtime": 1790378966.7493029,
+    "seen": 1794077133.1493196,
+    "ast_hash": "0627d1781c0bcf4ae6569a29fac66969",
+    "semantic_hash": "0627d1781c0bcf4ae6569a29fac66969"
+  },
+  "src/app/discover/exchange/[id]/page.jsx": {
+    "mtime": 1793904866.1954508,
+    "seen": 1794077133.1493206,
+    "ast_hash": "99630ba5062d694b060c9235547f97e8",
+    "semantic_hash": "99630ba5062d694b060c9235547f97e8"
+  },
+  "src/app/discover/page.jsx": {
+    "mtime": 1793638017.7504854,
+    "seen": 1794077133.1493216,
+    "ast_hash": "6ec61a8b8f1405adfddcd8be441baa19",
+    "semantic_hash": "6ec61a8b8f1405adfddcd8be441baa19"
+  },
+  "src/app/layout.jsx": {
+    "mtime": 1793966804.149699,
+    "seen": 1794077133.1493225,
+    "ast_hash": "adf4720a4fb157604b33d9ab7556c95d",
+    "semantic_hash": "adf4720a4fb157604b33d9ab7556c95d"
+  },
+  "src/app/market/page.jsx": {
+    "mtime": 1791901823.9721694,
+    "seen": 1794077133.1493232,
+    "ast_hash": "a10a6492cd94612bb7f22e088fa5861b",
+    "semantic_hash": "a10a6492cd94612bb7f22e088fa5861b"
+  },
+  "src/app/page.jsx": {
+    "mtime": 1793721489.1282146,
+    "seen": 1794077133.1493237,
+    "ast_hash": "cc29254bfec57b2e82194eebbaf5c0f4",
+    "semantic_hash": "cc29254bfec57b2e82194eebbaf5c0f4"
+  },
+  "src/app/providers.tsx": {
+    "mtime": 1790264643.7018058,
+    "seen": 1794077133.1493251,
+    "ast_hash": "be43174fb6c1c55f99aeb68cd472b5ec",
+    "semantic_hash": "be43174fb6c1c55f99aeb68cd472b5ec"
+  },
+  "src/app/watchlist/page.jsx": {
+    "mtime": 1790378608.464628,
+    "seen": 1794077133.1493258,
+    "ast_hash": "befdfb81fbf5c4069a882e0cb05a6df4",
+    "semantic_hash": "befdfb81fbf5c4069a882e0cb05a6df4"
+  },
+  "src/components/coin/CoinChart.jsx": {
+    "mtime": 1793881776.4387476,
+    "seen": 1794077133.1493266,
+    "ast_hash": "0a1c0b78839be3a239cfeef138d92f37",
+    "semantic_hash": "0a1c0b78839be3a239cfeef138d92f37"
+  },
+  "src/components/coin/CoinDetailClient.jsx": {
+    "mtime": 1793721489.1345837,
+    "seen": 1794077133.1493275,
+    "ast_hash": "fa6c30544c6ec18d19cb5aab187776ce",
+    "semantic_hash": "fa6c30544c6ec18d19cb5aab187776ce"
+  },
+  "src/components/coin/CoinHeader.jsx": {
+    "mtime": 1793721489.1400025,
+    "seen": 1794077133.1493282,
+    "ast_hash": "a5c8f84575f134cc7c6568958ce2d325",
+    "semantic_hash": "a5c8f84575f134cc7c6568958ce2d325"
+  },
+  "src/components/coin/CoinStats.jsx": {
+    "mtime": 1793721489.1420157,
+    "seen": 1794077133.149329,
+    "ast_hash": "015bc50f8f9c9bd04952dd5e787c811f",
+    "semantic_hash": "015bc50f8f9c9bd04952dd5e787c811f"
+  },
+  "src/components/compare/CompareClient.jsx": {
+    "mtime": 1793790168.6192288,
+    "seen": 1794077133.14933,
+    "ast_hash": "cfd88dfd6e6a3a072e4bd56c329df26f",
+    "semantic_hash": "cfd88dfd6e6a3a072e4bd56c329df26f"
+  },
+  "src/components/compare/CompareNormalizedChart.jsx": {
+    "mtime": 1793881736.325107,
+    "seen": 1794077133.1493306,
+    "ast_hash": "2808925bd596bc49de60e4358621ddab",
+    "semantic_hash": "2808925bd596bc49de60e4358621ddab"
+  },
+  "src/components/discover/ChangeCell.jsx": {
+    "mtime": 1793902156.0672808,
+    "seen": 1794077133.149332,
+    "ast_hash": "09cba98e66ed954f7ad2d3310873af7c",
+    "semantic_hash": "09cba98e66ed954f7ad2d3310873af7c"
+  },
+  "src/components/discover/CountryFlag.jsx": {
+    "mtime": 1793902156.0672808,
+    "seen": 1794077133.1493328,
+    "ast_hash": "6748c781aebf183828d2e3cba7f97439",
+    "semantic_hash": "6748c781aebf183828d2e3cba7f97439"
+  },
+  "src/components/discover/DiscoverClient.jsx": {
+    "mtime": 1793921874.454782,
+    "seen": 1794077133.1493335,
+    "ast_hash": "07106e3238b5dfa55eae03ad3639c60d",
+    "semantic_hash": "07106e3238b5dfa55eae03ad3639c60d"
+  },
+  "src/components/discover/DiscoverStatCard.jsx": {
+    "mtime": 1793921696.4904525,
+    "seen": 1794077133.1493342,
+    "ast_hash": "16938f9d00ae5488aae1a5201ef51332",
+    "semantic_hash": "16938f9d00ae5488aae1a5201ef51332"
+  },
+  "src/components/discover/ExchangeCard.jsx": {
+    "mtime": 1793902156.1029093,
+    "seen": 1794077133.1493351,
+    "ast_hash": "566ad47a6972dd3f55c550dead80ba7f",
+    "semantic_hash": "566ad47a6972dd3f55c550dead80ba7f"
+  },
+  "src/components/discover/ExchangeDetailClient.jsx": {
+    "mtime": 1793902204.1970797,
+    "seen": 1794077133.1493359,
+    "ast_hash": "165a271034af04a749e4638b03c4970e",
+    "semantic_hash": "165a271034af04a749e4638b03c4970e"
+  },
+  "src/components/discover/ExchangeLogo.jsx": {
+    "mtime": 1793902156.070397,
+    "seen": 1794077133.1493366,
+    "ast_hash": "c50126e9b2f3a6157380258dd07b604e",
+    "semantic_hash": "c50126e9b2f3a6157380258dd07b604e"
+  },
+  "src/components/discover/ExchangeTable.jsx": {
+    "mtime": 1793902156.0970502,
+    "seen": 1794077133.1493373,
+    "ast_hash": "b58d0091ea6c4b2f18dcee52139e94ef",
+    "semantic_hash": "b58d0091ea6c4b2f18dcee52139e94ef"
+  },
+  "src/components/discover/TrustScoreBadge.jsx": {
+    "mtime": 1793902156.058583,
+    "seen": 1794077133.149338,
+    "ast_hash": "4765daa84cc387f67633a16af18e6298",
+    "semantic_hash": "4765daa84cc387f67633a16af18e6298"
+  },
+  "src/components/layout/DashboardActionsMenu.jsx": {
+    "mtime": 1793724181.3201025,
+    "seen": 1794077133.1493392,
+    "ast_hash": "e3109e3b5a824dfbaafb80f730f9402e",
+    "semantic_hash": "e3109e3b5a824dfbaafb80f730f9402e"
+  },
+  "src/components/layout/DashboardContent.jsx": {
+    "mtime": 1793733188.420957,
+    "seen": 1794077133.14934,
+    "ast_hash": "255cd8c1b1d93eb04da3f74289de2a40",
+    "semantic_hash": "255cd8c1b1d93eb04da3f74289de2a40"
+  },
+  "src/components/layout/DataSourceStatus.jsx": {
+    "mtime": 1793721489.1845906,
+    "seen": 1794077133.1493406,
+    "ast_hash": "c3078e808ef4387233e4e00089ef83df",
+    "semantic_hash": "c3078e808ef4387233e4e00089ef83df"
+  },
+  "src/components/layout/Footer.jsx": {
+    "mtime": 1793638017.7733908,
+    "seen": 1794077133.1493413,
+    "ast_hash": "e81bac57de944d27320ac73c0027cdea",
+    "semantic_hash": "e81bac57de944d27320ac73c0027cdea"
+  },
+  "src/components/layout/Header.jsx": {
+    "mtime": 1793790799.852847,
+    "seen": 1794077133.1493425,
+    "ast_hash": "855ff4705bc2f24945638e49d4fd060c",
+    "semantic_hash": "855ff4705bc2f24945638e49d4fd060c"
+  },
+  "src/components/layout/LiveDataSourceStatus.jsx": {
+    "mtime": 1793721489.190384,
+    "seen": 1794077133.1493433,
+    "ast_hash": "e685d49dda738f2e78ead092f8a58d86",
+    "semantic_hash": "e685d49dda738f2e78ead092f8a58d86"
+  },
+  "src/components/layout/MarketHero.jsx": {
+    "mtime": 1793791406.1063938,
+    "seen": 1794077133.149344,
+    "ast_hash": "5eabf72f8f48764b988ce60af73e5f08",
+    "semantic_hash": "5eabf72f8f48764b988ce60af73e5f08"
+  },
+  "src/components/layout/MobileTabBar.jsx": {
+    "mtime": 1793721489.192407,
+    "seen": 1794077133.149345,
+    "ast_hash": "4751118f3473d3084bae309c519f4ed7",
+    "semantic_hash": "4751118f3473d3084bae309c519f4ed7"
+  },
+  "src/components/layout/Nav.jsx": {
+    "mtime": 1793721489.1964343,
+    "seen": 1794077133.1493456,
+    "ast_hash": "29ede36d32477f9e8152a49a079f9abe",
+    "semantic_hash": "29ede36d32477f9e8152a49a079f9abe"
+  },
+  "src/components/layout/NavIcon.jsx": {
+    "mtime": 1793902044.9008372,
+    "seen": 1794077133.1493466,
+    "ast_hash": "57ed880a0825fda1ffbde0a1e674809e",
+    "semantic_hash": "57ed880a0825fda1ffbde0a1e674809e"
+  },
+  "src/components/layout/ThemeSwitcher.jsx": {
+    "mtime": 1793722644.2828429,
+    "seen": 1794077133.1493473,
+    "ast_hash": "52f5cf8a90b3e20ded03e5688648a87c",
+    "semantic_hash": "52f5cf8a90b3e20ded03e5688648a87c"
+  },
+  "src/components/layout/layout.test.tsx": {
+    "mtime": 1793724211.796376,
+    "seen": 1794077133.149348,
+    "ast_hash": "58cfea8f6402ae85ec60c0a8f19dc8e9",
+    "semantic_hash": "58cfea8f6402ae85ec60c0a8f19dc8e9"
+  },
+  "src/components/layout/navLinks.js": {
+    "mtime": 1793721489.2053976,
+    "seen": 1794077133.1493495,
+    "ast_hash": "76a2b8e40f457a5e1574520034f649b2",
+    "semantic_hash": "76a2b8e40f457a5e1574520034f649b2"
+  },
+  "src/components/market/FlashPrice.jsx": {
+    "mtime": 1791901850.6229305,
+    "seen": 1794077133.1493504,
+    "ast_hash": "3fb257fc4b4daf323a0d7ee8d47bcd4e",
+    "semantic_hash": "3fb257fc4b4daf323a0d7ee8d47bcd4e"
+  },
+  "src/components/market/MarketClient.jsx": {
+    "mtime": 1793922172.970492,
+    "seen": 1794077133.1493511,
+    "ast_hash": "7f80e5bae456778c0e8ca10f38c4e17c",
+    "semantic_hash": "7f80e5bae456778c0e8ca10f38c4e17c"
+  },
+  "src/components/market/MarketRow.jsx": {
+    "mtime": 1793721489.2103772,
+    "seen": 1794077133.1493516,
+    "ast_hash": "9443d09cfcf9b2134932ee34f881a6c8",
+    "semantic_hash": "9443d09cfcf9b2134932ee34f881a6c8"
+  },
+  "src/components/market/MarketRowCard.jsx": {
+    "mtime": 1793721489.2131755,
+    "seen": 1794077133.1493528,
+    "ast_hash": "6d2b7962dc3dc82af8e915ba19d0981a",
+    "semantic_hash": "6d2b7962dc3dc82af8e915ba19d0981a"
+  },
+  "src/components/market/MarketTable.jsx": {
+    "mtime": 1793740080.3279934,
+    "seen": 1794077133.1493535,
+    "ast_hash": "dacc4e31f9b1f83ef72e86ce4f4a4003",
+    "semantic_hash": "dacc4e31f9b1f83ef72e86ce4f4a4003"
+  },
+  "src/components/market/SearchBar.jsx": {
+    "mtime": 1793922320.1796355,
+    "seen": 1794077133.1493542,
+    "ast_hash": "012bb308b29d7d60ed23639fcbc53845",
+    "semantic_hash": "012bb308b29d7d60ed23639fcbc53845"
+  },
+  "src/components/market/Sparkline.jsx": {
+    "mtime": 1790594904.140376,
+    "seen": 1794077133.149355,
+    "ast_hash": "b633a853a848fba78c0fb6cc2a48e7a4",
+    "semantic_hash": "b633a853a848fba78c0fb6cc2a48e7a4"
+  },
+  "src/components/market/TabsBar.jsx": {
+    "mtime": 1793739848.061232,
+    "seen": 1794077133.149356,
+    "ast_hash": "a2d3fb3efe7846e48943e1f4c8e69559",
+    "semantic_hash": "a2d3fb3efe7846e48943e1f4c8e69559"
+  },
+  "src/components/ui/Badge.jsx": {
+    "mtime": 1793908318.2698038,
+    "seen": 1794077133.1493566,
+    "ast_hash": "2188596f8c8f21c85bef1a632b19a156",
+    "semantic_hash": "2188596f8c8f21c85bef1a632b19a156"
+  },
+  "src/components/ui/Button.jsx": {
+    "mtime": 1793721489.2429564,
+    "seen": 1794077133.1493573,
+    "ast_hash": "d0c7bd15b284a48b7a3d9be74b7e3be8",
+    "semantic_hash": "d0c7bd15b284a48b7a3d9be74b7e3be8"
+  },
+  "src/components/ui/Card.jsx": {
+    "mtime": 1790379612.6209192,
+    "seen": 1794077133.149358,
+    "ast_hash": "1f9f7a741feff77805a0d78c499c0e2b",
+    "semantic_hash": "1f9f7a741feff77805a0d78c499c0e2b"
+  },
+  "src/components/ui/ConfirmDialog.jsx": {
+    "mtime": 1791993496.2107403,
+    "seen": 1794077133.1493587,
+    "ast_hash": "56a36ad852366b6e0cc8b017c88cdb36",
+    "semantic_hash": "56a36ad852366b6e0cc8b017c88cdb36"
+  },
+  "src/components/ui/EmptyState.jsx": {
+    "mtime": 1790236073.3544095,
+    "seen": 1794077133.1493597,
+    "ast_hash": "59af2a719948c1e6ed4803657eec6c1b",
+    "semantic_hash": "59af2a719948c1e6ed4803657eec6c1b"
+  },
+  "src/components/ui/ErrorState.jsx": {
+    "mtime": 1790379614.424868,
+    "seen": 1794077133.1493607,
+    "ast_hash": "c832babd8e4f36c90e702e6400e5e3ed",
+    "semantic_hash": "c832babd8e4f36c90e702e6400e5e3ed"
+  },
+  "src/components/ui/Input.jsx": {
+    "mtime": 1793721489.2449656,
+    "seen": 1794077133.1493614,
+    "ast_hash": "b8fde61be6b8a57bbcfebeeee8dd80c9",
+    "semantic_hash": "b8fde61be6b8a57bbcfebeeee8dd80c9"
+  },
+  "src/components/ui/Select.jsx": {
+    "mtime": 1793926442.2598698,
+    "seen": 1794077133.149362,
+    "ast_hash": "ff039092128809907775eed9376976e8",
+    "semantic_hash": "ff039092128809907775eed9376976e8"
+  },
+  "src/components/ui/Skeleton.jsx": {
+    "mtime": 1790236220.2954795,
+    "seen": 1794077133.1493633,
+    "ast_hash": "701223f2ee2603cb5e0c754607c713c3",
+    "semantic_hash": "701223f2ee2603cb5e0c754607c713c3"
+  },
+  "src/components/ui/Table.jsx": {
+    "mtime": 1790377688.9680681,
+    "seen": 1794077133.149364,
+    "ast_hash": "e1426fa534eb25d3f1b75fd22a6e6b67",
+    "semantic_hash": "e1426fa534eb25d3f1b75fd22a6e6b67"
+  },
+  "src/components/ui/Tabs.jsx": {
+    "mtime": 1793902092.3275492,
+    "seen": 1794077133.1493645,
+    "ast_hash": "c669eda8f89a9982b3792b88ecfa4b49",
+    "semantic_hash": "c669eda8f89a9982b3792b88ecfa4b49"
+  },
+  "src/components/ui/ui.test.tsx": {
+    "mtime": 1793926445.0813777,
+    "seen": 1794077133.1493654,
+    "ast_hash": "e797b5f0f39a4faf0a64318e720ca4fe",
+    "semantic_hash": "e797b5f0f39a4faf0a64318e720ca4fe"
+  },
+  "src/components/watchlist/WatchlistClient.jsx": {
+    "mtime": 1790594904.2208927,
+    "seen": 1794077133.149366,
+    "ast_hash": "b03319a5f91bf4c3b8c8c40e4c1630b9",
+    "semantic_hash": "b03319a5f91bf4c3b8c8c40e4c1630b9"
+  },
+  "src/components/widgets/LineChartWidget.jsx": {
+    "mtime": 1793881846.8434165,
+    "seen": 1794077133.1493669,
+    "ast_hash": "f56a0f0038fc4038d2704babe6722d30",
+    "semantic_hash": "f56a0f0038fc4038d2704babe6722d30"
+  },
+  "src/components/widgets/MiniAreaChart.jsx": {
+    "mtime": 1793881749.146386,
+    "seen": 1794077133.1493678,
+    "ast_hash": "7b76d4cf556851ff176f5c157f4de655",
+    "semantic_hash": "7b76d4cf556851ff176f5c157f4de655"
+  },
+  "src/components/widgets/MiniAreaChart.test.tsx": {
+    "mtime": 1790375715.296059,
+    "seen": 1794077133.1493685,
+    "ast_hash": "d5277deb7bc70b9b981425166c051051",
+    "semantic_hash": "d5277deb7bc70b9b981425166c051051"
+  },
+  "src/components/widgets/PieChartWidget.jsx": {
+    "mtime": 1793881810.072342,
+    "seen": 1794077133.1493692,
+    "ast_hash": "b74f5132dc10f35aaeb040414516f021",
+    "semantic_hash": "b74f5132dc10f35aaeb040414516f021"
+  },
+  "src/components/widgets/StatCard.jsx": {
+    "mtime": 1790379614.6779575,
+    "seen": 1794077133.1493702,
+    "ast_hash": "de8d35146aef470220e5637d5f586022",
+    "semantic_hash": "de8d35146aef470220e5637d5f586022"
+  },
+  "src/components/widgets/TopMoversWidget.jsx": {
+    "mtime": 1790236220.3833337,
+    "seen": 1794077133.149371,
+    "ast_hash": "d69838d47c4b9f8b3ac65c8a5513c4e1",
+    "semantic_hash": "d69838d47c4b9f8b3ac65c8a5513c4e1"
+  },
+  "src/lib/api.test.ts": {
+    "mtime": 1793901993.297666,
+    "seen": 1794077133.1493716,
+    "ast_hash": "fe3eea3d5460c8dc5c44cee95d2c81ef",
+    "semantic_hash": "fe3eea3d5460c8dc5c44cee95d2c81ef"
+  },
+  "src/lib/api.ts": {
+    "mtime": 1793904866.1755323,
+    "seen": 1794077133.1493723,
+    "ast_hash": "c5fec9ea063d20b9c2dca05778b783e4",
+    "semantic_hash": "c5fec9ea063d20b9c2dca05778b783e4"
+  },
+  "src/lib/coinAssets.js": {
+    "mtime": 1791904941.7732282,
+    "seen": 1794077133.1493733,
+    "ast_hash": "43a4fd69448c51b26f8d0653db0addb5",
+    "semantic_hash": "43a4fd69448c51b26f8d0653db0addb5"
+  },
+  "src/lib/compare.test.ts": {
+    "mtime": 1793721489.2583277,
+    "seen": 1794077133.149374,
+    "ast_hash": "c785e6e219eee0257af38dd9b1aebf4a",
+    "semantic_hash": "c785e6e219eee0257af38dd9b1aebf4a"
+  },
+  "src/lib/compare.ts": {
+    "mtime": 1793721489.2604833,
+    "seen": 1794077133.1493747,
+    "ast_hash": "cf0f01a8a102f5d0bb55c13e4451cf1d",
+    "semantic_hash": "cf0f01a8a102f5d0bb55c13e4451cf1d"
+  },
+  "src/lib/exchanges.test.ts": {
+    "mtime": 1793904866.1578522,
+    "seen": 1794077133.1493754,
+    "ast_hash": "5a271df6adfc12513c1e991d2e52876e",
+    "semantic_hash": "5a271df6adfc12513c1e991d2e52876e"
+  },
+  "src/lib/exchanges.ts": {
+    "mtime": 1793902044.9600372,
+    "seen": 1794077133.1493766,
+    "ast_hash": "9bc81edda92046f62cfd75bc2b5fe03b",
+    "semantic_hash": "9bc81edda92046f62cfd75bc2b5fe03b"
+  },
+  "src/lib/formatters.test.ts": {
+    "mtime": 1793904866.1572273,
+    "seen": 1794077133.1493773,
+    "ast_hash": "c0756762e0e024fe543ff667d20b015f",
+    "semantic_hash": "c0756762e0e024fe543ff667d20b015f"
+  },
+  "src/lib/formatters.ts": {
+    "mtime": 1793902044.919474,
+    "seen": 1794077133.149378,
+    "ast_hash": "4b85777d754fffafa1fddd7abfc65126",
+    "semantic_hash": "4b85777d754fffafa1fddd7abfc65126"
+  },
+  "src/lib/hooks/useCoinChart.js": {
+    "mtime": 1790176074.1550124,
+    "seen": 1794077133.1493788,
+    "ast_hash": "e722c7cdfbe52de661368c596c9c9a1f",
+    "semantic_hash": "e722c7cdfbe52de661368c596c9c9a1f"
+  },
+  "src/lib/hooks/useCoinDetail.js": {
+    "mtime": 1790176074.1550124,
+    "seen": 1794077133.1493797,
+    "ast_hash": "bbf6e964767b28f7744bae4c2e5350b0",
+    "semantic_hash": "bbf6e964767b28f7744bae4c2e5350b0"
+  },
+  "src/lib/hooks/useCoinSearch.js": {
+    "mtime": 1790442102.2893074,
+    "seen": 1794077133.1493807,
+    "ast_hash": "0381e4b59dba340d904b132cc5fac9dc",
+    "semantic_hash": "0381e4b59dba340d904b132cc5fac9dc"
+  },
+  "src/lib/hooks/useCoinVolume.js": {
+    "mtime": 1790265856.29029,
+    "seen": 1794077133.1493814,
+    "ast_hash": "96acbc588169f44475a716c1ddafc1b1",
+    "semantic_hash": "96acbc588169f44475a716c1ddafc1b1"
+  },
+  "src/lib/hooks/useCoinsMarket.js": {
+    "mtime": 1793636631.3887565,
+    "seen": 1794077133.149382,
+    "ast_hash": "8396306a97aa0dca322705b2aa4d2240",
+    "semantic_hash": "8396306a97aa0dca322705b2aa4d2240"
+  },
+  "src/lib/hooks/useDefiData.js": {
+    "mtime": 1793636366.716042,
+    "seen": 1794077133.1493828,
+    "ast_hash": "967ea117a64e99933e2a339469fc1867",
+    "semantic_hash": "967ea117a64e99933e2a339469fc1867"
+  },
+  "src/lib/hooks/useExchangeDetail.js": {
+    "mtime": 1793902092.3359725,
+    "seen": 1794077133.1493878,
+    "ast_hash": "02b916a71b4b07d63b88eaf22816814a",
+    "semantic_hash": "02b916a71b4b07d63b88eaf22816814a"
+  },
+  "src/lib/hooks/useExchangeVolumeChart.js": {
+    "mtime": 1793902092.3730931,
+    "seen": 1794077133.1493886,
+    "ast_hash": "a62f85f6508ab64d800b4a4896dc18f9",
+    "semantic_hash": "a62f85f6508ab64d800b4a4896dc18f9"
+  },
+  "src/lib/hooks/useExchangeVolumeCharts.js": {
+    "mtime": 1793902092.3622823,
+    "seen": 1794077133.1493895,
+    "ast_hash": "f552cfad2fdf9e3c43713e9f95c78fc1",
+    "semantic_hash": "f552cfad2fdf9e3c43713e9f95c78fc1"
+  },
+  "src/lib/hooks/useExchanges.js": {
+    "mtime": 1793635789.1128411,
+    "seen": 1794077133.1493902,
+    "ast_hash": "724c636531ff13f8ebf45b0c45cd8fd7",
+    "semantic_hash": "724c636531ff13f8ebf45b0c45cd8fd7"
+  },
+  "src/lib/hooks/useTrendingCoins.js": {
+    "mtime": 1793635789.1305697,
+    "seen": 1794077133.1493912,
+    "ast_hash": "34711348c46a92f4587299b28a7da8b2",
+    "semantic_hash": "34711348c46a92f4587299b28a7da8b2"
+  },
+  "src/lib/marketFreshness.js": {
+    "mtime": 1793721489.2624984,
+    "seen": 1794077133.149392,
+    "ast_hash": "8688b1d9ad9fd9b7b9ce9a045b11b9e5",
+    "semantic_hash": "8688b1d9ad9fd9b7b9ce9a045b11b9e5"
+  },
+  "src/lib/marketFreshness.test.ts": {
+    "mtime": 1793721489.2624984,
+    "seen": 1794077133.1493926,
+    "ast_hash": "c1108b2721eb306c1f0bfe89fa2eb290",
+    "semantic_hash": "c1108b2721eb306c1f0bfe89fa2eb290"
+  },
+  "src/lib/screener.test.ts": {
+    "mtime": 1793636491.5671105,
+    "seen": 1794077133.1493933,
+    "ast_hash": "f59ed284c5847205efa9c81e8f600187",
+    "semantic_hash": "f59ed284c5847205efa9c81e8f600187"
+  },
+  "src/lib/screener.ts": {
+    "mtime": 1793636472.1090715,
+    "seen": 1794077133.1493943,
+    "ast_hash": "6b7d66d0a9b29d7656ec07036a78dd3b",
+    "semantic_hash": "6b7d66d0a9b29d7656ec07036a78dd3b"
+  },
+  "src/lib/storage.ts": {
+    "mtime": 1793721489.264254,
+    "seen": 1794077133.1493952,
+    "ast_hash": "71f48e4cd510b3f705f27b10d963d2f8",
+    "semantic_hash": "71f48e4cd510b3f705f27b10d963d2f8"
+  },
+  "src/lib/store/useAppStore.test.ts": {
+    "mtime": 1793721489.2668734,
+    "seen": 1794077133.1493957,
+    "ast_hash": "d38b12969128b120ae01cc2c45aa9294",
+    "semantic_hash": "d38b12969128b120ae01cc2c45aa9294"
+  },
+  "src/lib/store/useAppStore.ts": {
+    "mtime": 1793721489.2687817,
+    "seen": 1794077133.1493964,
+    "ast_hash": "e1a4b26b742fb5ea5ffd8f87f4e14faf",
+    "semantic_hash": "e1a4b26b742fb5ea5ffd8f87f4e14faf"
+  },
+  "src/lib/types.ts": {
+    "mtime": 1793902044.919474,
+    "seen": 1794077133.1493976,
+    "ast_hash": "a42b83a45128b399762de4887d176158",
+    "semantic_hash": "a42b83a45128b399762de4887d176158"
+  },
+  "tsconfig.json": {
+    "mtime": 1790173731.161722,
+    "seen": 1794077133.1493983,
+    "ast_hash": "489d62ba401f3132ffab8f9a36d665f4",
+    "semantic_hash": "489d62ba401f3132ffab8f9a36d665f4"
+  },
+  "vitest.config.mts": {
+    "mtime": 1790174050.620656,
+    "seen": 1794077133.149399,
+    "ast_hash": "1965a063c12095d809730d4a62668851",
+    "semantic_hash": "1965a063c12095d809730d4a62668851"
+  },
+  "vitest.setup.ts": {
+    "mtime": 1790173904.1014788,
+    "seen": 1794077133.1493998,
+    "ast_hash": "c423067709b0f04af885a0332dacd6b7",
+    "semantic_hash": "c423067709b0f04af885a0332dacd6b7"
+  },
+  ".github/copilot-instructions.md": {
+    "mtime": 1794075431.1449368,
+    "seen": 1794077133.1494005,
+    "ast_hash": "ec2dc0dc7bef63488889f34de2f5584d",
+    "semantic_hash": "ec2dc0dc7bef63488889f34de2f5584d"
+  },
+  "02-reliability-and-user-rights-audit.md": {
+    "mtime": 1793721489.0969622,
+    "seen": 1794077133.1494014,
+    "ast_hash": "0795a322b7d4f368b2b3f9d93ce6dfae",
+    "semantic_hash": "0795a322b7d4f368b2b3f9d93ce6dfae"
+  },
+  "03-safe-release-pipeline-audit.md": {
+    "mtime": 1793721489.0989723,
+    "seen": 1794077133.1494021,
+    "ast_hash": "6aaf4e35da120d5114ef9b23591d46d6",
+    "semantic_hash": "6aaf4e35da120d5114ef9b23591d46d6"
+  },
+  "04-fix-critical-issues.md": {
+    "mtime": 1793721489.1067028,
+    "seen": 1794077133.149403,
+    "ast_hash": "87afb85be068f4f25b8aa65181ba0fc9",
+    "semantic_hash": "87afb85be068f4f25b8aa65181ba0fc9"
+  },
+  "AGENTS.md": {
+    "mtime": 1790087375.0,
+    "seen": 1794077133.1494038,
+    "ast_hash": "01e8142356e15c3404e0d84c48187cd0",
+    "semantic_hash": "01e8142356e15c3404e0d84c48187cd0"
+  },
+  "CLAUDE.md": {
+    "mtime": 1790087375.0,
+    "seen": 1794077133.1494048,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": "5c27369b226fcf2be8a6cfe52224e767"
+  },
+  "README.md": {
+    "mtime": 1793639164.0592856,
+    "seen": 1794077133.1494055,
+    "ast_hash": "e6a9b469fdb1a5dee509fb23c229af8d",
+    "semantic_hash": "e6a9b469fdb1a5dee509fb23c229af8d"
+  },
+  "enterprise_ui_roadmap_4721801f.plan.md": {
+    "mtime": 1793721489.112743,
+    "seen": 1794077133.1494062,
+    "ast_hash": "18bd80cd0e757721a18fe1cd917faea5",
+    "semantic_hash": "18bd80cd0e757721a18fe1cd917faea5"
+  },
+  "public/text.txt": {
+    "mtime": 1790512491.9592855,
+    "seen": 1794077133.149407,
+    "ast_hash": "e1ccc40f6113a31fda333a30a0ffb012",
+    "semantic_hash": "e1ccc40f6113a31fda333a30a0ffb012"
+  },
+  "img/Badge_Dai.webp": {
+    "mtime": 1790241433.4993875,
+    "seen": 1794077133.149408,
+    "ast_hash": "d58bd2d54303b2196c7f4687bed7c3f4",
+    "semantic_hash": "d58bd2d54303b2196c7f4687bed7c3f4"
+  },
+  "img/Brandmark-Yellow_(1).webp": {
+    "mtime": 1790237623.239166,
+    "seen": 1794077133.149409,
+    "ast_hash": "d4b03a2ff829ae541b0f8c5d95fd7136",
+    "semantic_hash": "d4b03a2ff829ae541b0f8c5d95fd7136"
+  },
+  "img/Curve.webp": {
+    "mtime": 1790241551.1846445,
+    "seen": 1794077133.1494098,
+    "ast_hash": "097dbe022cc8f5749ed69d618c8027a0",
+    "semantic_hash": "097dbe022cc8f5749ed69d618c8027a0"
+  },
+  "img/Gram_Circular_Badge.webp": {
+    "mtime": 1790241444.1797676,
+    "seen": 1794077133.1494105,
+    "ast_hash": "7e353566c30323bcae256380425688f5",
+    "semantic_hash": "7e353566c30323bcae256380425688f5"
+  },
+  "img/Internet_Computer_logo.webp": {
+    "mtime": 1790237608.5564477,
+    "seen": 1794077133.1494114,
+    "ast_hash": "35fa6507c0fd5c8047ce26cffc88f86a",
+    "semantic_hash": "35fa6507c0fd5c8047ce26cffc88f86a"
+  },
+  "img/PYUSD_Token_Logo_2x.webp": {
+    "mtime": 1790237581.069921,
+    "seen": 1794077133.1494122,
+    "ast_hash": "83e68c5a1a5ce3891e20fe79ce189e55",
+    "semantic_hash": "83e68c5a1a5ce3891e20fe79ce189e55"
+  },
+  "img/RLUSD_200x200_(1).webp": {
+    "mtime": 1790241469.3455255,
+    "seen": 1794077133.1494129,
+    "ast_hash": "ab21a4a4e744a49f258ecc3ed9b11aa6",
+    "semantic_hash": "ab21a4a4e744a49f258ecc3ed9b11aa6"
+  },
+  "img/Tether.webp": {
+    "mtime": 1790237490.8403025,
+    "seen": 1794077133.1494136,
+    "ast_hash": "035925b9774fbdb678334a60645695e1",
+    "semantic_hash": "035925b9774fbdb678334a60645695e1"
+  },
+  "img/USDC.webp": {
+    "mtime": 1790237537.1967835,
+    "seen": 1794077133.1494143,
+    "ast_hash": "9e74bf442455bea6ed76494bdaf5d80b",
+    "semantic_hash": "9e74bf442455bea6ed76494bdaf5d80b"
+  },
+  "img/apxUSD.webp": {
+    "mtime": 1790241644.466056,
+    "seen": 1794077133.1494155,
+    "ast_hash": "f71fe3bebd381dc02c774d2fe479461c",
+    "semantic_hash": "f71fe3bebd381dc02c774d2fe479461c"
+  },
+  "img/bitcoin-cash-circle.webp": {
+    "mtime": 1790237557.8595765,
+    "seen": 1794077133.1494162,
+    "ast_hash": "fb6f1ceac93e9d01e06aea7afad13ec8",
+    "semantic_hash": "fb6f1ceac93e9d01e06aea7afad13ec8"
+  },
+  "img/bitcoin.webp": {
+    "mtime": 1790237473.8585956,
+    "seen": 1794077133.1494172,
+    "ast_hash": "5ae2e3a778ba50698af0d64b44eb99be",
+    "semantic_hash": "5ae2e3a778ba50698af0d64b44eb99be"
+  },
+  "img/bnb-icon2_2x.webp": {
+    "mtime": 1790237503.7307172,
+    "seen": 1794077133.1494179,
+    "ast_hash": "0a112d62b78638965105f3d998072e7f",
+    "semantic_hash": "0a112d62b78638965105f3d998072e7f"
+  },
+  "img/ethereum-classic-logo.webp": {
+    "mtime": 1790241507.634226,
+    "seen": 1794077133.149419,
+    "ast_hash": "6b1f29ff9fe347215c85b5d77b15379f",
+    "semantic_hash": "6b1f29ff9fe347215c85b5d77b15379f"
+  },
+  "img/ethereum.webp": {
+    "mtime": 1790237481.6149244,
+    "seen": 1794077133.1494198,
+    "ast_hash": "0b25c225ca7650bd586dd10d72fad347",
+    "semantic_hash": "0b25c225ca7650bd586dd10d72fad347"
+  },
+  "img/finished1.webp": {
+    "mtime": 1790083470.7667947,
+    "seen": 1794077133.1494205,
+    "ast_hash": "06ff8768632c5627a3dbcef52ba7ac58",
+    "semantic_hash": "06ff8768632c5627a3dbcef52ba7ac58"
+  },
+  "img/finished2.png": {
+    "mtime": 1790085181.261551,
+    "seen": 1794077133.1494212,
+    "ast_hash": "1b376c5590ff253a885943cf4b25aaa2",
+    "semantic_hash": "1b376c5590ff253a885943cf4b25aaa2"
+  },
+  "img/litecoin.webp": {
+    "mtime": 1790237562.880802,
+    "seen": 1794077133.1494224,
+    "ast_hash": "093626900829bc205d1f8cc0c575e914",
+    "semantic_hash": "093626900829bc205d1f8cc0c575e914"
+  },
+  "img/logo.webp": {
+    "mtime": 1790237588.3551972,
+    "seen": 1794077133.1494231,
+    "ast_hash": "58d0a2cef65e4e6ddf83675a83c13ae1",
+    "semantic_hash": "58d0a2cef65e4e6ddf83675a83c13ae1"
+  },
+  "img/rain_one-6ee721d87e9a7f1f97187f0bd59f9706d96eec19e19794806aa937b044123e6f.webp": {
+    "mtime": 1790237645.205054,
+    "seen": 1794077133.149426,
+    "ast_hash": "0b95f633f689ca23ba218e90becf6e63",
+    "semantic_hash": "0b95f633f689ca23ba218e90becf6e63"
+  },
+  "img/shiba.webp": {
+    "mtime": 1790241454.5987985,
+    "seen": 1794077133.1494272,
+    "ast_hash": "e0e8569591e24d31f3552bbfac7d0aef",
+    "semantic_hash": "e0e8569591e24d31f3552bbfac7d0aef"
+  },
+  "img/solana.webp": {
+    "mtime": 1790237547.0849626,
+    "seen": 1794077133.149428,
+    "ast_hash": "ed0f805f62f1681482a839cc07d38c0f",
+    "semantic_hash": "ed0f805f62f1681482a839cc07d38c0f"
+  },
+  "img/uniswap-logo.webp": {
+    "mtime": 1790237668.7813358,
+    "seen": 1794077133.1494288,
+    "ast_hash": "a0fdf94685698709fcc6c48f89d24f58",
+    "semantic_hash": "a0fdf94685698709fcc6c48f89d24f58"
+  },
+  "img/xrp-symbol-white-128.webp": {
+    "mtime": 1790237513.6630642,
+    "seen": 1794077133.1494298,
+    "ast_hash": "4d78f2b084030ee805feb57a2cbe3f56",
+    "semantic_hash": "4d78f2b084030ee805feb57a2cbe3f56"
+  },
+  "public/file.svg": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1494305,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71"
+  },
+  "public/globe.svg": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1494312,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": "2aaafa6a49b6563925fe440891e32717"
+  },
+  "public/next.svg": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1494322,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": "8e061864f388b47f33a1c3780831193e"
+  },
+  "public/vercel.svg": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.149433,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": "c0af2f507b369b085b35ef4bbe3bcf1e"
+  },
+  "public/window.svg": {
+    "mtime": 1790087341.0,
+    "seen": 1794077133.1494339,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": "a2760511c65806022ad20adf74370ff3"
+  }
+}

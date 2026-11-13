@@ -1,4 +1,13 @@
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+
 const COINGECKO_API_URL = "https://api.coingecko.com/api/v3";
+
+const ratelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(60, "1 m"),
+  prefix: "rl:coingecko",
+});
 
 interface RouteContext {
   params: Promise<{ path: string[] }>;
@@ -17,6 +26,18 @@ const ALLOWED_COINGECKO_ROOTS = new Set([
 
 export async function GET(request: Request, context: RouteContext) {
   const { path } = await context.params;
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anonymous";
+  const { success, reset } = await ratelimit.limit(ip);
+  if (!success) {
+    return Response.json(
+      { error: "Too many requests. Please slow down." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(Math.max(1, Math.ceil((reset - Date.now()) / 1000))) },
+      },
+    );
+  }
 
   if (path.length === 0 || path.length > 12) {
     return Response.json({ error: "Invalid market data request." }, { status: 400 });
