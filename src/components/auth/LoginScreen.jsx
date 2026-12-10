@@ -32,8 +32,8 @@ function EnvelopeIcon() {
     <svg
       viewBox="0 0 17 16"
       aria-hidden="true"
-      width="17"
-      height="16"
+      width="28"
+      height="26.35"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.45"
@@ -47,8 +47,8 @@ function EnvelopeIcon() {
 
 function PasswordIcon() {
   return (
-    <svg viewBox="0 0 6 6" aria-hidden="true" width="6" height="6" fill="none" stroke="currentColor" strokeWidth="1" style={{ marginTop: "2px" }}>
-      <rect x="0.5" y="0.5" width="5" height="5" />
+    <svg viewBox="0 0 28 28" aria-hidden="true" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.4" style={{ marginTop: "2px" }}>
+      <rect x="2" y="2" width="24" height="24" />
     </svg>
   );
 }
