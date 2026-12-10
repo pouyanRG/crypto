@@ -4,12 +4,12 @@
    1:1 implementation of the supplied reference artboards. Every measurement
    below was taken directly from the reference renders:
 
-     desktop  design box 1887 x 1000  (left 968 / hairline 1 / right 919)
+     desktop  design box 1887 x 866   (left 968 / hairline 1 / right 919)
      mobile   reference box  447 x 846  (content gutter 32)
 
    The layout is authored at design scale and scaled proportionally on desktop.
-   Oversized controls are allowed to scroll vertically rather than overlap or
-   clip the form and its legal footer.
+   The mobile layout reflows to the available width and grows vertically as
+   needed, keeping controls usable without clipping.
 
    Typography: Inter, self-hosted (SIL OFL 1.1, /fonts/Inter-LICENSE.txt).
    ========================================================================== */
@@ -47,7 +47,7 @@
   --auth-icon: #a3a2b1;
 
   position: relative;
-  overflow-x: clip;
+  width: 100%;
   min-height: 100vh;
   background: var(--auth-bg);
   color: var(--auth-title);
@@ -55,6 +55,11 @@
     sans-serif;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
+}
+
+.auth-page,
+.auth-page * {
+  box-sizing: border-box;
 }
 
 /* ---------- artboard shell (desktop) ---------- */
@@ -70,7 +75,7 @@
   display: grid;
   grid-template-columns: 968fr 919fr;
   width: 1887px;
-  height: 1000px;
+  height: 866px;
   transform: translateX(-50%) scale(var(--s));
   transform-origin: top center;
 }
@@ -321,7 +326,9 @@
 .auth-panel-inner {
   position: relative;
   z-index: 1;
+  min-width: 0;
   width: 617px;
+  max-width: 100%;
   margin: 67px 0 0 198px;
 }
 
@@ -367,7 +374,7 @@
 }
 
 .auth-title {
-  margin: 30px 0 0;
+  margin: 26px 0 0;
   font-size: 41.8px;
   font-weight: 600;
   line-height: 42px;
@@ -376,7 +383,7 @@
 }
 
 .auth-subtitle {
-  margin: 25px 0 0;
+  margin: 20px 0 0;
   font-size: 15.5px;
   font-weight: 400;
   line-height: 16px;
@@ -391,7 +398,7 @@
   gap: 18px;
   width: 100%;
   height: 65px;
-  margin-top: 43px;
+  margin-top: 34px;
   padding: 0 20px;
   border: var(--fs) solid var(--auth-google-border);
   border-radius: 9px;
@@ -422,7 +429,7 @@
   align-items: center;
   gap: 21px;
   height: 20px;
-  margin-top: 29px;
+  margin-top: 24px;
   color: var(--auth-divider-text);
 }
 
@@ -448,7 +455,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0;
   height: 59px;
-  margin-top: 27px;
+  margin-top: 23px;
   padding: 5px;
   border: 0;
   border-radius: 9px;
@@ -485,10 +492,11 @@
 
 .auth-field-head {
   display: flex;
+  min-width: 0;
   align-items: baseline;
   justify-content: space-between;
   height: 11px;
-  margin-top: 33px;
+  margin-top: 27px;
 }
 
 .auth-label {
@@ -517,9 +525,12 @@
 .auth-control {
   position: relative;
   display: flex;
+  box-sizing: border-box;
   align-items: center;
-  height: 120px;
-  margin-top: 14px;
+  height: 84px;
+  min-width: 0;
+  width: 100%;
+  margin-top: 12px;
   border: calc(1.5px * var(--f)) solid var(--auth-input-border);
   border-radius: 19px;
   background: var(--auth-input-bg);
@@ -533,21 +544,23 @@
   display: flex;
   align-items: center;
   flex: none;
+  width: 28px;
   height: 28px;
-  margin-left: 22px;
-  margin-right: 26px;
+  margin-left: 18px;
+  margin-right: 16px;
   color: #a3a2b1;
 }
 
 .auth-control input {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
   height: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   font-family: inherit;
-  font-size: 26px;
+  width: 0;
+  font-size: 20px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -561,9 +574,14 @@
 }
 
 .auth-control-trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  margin-right: 18px;
-  padding: 0 0 1px;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 16px 0 8px;
+  padding: 8px 0;
   border: 0;
   background: transparent;
   font-family: inherit;
@@ -580,7 +598,7 @@
 }
 
 .auth-field-password .auth-field-head {
-  margin-top: 50px;
+  margin-top: 32px;
 }
 
 /* the second field group starts right below the email control */
@@ -589,7 +607,7 @@
 }
 
 .auth-field-password .auth-control {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .auth-submit {
@@ -599,7 +617,7 @@
   justify-content: center;
   width: 100%;
   height: 66px;
-  margin-top: 23px;
+  margin-top: 18px;
   padding: 0 0 2px;
   border: 0;
   border-radius: 9px;
@@ -632,7 +650,7 @@
   align-items: baseline;
   justify-content: center;
   gap: 10px;
-  margin: 33px 0 0;
+  margin: 24px 0 0;
   font-size: 13.2px;
   font-weight: 400;
   line-height: 13px;
@@ -712,6 +730,8 @@
 
   .auth-panel {
     display: flex;
+    box-sizing: border-box;
+    min-width: 0;
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
@@ -730,6 +750,7 @@
   }
 
   .auth-panel-inner {
+    min-width: 0;
     width: 100%;
     margin: 0;
   }
@@ -746,8 +767,9 @@
 
   .auth-title {
     margin-top: 31px;
-    font-size: 36px;
-    line-height: 37px;
+    max-width: 100%;
+    font-size: clamp(29px, 8.1vw, 36px);
+    line-height: 1.08;
     letter-spacing: -0.02em;
   }
 
@@ -755,14 +777,16 @@
     margin-top: 20px;
     font-size: 14.65px;
     letter-spacing: 0;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: pretty;
   }
 
   .auth-google {
     height: 61px;
-    margin-top: 37px;
-    gap: 18px;
-    font-size: 21.4px;
+    margin-top: 30px;
+    gap: 14px;
+    font-size: clamp(15px, 4.8vw, 21.4px);
   }
 
   .auth-google svg {
@@ -772,8 +796,8 @@
 
   .auth-divider {
     height: 17px;
-    margin-top: 28px;
-    gap: 19px;
+    margin-top: 22px;
+    gap: 14px;
   }
 
   .auth-divider span {
@@ -782,33 +806,39 @@
 
   .auth-segmented {
     height: 60px;
-    margin-top: 27px;
+    margin-top: 22px;
     padding: 5px;
   }
 
   .auth-field-head {
-    margin-top: 32px;
+    margin-top: 26px;
   }
 
   .auth-control {
-    height: 120px;
-    margin-top: 14px;
+    height: 96px;
+    margin-top: 12px;
   }
 
   .auth-control-icon {
+    width: 28px;
     height: 28px;
-    margin-left: 22px;
-    margin-right: 26px;
+    margin-left: 16px;
+    margin-right: 12px;
   }
 
   .auth-control input {
-    font-size: 26px;
+    font-size: clamp(15px, 5.35vw, 24px);
+  }
+
+  .auth-field-password .auth-control input {
+    font-size: clamp(13px, 3.8vw, 18px);
   }
 
   .auth-control-trailing {
-    margin-right: 17px;
-    padding: 3px 0 0;
-    font-size: 19.4px;
+    gap: 5px;
+    margin-right: 12px;
+    padding: 8px 0;
+    font-size: 14px;
   }
 
   .auth-field-password {
@@ -816,11 +846,11 @@
   }
 
   .auth-field-password .auth-field-head {
-    margin-top: 50px;
+    margin-top: 24px;
   }
 
   .auth-field-password .auth-control {
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .auth-forgot {
@@ -828,8 +858,8 @@
   }
 
   .auth-submit {
-    height: 66px;
-    margin-top: 24px;
+    height: 56px;
+    margin-top: 20px;
     font-size: 18px;
   }
 
@@ -838,14 +868,25 @@
   }
 
   .auth-signup {
-    margin-top: 33px;
-    font-size: 13.8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    font-size: clamp(12px, 3.5vw, 13.8px);
+    line-height: 1.35;
+    text-align: center;
   }
 
   .auth-legal {
+    flex-wrap: wrap;
+    gap: 12px 16px;
     margin: auto 0 0;
-    padding: 30px 0 0;
-    letter-spacing: 0.19em;
+    padding: 20px 0 0;
+    font-size: clamp(9px, 2.6vw, 10.95px);
+    line-height: 1.25;
+    letter-spacing: 0.16em;
+  }
+
+  .auth-legal > span {
+    min-width: 0;
   }
 
   .auth-legal > span:last-child {
@@ -858,7 +899,9 @@
   }
 
   .auth-segmented button {
-    font-size: 14.9px;
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: clamp(12px, 3.6vw, 14.9px);
   }
 }
 
