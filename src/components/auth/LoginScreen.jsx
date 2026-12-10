@@ -180,7 +180,6 @@ export default function LoginScreen() {
         <section className="auth-panel">
           <div className="auth-panel-inner">
             <div className="auth-panel-topline">
-              <p className="auth-eyebrow">Welcome back</p>
               <span className="auth-secure">
                 <AsteriskIcon />
                 Secure access
@@ -250,9 +249,6 @@ export default function LoginScreen() {
                   <label className="auth-label" htmlFor={passwordId}>
                     Password
                   </label>
-                  <Link className="auth-forgot" href="/login">
-                    Forgot password?
-                  </Link>
                 </div>
                 <div className="auth-control">
                   <span className="auth-control-icon">
@@ -275,6 +271,11 @@ export default function LoginScreen() {
                     <VisibilityIcon visible={showPassword} />
                     <span>{showPassword ? "Hide" : "Show"}</span>
                   </button>
+                </div>
+                <div className="auth-field-foot">
+                  <Link className="auth-forgot" href="/login">
+                    Forgot password?
+                  </Link>
                 </div>
               </div>
 
