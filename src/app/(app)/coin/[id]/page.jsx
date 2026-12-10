@@ -1,4 +1,4 @@
-import CoinDetailClient from "../../../components/coin/CoinDetailClient";
+import CoinDetailClient from "../../../../components/coin/CoinDetailClient";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

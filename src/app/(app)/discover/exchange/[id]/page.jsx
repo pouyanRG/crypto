@@ -1,4 +1,4 @@
-import ExchangeDetailClient from "../../../../components/discover/ExchangeDetailClient";
+import ExchangeDetailClient from "../../../../../components/discover/ExchangeDetailClient";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

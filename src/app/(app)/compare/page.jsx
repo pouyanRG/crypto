@@ -1,4 +1,4 @@
-import CompareClient from "../../components/compare/CompareClient";
+import CompareClient from "../../../components/compare/CompareClient";
 
 export const metadata = {
   title: "Compare",
