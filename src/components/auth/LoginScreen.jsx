@@ -240,13 +240,14 @@ export default function LoginScreen() {
                     id={passwordId}
                     type={showPassword ? "text" : "password"}
                     name="password"
-                    autoComplete="current-password"
+                    autoComplete={isSignIn ? "current-password" : "new-password"}
                     placeholder="Enter your password"
                   />
                   <button
                     type="button"
                     className="auth-control-trailing"
                     onClick={() => setShowPassword((value) => !value)}
+                    aria-pressed={showPassword}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     Show
