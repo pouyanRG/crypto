@@ -1,23 +1,38 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Providers from "./providers";
 import "../styles/tokens.css";
 import "./globals.css";
 
-const inter = Inter({
+/* Self-hosted so builds do not depend on reaching fonts.googleapis.com. */
+const inter = localFont({
+  src: [
+    { path: "../../public/fonts/inter-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/inter-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/inter-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "../../public/fonts/inter-latin-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sans",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: [
+    { path: "../../public/fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/jetbrains-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-mono",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: [
+    { path: "../../public/fonts/space-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/space-grotesk-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/space-grotesk-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../public/fonts/space-grotesk-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-display",
-  subsets: ["latin"],
   display: "swap",
 });
 
