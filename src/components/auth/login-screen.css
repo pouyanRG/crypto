@@ -4,13 +4,12 @@
    1:1 implementation of the supplied reference artboards. Every measurement
    below was taken directly from the reference renders:
 
-     desktop  reference box 1887 x 866   (left 968 / hairline 1 / right 919)
-     mobile   reference box  447 x 846   (content gutter 32)
+     desktop  design box 1887 x 1000  (left 968 / hairline 1 / right 919)
+     mobile   reference box  447 x 846  (content gutter 32)
 
-   The artboards are 1x, so all hairlines are true 1px borders. The layout is
-   authored at reference scale inside a 1887 x 866 "artboard" that is scaled
-   uniformly to fit the viewport, which keeps every proportion exact on any
-   screen while never reflowing the composition.
+   The layout is authored at design scale and scaled proportionally on desktop.
+   Oversized controls are allowed to scroll vertically rather than overlap or
+   clip the form and its legal footer.
 
    Typography: Inter, self-hosted (SIL OFL 1.1, /fonts/Inter-LICENSE.txt).
    ========================================================================== */
@@ -34,18 +33,18 @@
 
   /* type */
   --auth-title: #fbfafd;
-  --auth-subtitle: #9b98a8;
-  --auth-eyebrow: #8e8c9c;
-  --auth-secure: #77778a;
-  --auth-divider-text: #74748a;
-  --auth-label: #b9b7c4;
-  --auth-link: #7a8cba;
-  --auth-placeholder: #6d6c7e;
-  --auth-show: #8d8b99;
-  --auth-tab-inactive: #8d8c9c;
-  --auth-signup: #8a8899;
-  --auth-legal: #6b6874;
-  --auth-icon: #6c6b7c;
+  --auth-subtitle: #b1aebb;
+  --auth-eyebrow: #aaa8b6;
+  --auth-secure: #a09eae;
+  --auth-divider-text: #a09eae;
+  --auth-label: #cbc9d4;
+  --auth-link: #aab4d4;
+  --auth-placeholder: #aab4d4;
+  --auth-show: #b0adba;
+  --auth-tab-inactive: #b0adba;
+  --auth-signup: #aaa8b6;
+  --auth-legal: #96939f;
+  --auth-icon: #a3a2b1;
 
   position: relative;
   overflow-x: clip;
@@ -71,7 +70,7 @@
   display: grid;
   grid-template-columns: 968fr 919fr;
   width: 1887px;
-  height: 866px;
+  height: 1000px;
   transform: translateX(-50%) scale(var(--s));
   transform-origin: top center;
 }
@@ -150,6 +149,7 @@
 .auth-visual-stage {
   position: absolute;
   inset: 0;
+  height: 866px;
   display: grid;
   place-items: center;
   z-index: 1;
@@ -321,7 +321,7 @@
 .auth-panel-inner {
   position: relative;
   z-index: 1;
-  width: 538px;
+  width: 617px;
   margin: 67px 0 0 198px;
 }
 
@@ -518,10 +518,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 63px;
-  margin-top: 16px;
-  border: var(--fs) solid var(--auth-input-border);
-  border-radius: 11px;
+  height: 120px;
+  margin-top: 14px;
+  border: calc(1.5px * var(--f)) solid var(--auth-input-border);
+  border-radius: 19px;
   background: var(--auth-input-bg);
 }
 
@@ -533,9 +533,9 @@
   display: flex;
   align-items: center;
   flex: none;
-  height: 15px;
-  margin-left: 18px;
-  margin-right: 18px;
+  height: 28px;
+  margin-left: 22px;
+  margin-right: 26px;
   color: #a3a2b1;
 }
 
@@ -547,7 +547,7 @@
   border: 0;
   background: transparent;
   font-family: inherit;
-  font-size: 15.4px;
+  font-size: 26px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -556,7 +556,7 @@
 }
 
 .auth-control input::placeholder {
-  color: var(--auth-placeholder);
+  color: #aab4d4;
   opacity: 1;
 }
 
@@ -580,7 +580,7 @@
 }
 
 .auth-field-password .auth-field-head {
-  margin-top: 25px;
+  margin-top: 50px;
 }
 
 /* the second field group starts right below the email control */
@@ -589,7 +589,7 @@
 }
 
 .auth-field-password .auth-control {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .auth-submit {
@@ -607,7 +607,7 @@
   color: #14131b;
   font-family: inherit;
   font-size: 18.6px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -791,17 +791,18 @@
   }
 
   .auth-control {
-    height: 63px;
-    margin-top: 17px;
+    height: 120px;
+    margin-top: 14px;
   }
 
   .auth-control-icon {
-    margin-left: 19px;
-    margin-right: 17px;
+    height: 28px;
+    margin-left: 22px;
+    margin-right: 26px;
   }
 
   .auth-control input {
-    font-size: 15.85px;
+    font-size: 26px;
   }
 
   .auth-control-trailing {
@@ -815,11 +816,11 @@
   }
 
   .auth-field-password .auth-field-head {
-    margin-top: 28px;
+    margin-top: 50px;
   }
 
   .auth-field-password .auth-control {
-    margin-top: 17px;
+    margin-top: 14px;
   }
 
   .auth-forgot {
