@@ -34,7 +34,6 @@
   /* type */
   --auth-title: #fbfafd;
   --auth-subtitle: #b1aebb;
-  --auth-eyebrow: #aaa8b6;
   --auth-secure: #a09eae;
   --auth-divider-text: #a09eae;
   --auth-label: #cbc9d4;
@@ -333,23 +332,10 @@
 }
 
 
-/* WELCOME BACK .......... * SECURE ACCESS */
+/* * SECURE ACCESS (right-aligned badge, no eyebrow row) */
 .auth-panel-topline {
   position: relative;
   height: 9px;
-}
-
-.auth-eyebrow {
-  position: absolute;
-  left: 0;
-  top: -2px;
-  margin: 0;
-  font-size: 11.9px;
-  font-weight: 500;
-  line-height: 9px;
-  letter-spacing: 0.245em;
-  text-transform: uppercase;
-  color: var(--auth-eyebrow);
 }
 
 .auth-secure {
@@ -374,7 +360,9 @@
 }
 
 .auth-title {
-  margin: 26px 0 0;
+  /* the "Welcome back" eyebrow was removed, so the title takes its place
+     and sits higher in the panel. */
+  margin: 0;
   font-size: 41.8px;
   font-weight: 600;
   line-height: 42px;
@@ -511,11 +499,12 @@
 }
 
 .auth-forgot {
-  position: relative;
-  top: 7px;
-  font-size: 20.6px;
-  font-weight: 400;
-  line-height: 11px;
+  /* matches the Password label: same size, same weight */
+  display: inline-block;
+  margin: 0;
+  font-size: 13.4px;
+  font-weight: 500;
+  line-height: 13px;
   letter-spacing: 0;
   color: var(--auth-link);
   text-decoration: none;
@@ -523,6 +512,15 @@
 
 .auth-forgot:hover {
   color: #90a2ce;
+}
+
+/* the link lives directly under the password control, right-aligned
+   with the field edge */
+.auth-field-foot {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-top: 9px;
 }
 
 .auth-control {
@@ -762,14 +760,13 @@
     display: none;
   }
 
-  .auth-eyebrow {
-    top: 0;
-    font-size: 11.35px;
-    letter-spacing: 0.286em;
+  /* the badge is hidden on mobile, so the topline row collapses */
+  .auth-panel-topline {
+    display: none;
   }
 
   .auth-title {
-    margin-top: 31px;
+    margin-top: 0;
     max-width: 100%;
     font-size: clamp(29px, 8.1vw, 36px);
     line-height: 1.08;
@@ -852,8 +849,8 @@
     margin-top: 12px;
   }
 
-  .auth-forgot {
-    top: 7px;
+  .auth-field-foot {
+    margin-top: 8px;
   }
 
   .auth-submit {
@@ -891,10 +888,6 @@
   .auth-legal > span:last-child {
     gap: 8px;
     margin-right: 2px;
-  }
-
-  .auth-forgot {
-    font-size: 19.6px;
   }
 
   .auth-segmented button {
