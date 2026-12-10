@@ -1,4 +1,4 @@
-import WatchlistClient from "../../components/watchlist/WatchlistClient";
+import WatchlistClient from "../../../components/watchlist/WatchlistClient";
 
 export const metadata = {
   title: "Watchlist",

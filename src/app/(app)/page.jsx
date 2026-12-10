@@ -1,4 +1,4 @@
-import DashboardContent from "../components/layout/DashboardContent";
+import DashboardContent from "../../components/layout/DashboardContent";
 
 export const metadata = {
   title: "Dashboard",

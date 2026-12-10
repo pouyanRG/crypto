@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import MarketClient from "../../components/market/MarketClient";
+import MarketClient from "../../../components/market/MarketClient";
 
 export const metadata = {
   title: "Markets",

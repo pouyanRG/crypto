@@ -1,4 +1,4 @@
-import DiscoverClient from "../../components/discover/DiscoverClient";
+import DiscoverClient from "../../../components/discover/DiscoverClient";
 
 export const metadata = {
   title: "Discover",
