@@ -452,6 +452,9 @@
 
 .auth-segmented {
   display: grid;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
   grid-template-columns: 1fr 1fr;
   gap: 0;
   height: 59px;
@@ -527,7 +530,7 @@
   display: flex;
   box-sizing: border-box;
   align-items: center;
-  height: 84px;
+  height: 42px;
   min-width: 0;
   width: 100%;
   margin-top: 12px;
@@ -815,7 +818,7 @@
   }
 
   .auth-control {
-    height: 96px;
+    height: 48px;
     margin-top: 12px;
   }
 
@@ -827,10 +830,6 @@
   }
 
   .auth-control input {
-    font-size: clamp(15px, 5.35vw, 24px);
-  }
-
-  .auth-field-password .auth-control input {
     font-size: clamp(13px, 3.8vw, 18px);
   }
 
