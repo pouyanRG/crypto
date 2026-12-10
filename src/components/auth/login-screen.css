@@ -1,32 +1,24 @@
 /* ==========================================================================
    Auth / sign-in screen - "Sign in to Crypto"
 
-   1:1 implementation of the supplied reference artboards. Every measurement
-   below was taken directly from the reference renders:
+   Single centered column layout for mobile and desktop. The container is
+   capped at 400px with 24px side padding so every element shares the same
+   left and right edges; spacing follows the 4/8px scale. Controls are 48px
+   tall with a 12px radius (no pills). The page fills the viewport with
+   min-height: 100dvh and respects safe-area insets so the system
+   navigation bar never clips content.
 
-     desktop  design box 1887 x 866   (left 968 / hairline 1 / right 919)
-     mobile   reference box  447 x 846  (content gutter 32)
-
-   The layout is authored at design scale and scaled proportionally on desktop.
-   The mobile layout reflows to the available width and grows vertically as
-   needed, keeping controls usable without clipping.
-
-   Typography: Inter, self-hosted (SIL OFL 1.1, /fonts/Inter-LICENSE.txt).
+   Typography: Inter, self-hosted via --font-sans (root layout).
    ========================================================================== */
 
 .auth-page {
   /* surfaces */
   --auth-bg: #0e0d14;
-  --auth-panel-bg: #0f0e15;
-  --auth-mobile-bg: #0c0b10;
   --auth-hairline: #232229;
 
   /* controls */
   --auth-google-bg: #18171f;
   --auth-google-border: #34333a;
-  --auth-seg-shell: #18171f;
-  --auth-seg-border: #2c2b33;
-  --auth-seg-active: #e6e3ee;
   --auth-input-bg: #16151e;
   --auth-input-border: #323138;
   --auth-submit-bg: #d9d1e6;
@@ -34,24 +26,28 @@
   /* type */
   --auth-title: #fbfafd;
   --auth-subtitle: #b1aebb;
-  --auth-secure: #a09eae;
   --auth-divider-text: #a09eae;
   --auth-label: #cbc9d4;
   --auth-link: #aab4d4;
   --auth-placeholder: #aab4d4;
   --auth-show: #b0adba;
-  --auth-tab-inactive: #b0adba;
   --auth-signup: #aaa8b6;
   --auth-legal: #96939f;
   --auth-icon: #a3a2b1;
 
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  min-height: 100vh;
-  background: var(--auth-bg);
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  background:
+    radial-gradient(
+      120% 46% at 50% 0%,
+      rgba(96, 84, 132, 0.18) 0%,
+      rgba(96, 84, 132, 0) 100%
+    ),
+    var(--auth-bg);
   color: var(--auth-title);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -61,342 +57,67 @@
   box-sizing: border-box;
 }
 
-/* ---------- artboard shell (desktop) ---------- */
+/* ---------- container ---------- */
 
-.auth-split {
-  --s: var(--auth-scale, 1);
-  --f: calc(1 / var(--s));
-  --fs: calc(1px * var(--f));
-
-  position: absolute;
-  top: var(--auth-offset-y, 0px);
-  left: 50%;
-  display: grid;
-  grid-template-columns: 968fr 919fr;
-  width: 1887px;
-  height: 866px;
-  transform: translateX(-50%) scale(var(--s));
-  transform-origin: top center;
-}
-
-/* ---------- left: visual ---------- */
-
-.auth-visual {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--auth-bg);
-}
-
-/* 1px hairline separating the panels */
-.auth-visual::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: var(--fs);
-  background: var(--auth-hairline);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.auth-visual-brand {
-  position: absolute;
-  top: 55px;
-  left: 114px;
-  z-index: 3;
-}
-
-.auth-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.auth-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: var(--fs) solid #45434c;
-  border-radius: 12px;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1;
-  color: #fbfafc;
-}
-
-/* the mark glyph is noticeably narrower than Inter's default cut */
-.auth-brand-mark-glyph {
-  display: block;
-  transform: translateY(-1px) scaleX(0.862);
-  transform-origin: 50% 50%;
-}
-
-.auth-brand-word {
-  font-size: 15.6px;
-  font-weight: 700;
-  letter-spacing: 0.098em;
-  line-height: 1;
-  color: #fbfafc;
-}
-
-.auth-brand-word i {
-  font-style: normal;
-  color: #8f8fa4;
-}
-
-/* stage: glow, two tilted ellipses, monogram */
-.auth-visual-stage {
-  position: absolute;
-  inset: 0;
-  height: 866px;
-  display: grid;
-  place-items: center;
-  z-index: 1;
-}
-
-.auth-visual-stage::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 960px;
-  height: 880px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    rgba(96, 84, 132, 0.155) 0%,
-    rgba(96, 84, 132, 0.155) 33%,
-    rgba(96, 84, 132, 0.115) 46%,
-    rgba(96, 84, 132, 0.068) 62%,
-    rgba(96, 84, 132, 0.036) 76%,
-    rgba(96, 84, 132, 0.012) 88%,
-    rgba(96, 84, 132, 0) 100%
-  );
-  pointer-events: none;
-}
-
-/* faint edge vignette on the visual panel */
-.auth-visual::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    78% 74% at 50% 50%,
-    rgba(0, 0, 0, 0) 74%,
-    rgba(0, 0, 0, 0.1) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-.auth-rings {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.auth-ring {
-  position: absolute;
-  border: var(--fs) solid rgba(163, 158, 186, 0.22);
-  border-radius: 50%;
-}
-
-/* wide, near-circular ellipse tilted ~55deg (211.8 x 161.9) */
-.auth-ring-outer {
-  width: 423px;
-  height: 324px;
-  left: -211px;
-  top: -162px;
-  transform: rotate(54.9deg);
-}
-
-/* narrower ellipse tilted ~14deg (177.4 x 162.7) */
-.auth-ring-inner {
-  width: 355px;
-  height: 325px;
-  left: -177px;
-  top: -163px;
-  transform: rotate(14deg);
-  border-color: rgba(163, 158, 186, 0.19);
-}
-
-.auth-monogram {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 156px;
-  height: 156px;
-  border: var(--fs) solid #57525f;
-  border-radius: 40px;
-  background: radial-gradient(
-    130% 130% at 50% -6%,
-    rgba(150, 138, 186, 0.26) 0%,
-    rgba(72, 62, 96, 0.3) 44%,
-    rgba(38, 33, 50, 0.46) 76%,
-    rgba(26, 23, 35, 0.56) 100%
-  );
-  box-shadow:
-    0 0 calc(46px * var(--f)) calc(8px * var(--f)) rgba(124, 110, 164, 0.1),
-    inset 0 var(--fs) 0 rgba(190, 182, 214, 0.07);
-  font-size: 71px;
-  font-weight: 600;
-  line-height: 1;
-  color: #f2f0f7;
-  z-index: 2;
-}
-
-/* reference monogram is narrower than Inter's default cut */
-.auth-monogram-glyph {
-  display: block;
-  transform: translateY(6px) scaleX(0.886);
-  transform-origin: 50% 50%;
-}
-
-.auth-visual-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 642px;
-  left: 50%;
-  right: auto;
-  margin: 0 0 0 1px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  text-align: center;
-  font-size: 11.05px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.31em;
-  text-indent: 0;
-  color: #9d9aae;
-  text-transform: uppercase;
-  z-index: 3;
-}
-
-.auth-visual-footer {
-  position: absolute;
-  left: 115px;
-  right: 117px;
-  top: 792px;
+.auth-container {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.285em;
-  text-transform: uppercase;
-  color: #767483;
-  z-index: 3;
-}
-
-/* ---------- right: form ---------- */
-
-.auth-panel {
-  position: relative;
-  display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
-  background: var(--auth-panel-bg);
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 32px 24px max(24px, env(safe-area-inset-bottom, 0px));
 }
 
-/* soft bloom from the top-left corner of the form panel */
-.auth-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    115% 72% at 5% -8%,
-    rgba(30, 28, 42, 0.9) 0%,
-    rgba(22, 20, 32, 0.42) 34%,
-    rgba(15, 14, 21, 0) 63%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.auth-panel-inner {
-  position: relative;
-  z-index: 1;
+/* main column + footer both push on auto margins: with room to spare the
+   form centers vertically and the footer sticks to the bottom */
+.auth-main {
+  width: 100%;
   min-width: 0;
-  width: 617px;
-  max-width: 100%;
-  margin: 67px 0 0 198px;
+  margin-top: auto;
 }
 
-
-/* * SECURE ACCESS (right-aligned badge, no eyebrow row) */
-.auth-panel-topline {
-  position: relative;
-  height: 9px;
-}
-
-.auth-secure {
-  position: absolute;
-  right: -45px;
-  top: -21px;
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 11.9px;
-  font-weight: 500;
-  line-height: 9px;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  color: var(--auth-secure);
-  white-space: nowrap;
-}
-
-.auth-secure svg {
-  flex: none;
-  color: #7d7d95;
-}
+/* ---------- heading ---------- */
 
 .auth-title {
-  /* the "Welcome back" eyebrow was removed, so the title takes its place
-     and sits higher in the panel. */
   margin: 0;
-  font-size: 41.8px;
-  font-weight: 600;
-  line-height: 42px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0;
   color: var(--auth-title);
 }
 
 .auth-subtitle {
-  margin: 20px 0 0;
-  font-size: 15.5px;
+  margin: 8px 0 0;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 16px;
-  letter-spacing: 0.008em;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: balance;
   color: var(--auth-subtitle);
 }
+
+/* ---------- Google button ---------- */
 
 .auth-google {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   width: 100%;
-  height: 65px;
-  margin-top: 34px;
-  padding: 0 20px;
-  border: var(--fs) solid var(--auth-google-border);
-  border-radius: 9px;
+  height: 48px;
+  margin-top: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--auth-google-border);
+  border-radius: 12px;
   background: var(--auth-google-bg);
   color: #fbfafd;
   font-family: inherit;
-  font-size: 21.4px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   cursor: pointer;
   transition:
     background-color 160ms ease,
@@ -412,144 +133,92 @@
   flex: none;
 }
 
+/* ---------- divider ---------- */
+
 .auth-divider {
   display: flex;
   align-items: center;
-  gap: 21px;
-  height: 20px;
-  margin-top: 24px;
+  gap: 16px;
+  margin: 24px 0;
   color: var(--auth-divider-text);
 }
 
 .auth-divider span {
   flex: none;
-  font-size: 13.2px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.03em;
+  line-height: 1.5;
   letter-spacing: 0;
 }
 
 .auth-divider::before,
 .auth-divider::after {
   content: "";
-  height: var(--fs);
   flex: 1;
+  height: 1px;
   background: var(--auth-hairline);
 }
 
-.auth-segmented {
-  display: grid;
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  height: 59px;
-  margin-top: 23px;
-  padding: 5px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--auth-seg-shell);
-}
+/* ---------- fields ---------- */
 
-.auth-segmented button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  margin: 0;
-  padding: 1px 0 0;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  font-family: inherit;
-  font-size: 13.8px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--auth-tab-inactive);
-  cursor: pointer;
-  transition:
-    color 160ms ease,
-    background-color 160ms ease;
-}
-
-.auth-segmented button[aria-selected="true"] {
-  background: var(--auth-seg-active);
-  color: #14131b;
-  font-weight: 600;
-}
-
-.auth-field-head {
-  display: flex;
+.auth-form {
+  display: block;
   min-width: 0;
-  align-items: baseline;
-  justify-content: space-between;
-  height: 11px;
-  margin-top: 27px;
+}
+
+.auth-field {
+  min-width: 0;
+}
+
+.auth-field + .auth-field {
+  margin-top: 16px;
 }
 
 .auth-label {
-  font-size: 13.4px;
+  display: block;
+  margin: 0;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 11px;
+  line-height: 1.5;
   letter-spacing: 0;
   color: var(--auth-label);
 }
 
-.auth-forgot {
-  /* matches the Password label: same size, same weight */
-  display: inline-block;
-  margin: 0;
-  font-size: 13.4px;
-  font-weight: 500;
-  line-height: 13px;
-  letter-spacing: 0;
-  color: var(--auth-link);
-  text-decoration: none;
-}
-
-.auth-forgot:hover {
-  color: #90a2ce;
-}
-
-/* the link lives directly under the password control, right-aligned
-   with the field edge */
-.auth-field-foot {
-  display: flex;
-  justify-content: flex-end;
-  min-width: 0;
-  margin-top: 9px;
-}
-
 .auth-control {
-  position: relative;
   display: flex;
-  box-sizing: border-box;
   align-items: center;
-  height: 42px;
-  min-width: 0;
   width: 100%;
-  margin-top: 12px;
-  border: calc(1.5px * var(--f)) solid var(--auth-input-border);
-  border-radius: 19px;
+  height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
   background: var(--auth-input-bg);
+  /* inset ring instead of a border so the icon measures exactly 16px
+     from the control's visible left edge */
+  box-shadow: inset 0 0 0 1px var(--auth-input-border);
 }
 
 .auth-control:focus-within {
-  border-color: #443f52;
+  box-shadow: inset 0 0 0 1px var(--auth-link);
+  outline: 2px solid var(--auth-link);
+  outline-offset: 2px;
 }
 
+/* 20px icon, 16px from the input's left edge, 12px gap to the text */
 .auth-control-icon {
   display: flex;
-  align-items: center;
   flex: none;
-  width: 28px;
-  height: 28px;
-  margin-left: 18px;
-  margin-right: 16px;
-  color: #a3a2b1;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 16px;
+  margin-right: 12px;
+  color: var(--auth-icon);
+}
+
+.auth-control-icon svg {
+  display: block;
 }
 
 .auth-control input {
@@ -560,34 +229,35 @@
   border: 0;
   background: transparent;
   font-family: inherit;
-  width: 0;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.5;
   letter-spacing: 0;
   color: #e9e7f2;
   outline: none;
 }
 
 .auth-control input::placeholder {
-  color: #aab4d4;
+  color: var(--auth-placeholder);
   opacity: 1;
 }
 
+/* show/hide toggle: full-height (48px) touch target inside the control */
 .auth-control-trailing {
   display: inline-flex;
+  flex: none;
+  align-self: stretch;
   align-items: center;
   justify-content: center;
-  flex: none;
   gap: 6px;
-  min-width: 0;
-  margin: 0 16px 0 8px;
-  padding: 8px 0;
+  margin: 0 4px 0 8px;
+  padding: 0 10px;
   border: 0;
+  border-radius: 8px;
   background: transparent;
   font-family: inherit;
-  font-size: 17.9px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
   color: var(--auth-show);
@@ -598,37 +268,61 @@
   color: #a5a3b1;
 }
 
-.auth-field-password .auth-field-head {
-  margin-top: 32px;
-}
+/* ---------- forgot password (aligned to the end) ---------- */
 
-/* the second field group starts right below the email control */
-.auth-field-password {
-  margin-top: 0;
-}
-
-.auth-field-password .auth-control {
+.auth-field-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
   margin-top: 12px;
 }
 
-.auth-submit {
+/* The link box hugs its text so the 12px / 24px gaps measure exactly;
+   an invisible pseudo extends the touch target to 45px. */
+.auth-forgot {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--auth-link);
+  text-decoration: none;
+}
+
+.auth-forgot::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+
+.auth-forgot:hover {
+  color: #90a2ce;
+}
+
+/* ---------- primary button (centered label, no icon) ---------- */
+
+.auth-submit {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 66px;
-  margin-top: 18px;
-  padding: 0 0 2px;
+  height: 48px;
+  margin-top: 24px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--auth-submit-bg);
   color: #14131b;
   font-family: inherit;
-  font-size: 18.6px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
@@ -637,67 +331,84 @@
   background: #e2dcee;
 }
 
-.auth-submit svg {
-  position: absolute;
-  right: 23px;
-  top: 50%;
-  width: 13px;
-  height: 13px;
-  transform: translateY(calc(-50% - 1px));
-}
+/* ---------- sign-up / sign-in switch ---------- */
 
 .auth-signup {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 6px;
+  min-width: 0;
   margin: 24px 0 0;
-  font-size: 13.2px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 13px;
+  line-height: 1.5;
   letter-spacing: 0;
   color: var(--auth-signup);
 }
 
-.auth-signup a {
+/* 44px touch target: the box starts at the line top (so the 24px gap
+   above measures exactly) with the text sitting at the top of the box */
+.auth-mode-link {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-start;
+  height: 44px;
+  margin: 0 0 -23px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
   color: #ece9f3;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.auth-signup a:hover {
+.auth-mode-link:hover {
   color: #ffffff;
 }
 
+/* ---------- footer ---------- */
+
 .auth-legal {
-  position: relative;
-  z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin: auto 138px 0 153px;
-  padding-bottom: 41px;
-  font-size: 10.95px;
-  font-weight: 500;
-  line-height: 9px;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
+  gap: 8px 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 32px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--auth-legal);
 }
 
-.auth-legal > span:last-child {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 9px;
-  letter-spacing: 0.179em;
+.auth-legal-links {
+  display: block;
+  min-width: 0;
 }
 
-.auth-legal i {
+.auth-legal-links i {
   font-style: normal;
   color: #4d4a55;
 }
 
+/* 44px touch targets; negative bottom margin keeps the line height */
 .auth-legal a {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-start;
+  height: 44px;
+  margin: 0 0 -26px;
+  padding: 0;
   color: inherit;
   text-decoration: none;
 }
@@ -706,243 +417,14 @@
   color: #8d8a97;
 }
 
-/* ---------- mobile artboard (reference 447 x 846) ---------- */
+/* ---------- focus states ---------- */
 
-@media (max-width: 860px) {
-  .auth-page {
-    background: var(--auth-mobile-bg);
-  }
-
-  .auth-visual {
-    display: none;
-  }
-
-  .auth-split {
-    position: static;
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    transform: none;
-    background: var(--auth-mobile-bg);
-  }
-
-  .auth-panel {
-    display: flex;
-    box-sizing: border-box;
-    min-width: 0;
-    width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 35px 23px 22px 31px;
-    background:
-      radial-gradient(
-        180px 632px at 50% 5px,
-        rgba(96, 84, 132, 0.26) 0%,
-        rgba(96, 84, 132, 0) 100%
-      ),
-      var(--auth-mobile-bg);
-  }
-
-  .auth-panel::before {
-    display: none;
-  }
-
-  .auth-panel-inner {
-    min-width: 0;
-    width: 100%;
-    margin: 0;
-  }
-
-  .auth-secure {
-    display: none;
-  }
-
-  /* the badge is hidden on mobile, so the topline row collapses */
-  .auth-panel-topline {
-    display: none;
-  }
-
-  .auth-title {
-    margin-top: 0;
-    max-width: 100%;
-    font-size: clamp(29px, 8.1vw, 36px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-
-  .auth-subtitle {
-    margin-top: 20px;
-    font-size: 14.65px;
-    letter-spacing: 0;
-    max-width: 100%;
-    white-space: normal;
-    text-wrap: pretty;
-  }
-
-  .auth-google {
-    height: 61px;
-    margin-top: 30px;
-    gap: 14px;
-    font-size: clamp(15px, 4.8vw, 21.4px);
-  }
-
-  .auth-google svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .auth-divider {
-    height: 17px;
-    margin-top: 22px;
-    gap: 14px;
-  }
-
-  .auth-divider span {
-    font-size: 13.6px;
-  }
-
-  .auth-segmented {
-    height: 60px;
-    margin-top: 22px;
-    padding: 5px;
-  }
-
-  .auth-field-head {
-    margin-top: 26px;
-  }
-
-  .auth-control {
-    height: 48px;
-    margin-top: 12px;
-  }
-
-  .auth-control-icon {
-    width: 28px;
-    height: 28px;
-    margin-left: 16px;
-    margin-right: 12px;
-  }
-
-  .auth-control input {
-    font-size: clamp(13px, 3.8vw, 18px);
-  }
-
-  .auth-control-trailing {
-    gap: 5px;
-    margin-right: 12px;
-    padding: 8px 0;
-    font-size: 14px;
-  }
-
-  .auth-field-password {
-    margin-top: 0;
-  }
-
-  .auth-field-password .auth-field-head {
-    margin-top: 24px;
-  }
-
-  .auth-field-password .auth-control {
-    margin-top: 12px;
-  }
-
-  .auth-field-foot {
-    margin-top: 8px;
-  }
-
-  .auth-submit {
-    height: 56px;
-    margin-top: 20px;
-    font-size: 18px;
-  }
-
-  .auth-submit svg {
-    right: 36px;
-  }
-
-  .auth-signup {
-    flex-wrap: wrap;
-    margin-top: 24px;
-    font-size: clamp(12px, 3.5vw, 13.8px);
-    line-height: 1.35;
-    text-align: center;
-  }
-
-  .auth-legal {
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    margin: auto 0 0;
-    padding: 20px 0 0;
-    font-size: clamp(9px, 2.6vw, 10.95px);
-    line-height: 1.25;
-    letter-spacing: 0.16em;
-  }
-
-  .auth-legal > span {
-    min-width: 0;
-  }
-
-  .auth-legal > span:last-child {
-    gap: 8px;
-    margin-right: 2px;
-  }
-
-  .auth-segmented button {
-    min-width: 0;
-    padding-inline: 4px;
-    font-size: clamp(12px, 3.6vw, 14.9px);
-  }
+.auth-page :focus-visible {
+  outline: 2px solid var(--auth-link);
+  outline-offset: 2px;
 }
 
-@media (max-width: 379px) {
-  .auth-panel {
-    padding-left: 22px;
-    padding-right: 22px;
-  }
-
-  .auth-title {
-    font-size: 33px;
-    line-height: 34px;
-  }
-
-  .auth-signup {
-    gap: 7px;
-  }
-}
-
-/* ---------- self-hosted Inter ---------- */
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/inter-latin-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/inter-latin-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/inter-latin-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/inter-latin-700.woff2") format("woff2");
+/* the wrapper already shows the ring when the input has focus */
+.auth-control input:focus-visible {
+  outline: none;
 }
