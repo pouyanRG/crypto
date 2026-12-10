@@ -1,8 +1,5 @@
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import Providers from "./providers";
-import Header from "../components/layout/Header";
-import Footer from "../components/layout/Footer";
-import MobileTabBar from "../components/layout/MobileTabBar";
 import "../styles/tokens.css";
 import "./globals.css";
 
@@ -45,15 +42,17 @@ export const viewport = {
 };
 
 const themeScript = `
-  try {
-    const raw = localStorage.getItem("crypto-dashboard:app-state");
-    if (!raw) return;
-    const stored = JSON.parse(raw);
-    const theme = stored?.state?.theme ?? stored?.theme;
-    if (theme === "light" || theme === "dark") {
-      document.documentElement.dataset.theme = theme;
-    }
-  } catch {}
+  (function () {
+    try {
+      const raw = localStorage.getItem("crypto-dashboard:app-state");
+      if (!raw) return;
+      const stored = JSON.parse(raw);
+      const theme = stored?.state?.theme ?? stored?.theme;
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+      }
+    } catch {}
+  })();
 `;
 
 export default function RootLayout({ children }) {
@@ -66,17 +65,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full bg-[var(--color-bg)] text-[var(--color-text-primary)] font-sans">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <Providers>
-          <div className="app-shell">
-            <a href="#main-content" className="skip-link">Skip to main content</a>
-            <Header />
-            <main id="main-content" className="app-content mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
-              {children}
-            </main>
-            <Footer />
-            <MobileTabBar />
-          </div>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
