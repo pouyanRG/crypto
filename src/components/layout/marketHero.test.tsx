@@ -2,10 +2,11 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import MarketHero from "./MarketHero";
 import { useAppStore } from "../../lib/store/useAppStore";
+import type { MarketCoin } from "../../lib/types";
 
-const coins = [
-  { id: "bitcoin", name: "Bitcoin", symbol: "btc", current_price: 68000, market_cap: 1_300_000_000_000, total_volume: 32_000_000_000, price_change_percentage_24h: 2.4 },
-  { id: "ethereum", name: "Ethereum", symbol: "eth", current_price: 3400, market_cap: 400_000_000_000, total_volume: 18_000_000_000, price_change_percentage_24h: -1.1 },
+const coins: MarketCoin[] = [
+  { id: "bitcoin", name: "Bitcoin", symbol: "btc", current_price: 68000, market_cap: 1_300_000_000_000, market_cap_rank: 1, total_volume: 32_000_000_000, price_change_percentage_24h: 2.4 },
+  { id: "ethereum", name: "Ethereum", symbol: "eth", current_price: 3400, market_cap: 400_000_000_000, market_cap_rank: 2, total_volume: 18_000_000_000, price_change_percentage_24h: -1.1 },
 ];
 
 describe("MarketHero", () => {

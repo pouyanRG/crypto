@@ -111,6 +111,14 @@ function MarketTooltip({ active, payload, label, xKey }) {
   );
 }
 
+/**
+ * @param {{
+ *   title?: string,
+ *   data?: import("../../lib/types").VolumePoint[],
+ *   dataKey?: keyof import("../../lib/types").VolumePoint,
+ *   xKey?: keyof import("../../lib/types").VolumePoint,
+ * }} props
+ */
 export default function LineChartWidget({
   title = "Market trend",
   data = [],
