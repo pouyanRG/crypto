@@ -158,7 +158,7 @@ export default function MarketClient() {
         <h1 className="market-page-title text-2xl leading-tight font-semibold tracking-[var(--letter-spacing-heading)] text-[var(--color-text-primary)]">Markets</h1>
       </div>
 
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="market-controls flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <SearchBar value={search} onChange={setSearch} />
 
         <div className="md:hidden">
@@ -169,9 +169,9 @@ export default function MarketClient() {
               aria-haspopup="listbox"
               aria-expanded={sortMenuOpen}
               onClick={() => setSortMenuOpen((open) => !open)}
-              className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left text-base font-medium text-[var(--color-text-primary)] transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
+              className="market-sort-trigger flex min-h-11 w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left text-base font-medium text-[var(--color-text-primary)] transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
             >
-              <span className="tracking-[-0.01em]">{currentSortLabel}</span>
+              <span className="market-sort-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square"><path d="M5 19v-6M12 19V9M19 19V3" /></svg><span className="tracking-[-0.01em]">{currentSortValue === "market_cap:desc" ? "Market cap" : currentSortLabel}</span></span>
               <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 text-[var(--color-text-secondary)] transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)]" style={{ transform: sortMenuOpen ? "rotate(180deg)" : "rotate(0deg)" }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5 7.5 5 5 5-5" /></svg>
             </button>
 
