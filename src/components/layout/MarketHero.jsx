@@ -75,6 +75,13 @@ export default function MarketHero({
   return (
     <section className="market-hero" aria-labelledby="market-overview-title">
       <div className="dashboard-topbar">
+        <div className="dashboard-title-row">
+          <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
+          <div className="dashboard-topbar-actions">
+            <DashboardActionsMenu coins={coins} loading={loading} />
+          </div>
+        </div>
+
         <div className="dashboard-meta-row">
           <p className="dashboard-eyebrow">Portfolio overview</p>
           <span
@@ -86,13 +93,6 @@ export default function MarketHero({
             <span className="market-status-dot" aria-hidden="true" />
             {statusMeta.label}
           </span>
-        </div>
-
-        <div className="dashboard-title-row">
-          <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
-          <div className="dashboard-topbar-actions">
-            <DashboardActionsMenu coins={coins} loading={loading} />
-          </div>
         </div>
       </div>
 
