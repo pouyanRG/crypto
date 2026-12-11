@@ -1069,14 +1069,18 @@ textarea,
   max-width: calc(100vw - 16px);
   padding: 0;
   overflow: hidden;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: var(--glass-menu-fill);
+  background:
+    linear-gradient(var(--glass-menu-fill), var(--glass-menu-fill)) padding-box,
+    linear-gradient(
+      180deg,
+      var(--glass-menu-highlight-top) 0%,
+      transparent 50%,
+      var(--glass-menu-highlight-bottom) 100%
+    ) border-box;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow:
-    inset 0 1.5px 1px var(--glass-menu-highlight-top),
-    inset 0 -1px 1px var(--glass-menu-highlight-bottom);
   color: var(--color-text-primary);
   transition:
     width 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
