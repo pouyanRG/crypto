@@ -1055,10 +1055,10 @@ textarea,
 }
 
 .dashboard-glass-menu {
-  --glass-menu-fill: rgba(255, 255, 255, 0.12);
-  --glass-menu-highlight-top: rgba(255, 255, 255, 0.45);
-  --glass-menu-highlight-bottom: rgba(255, 255, 255, 0.25);
-  --glass-menu-dot-glow: rgba(255, 255, 255, 0.35);
+  --glass-menu-fill: color-mix(in srgb, var(--color-neutral) 17%, transparent);
+  --glass-menu-highlight-top: color-mix(in srgb, var(--color-text-primary) 48%, transparent);
+  --glass-menu-highlight-bottom: color-mix(in srgb, var(--color-accent-strong) 26%, transparent);
+  --glass-menu-dot-glow: color-mix(in srgb, var(--color-accent-text) 36%, transparent);
 
   position: absolute;
   inset-inline-end: 0;
@@ -1092,10 +1092,10 @@ textarea,
 
 /* Keep the same subtle glass treatment legible when the dashboard uses light mode. */
 [data-theme="light"] .dashboard-glass-menu {
-  --glass-menu-fill: rgba(15, 23, 42, 0.06);
+  --glass-menu-fill: color-mix(in srgb, var(--color-accent) 8%, transparent);
   --glass-menu-highlight-top: rgba(255, 255, 255, 0.85);
-  --glass-menu-highlight-bottom: rgba(15, 23, 42, 0.12);
-  --glass-menu-dot-glow: rgba(15, 23, 42, 0.24);
+  --glass-menu-highlight-bottom: color-mix(in srgb, var(--color-accent-strong) 18%, transparent);
+  --glass-menu-dot-glow: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
 .dashboard-glass-menu[data-state="open"] {
