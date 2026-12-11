@@ -36,76 +36,65 @@
   --font-display: var(--font-display);
 }
 
-html {
-  background: var(--color-bg);
-  color: var(--color-text-primary);
-  scroll-behavior: smooth;
-}
+/* Generic element rules live in @layer base so Tailwind's utilities layer
+   can still win over them. Unlayered rules outrank every layered rule no
+   matter the specificity — that silently broke utility classes such as
+   .hidden on svgs (hero sparkline) and text-[10px]/text-[11px] on buttons
+   (MobileTabBar "More", chart 24H/7D controls). Preflight already ships
+   box-sizing, font:inherit for form controls and tap-highlight defaults,
+   so only the rules it does not provide are kept here. */
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-weight: var(--font-weight-normal);
-  line-height: var(--line-height-body);
-  background-color: var(--color-bg);
-  background-image: var(--ambient-glow);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  color: var(--color-text-primary);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-body);
+    background-color: var(--color-bg);
+    background-image: var(--ambient-glow);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-* {
-  box-sizing: border-box;
-}
+  input[type="search"].search-with-clear::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 
-input[type="search"].search-with-clear::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
+  ::selection {
+    background: rgba(59, 130, 246, 0.22);
+  }
 
-::selection {
-  background: rgba(59, 130, 246, 0.22);
-}
+  /* display:block comes from preflight; max-width only ships for img/video,
+     so keep the svg constraint — but in the base layer, below utilities. */
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
+  button {
+    cursor: pointer;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+  button:disabled {
+    cursor: not-allowed;
+  }
 
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-button,
-a,
-input,
-select,
-textarea,
-[role="button"],
-[role="tab"],
-[tabindex] {
-  -webkit-tap-highlight-color: transparent;
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
 /* Disable focus ring and tap highlight on every Recharts chart */
