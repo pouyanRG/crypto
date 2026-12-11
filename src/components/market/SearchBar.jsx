@@ -8,7 +8,7 @@ function SearchIcon() {
 
 export default function SearchBar({ value, onChange, placeholder = "Search coins..." }) {
   return (
-    <div className="market-search w-full min-w-0 md:flex-1">
+    <div className="market-search min-w-0 flex-1">
       <Input
         id="market-search"
         type="search"
@@ -16,10 +16,11 @@ export default function SearchBar({ value, onChange, placeholder = "Search coins
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onClear={() => onChange("")}
+        clearLabel="Clear coin search"
         leadingIcon={<SearchIcon />}
         appearance="polished"
         placeholder={placeholder}
-        className="min-h-11 rounded-[var(--radius-lg)] bg-[var(--color-surface)] text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-text-muted)]"
+        className="min-h-11 rounded-[var(--radius-md)] bg-[var(--color-bg-elevated)] text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-text-muted)]"
       />
     </div>
   );

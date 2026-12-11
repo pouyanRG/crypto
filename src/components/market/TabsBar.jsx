@@ -18,6 +18,6 @@ export default function TabsBar({ active = "all", onChange, tabs = DEFAULT_TABS 
     onChange={onChange}
     activationMode="automatic"
     appearance="polished"
-    className="market-filter-tabs max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    className="market-filter-tabs max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   />;
 }
