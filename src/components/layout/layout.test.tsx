@@ -56,12 +56,13 @@ describe("shared layout", () => {
     expect(within(desktopNav).getByRole("link", { name: "Markets" })).toHaveClass("min-h-11");
     const mobileLinks = screen.getAllByRole("link").filter((link) => link.closest('[aria-label="Mobile navigation"]'));
     expect(mobileLinks).toHaveLength(5);
-    expect(mobileLinks.every((link) => link.className.includes("h-14"))).toBe(true);
+    expect(mobileLinks.every((link) => link.className.includes("min-h-18"))).toBe(true);
 
     const activeMobileLink = mobileLinks.find((link) => link.getAttribute("aria-current") === "page");
     expect(activeMobileLink).toBeDefined();
-    const dot = activeMobileLink?.querySelector("span[aria-hidden='true']");
-    expect(dot).toHaveClass("mt-[2px]", "opacity-100");
+    expect(activeMobileLink).toHaveClass("mobile-tab-link-active");
+    expect(activeMobileLink?.querySelector("span[aria-hidden='true']")).toBeNull();
+    expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
   });
 
   it("hides the header below the desktop breakpoint", () => {
