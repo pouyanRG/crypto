@@ -911,11 +911,11 @@ textarea,
   gap: 0.5rem;
 }
 
-/* iOS-style glass morph menu: the 56px ⋮ button itself expands into the list. */
+/* iOS-style glass morph menu: the 44px ⋮ button itself expands into the list. */
 .dashboard-glass-menu-anchor {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 
@@ -924,12 +924,12 @@ textarea,
   inset-inline-end: 0;
   top: 0;
   z-index: 40;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   max-width: calc(100vw - 16px);
   padding: 0;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 22px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
@@ -959,30 +959,30 @@ textarea,
 }
 
 .dashboard-glass-menu[data-direction="down"] {
-  --menu-origin: calc(100% - 28px) 28px;
+  --menu-origin: calc(100% - 22px) 22px;
 }
 
 .dashboard-glass-menu[data-direction="up"] {
-  --menu-origin: calc(100% - 28px) calc(100% - 28px);
+  --menu-origin: calc(100% - 22px) calc(100% - 22px);
 }
 
 [dir="rtl"] .dashboard-glass-menu[data-direction="down"] {
-  --menu-origin: 28px 28px;
+  --menu-origin: 22px 22px;
 }
 
 [dir="rtl"] .dashboard-glass-menu[data-direction="up"] {
-  --menu-origin: 28px calc(100% - 28px);
+  --menu-origin: 22px calc(100% - 22px);
 }
 
 .dashboard-glass-menu__trigger {
   position: absolute;
   inset: 0;
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 0;
-  border-radius: 28px;
+  border-radius: 22px;
   background: transparent;
   color: var(--color-text-primary);
   cursor: pointer;

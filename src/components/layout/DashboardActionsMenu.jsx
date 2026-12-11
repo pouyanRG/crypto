@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import NavIcon from "./NavIcon";
 import ThemeSwitcher from "./ThemeSwitcher";
 
-const CLOSED_SIZE = 56;
+const CLOSED_SIZE = 44;
 const OPEN_WIDTH = 210;
 const ITEM_HEIGHT = 48;
 const PANEL_PADDING = 10;
@@ -111,7 +111,7 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
           onClick={() => (isOpen ? closeMenu() : openMenu())}
         >
           <span className="dashboard-glass-menu__dots" aria-hidden="true">
-            <NavIcon name="more" />
+            <NavIcon name="more" className="size-6" />
           </span>
         </button>
         <div
