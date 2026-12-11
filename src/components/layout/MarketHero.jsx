@@ -81,7 +81,8 @@ export default function MarketHero({
             <div className="dashboard-title-side">
               <AccountAction />
             </div>
-            <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
+            {/* Visually removed from the hero, kept for screen readers so the page still has a level-one heading. */}
+            <h1 id="market-overview-title" className="sr-only">Market Overview</h1>
             <div className="dashboard-topbar-actions">
               <DashboardActionsMenu coins={coins} loading={loading} />
             </div>
