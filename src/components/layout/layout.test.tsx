@@ -84,7 +84,7 @@ describe("shared layout", () => {
     const trigger = screen.getByRole("button", { name: "Open dashboard options" });
 
     expect(morph).toHaveAttribute("data-state", "closed");
-    expect(morph).toHaveStyle({ width: "44px", height: "44px" });
+    expect(morph).toHaveStyle({ width: "40px", height: "40px" });
     expect(trigger).toHaveClass("dashboard-glass-menu__trigger");
     const dots = [...morph.querySelectorAll<SVGCircleElement>(".dashboard-glass-menu__dots circle")];
     expect(dots).toHaveLength(3);
@@ -134,16 +134,16 @@ describe("shared layout", () => {
   it("opens the glass menu upward when the trigger is near the viewport bottom", () => {
     const { container } = render(<DashboardActionsMenu />);
     const trigger = screen.getByRole("button", { name: "Open dashboard options" });
-    const top = window.innerHeight - 56;
+    const top = window.innerHeight - 52;
     vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue({
       x: 300,
       y: top,
       top,
       left: 300,
-      right: 344,
-      bottom: top + 44,
-      width: 44,
-      height: 44,
+      right: 340,
+      bottom: top + 40,
+      width: 40,
+      height: 40,
       toJSON: () => ({}),
     } as DOMRect);
 
