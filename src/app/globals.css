@@ -661,6 +661,70 @@ textarea,
   background: var(--color-surface-hover);
 }
 
+/* Market controls: the compact layout mirrors the mobile market header. */
+.market-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.market-sort-label svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .market-page-title {
+    font-size: 2rem;
+  }
+
+  .market-controls {
+    gap: 1rem;
+  }
+
+  .market-search input,
+  .market-sort-trigger {
+    min-height: 3.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+    font-size: 1.125rem;
+  }
+
+  .market-search input {
+    padding-inline-start: 3.4rem;
+  }
+
+  .market-search input::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .market-search > div > div > span:first-child {
+    inset-inline-start: 1rem;
+  }
+
+  .market-search > div > div > span:first-child svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .market-filter-tabs {
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .market-filter-tabs > button {
+    height: 3rem;
+    min-height: 3rem;
+    border-radius: var(--radius-lg);
+    font-size: clamp(0.75rem, 3.8vw, 1.125rem);
+    font-weight: 400;
+    padding-inline: 0.25rem;
+  }
+}
+
 .market-table-card {
   overflow: hidden;
   border-color: var(--color-border-subtle);

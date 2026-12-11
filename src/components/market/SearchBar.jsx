@@ -8,7 +8,7 @@ function SearchIcon() {
 
 export default function SearchBar({ value, onChange, placeholder = "Search coins..." }) {
   return (
-    <div className="w-full min-w-0 md:flex-1">
+    <div className="market-search w-full min-w-0 md:flex-1">
       <Input
         id="market-search"
         type="search"
