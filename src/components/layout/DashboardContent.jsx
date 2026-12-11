@@ -149,11 +149,13 @@ export default function DashboardContent() {
       <section aria-label="Total market capitalization chart">
         {isLoading ? (
           <Card>
-            <div className="mb-5 flex items-center justify-between gap-4">
-              <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">Market trend</h2>
-              <span className="text-xs text-[var(--color-text-muted)]">USD</span>
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">Market trend</h2>
+                <p className="mt-0.5 truncate text-xs font-medium text-[var(--color-text-muted)]">Market cap · USD · 7D</p>
+              </div>
             </div>
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-60 w-full" />
           </Card>
         ) : isError ? (
           <Card>
