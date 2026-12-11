@@ -199,7 +199,7 @@ export default function DashboardContent() {
                 <ul
                   id="market-overview-mobile"
                   ref={mobileListRef}
-                  className="market-mobile-list flex flex-col gap-2 md:hidden"
+                  className="market-mobile-list flex flex-col md:hidden"
                   aria-label="Market overview list"
                 >
                   {coins.map((coin, index) => {
@@ -209,7 +209,7 @@ export default function DashboardContent() {
                       <li key={coin.id} inert={index >= INITIAL_COUNT && !isExpanded}>
                         <Link
                           href={`/coin/${coin.id}`}
-                          className="flex min-h-11 items-center gap-3 rounded-[var(--radius-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                          className="flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
                         >
                           {COIN_LOGOS[coin.id] ? (
                             <Image
@@ -225,8 +225,10 @@ export default function DashboardContent() {
                             </span>
                           )}
 
+                          {/* The name wraps instead of truncating — it is
+                              never cut off, even for long asset names. */}
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
+                            <span className="block text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
                               {coin.name}
                             </span>
                             <span className="mt-0.5 block truncate text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
@@ -234,14 +236,6 @@ export default function DashboardContent() {
                               <span aria-hidden="true" className="px-1 opacity-60">·</span>
                               <span className="font-tabular tracking-normal normal-case">{formatCompact(coin.market_cap)}</span>
                             </span>
-                          </span>
-
-                          <span className="shrink-0" aria-hidden="true">
-                            <Sparkline
-                              data={getCoinSparkline(coin)}
-                              positive={(coin.price_change_percentage_7d_in_currency ?? 0) >= 0}
-                              className="hidden h-8 w-12 min-[380px]:block sm:w-16"
-                            />
                           </span>
 
                           <span className="shrink-0 text-right">

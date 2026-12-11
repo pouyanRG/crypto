@@ -444,29 +444,16 @@
   transition: height 240ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Mobile rows: flat list items separated by a hairline — the previous
+   card-in-card treatment (bordered, rounded, gradient-filled tiles with a
+   press-scale effect) is gone. */
 .market-mobile-list li {
-  padding: 0.7rem 0.75rem;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
-  transition:
-    background-color 200ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 200ms cubic-bezier(0.2, 0, 0, 1),
-    transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.market-mobile-list li:active {
-  transform: scale(0.995);
-  background-color: var(--color-surface-hover);
-}
-
-.market-mobile-list li:hover {
-  border-color: var(--color-border-strong);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .market-mobile-list li:active { transform: none; }
+.market-mobile-list li:last-child {
+  border-bottom: 0;
 }
 
 .market-mobile-list a,

@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Badge from "../ui/Badge";
 import { isMarketDataStale } from "../../lib/marketFreshness";
 
-const LABELS = { live: "Current", updating: "Updating", cached: "Recently received", stale: "Data delayed", offline: "Offline", waiting: "Waiting", unavailable: "Market data unavailable" };
+const LABELS = { live: "Live", updating: "Updating", cached: "Recently received", stale: "Data delayed", offline: "Offline", waiting: "Waiting", unavailable: "Market data unavailable" };
 const VARIANTS = { live: "up", updating: "neutral", cached: "neutral", stale: "down", offline: "down", waiting: "neutral", unavailable: "down" };
 const DOT_COLORS = { up: "bg-[var(--color-up)]", down: "bg-[var(--color-down)]", neutral: "bg-[var(--color-neutral)]" };
 const TEXT_COLORS = { up: "text-[var(--color-up)]", down: "text-[var(--color-down)]", neutral: "text-[var(--color-neutral)]" };
-const COMPACT_LABELS = { live: "Current", updating: "Checking", cached: "Received", stale: "Delayed", offline: "Offline", waiting: "Waiting", unavailable: "No data" };
+const COMPACT_LABELS = { live: "Live", updating: "Checking", cached: "Received", stale: "Delayed", offline: "Offline", waiting: "Waiting", unavailable: "No data" };
 
 function formatAge(age) {
   if (age < 10_000) return "just now";
@@ -44,15 +44,20 @@ export default function DataSourceStatus({ status = "cached", compact = false, l
   const accessibleLabel = `Market data status: ${label}. ${detail}`;
 
   if (compact) {
+    const compactLabel = COMPACT_LABELS[effectiveStatus] ?? label;
+    const age = lastUpdatedAt && now > 0 ? formatAge(now - lastUpdatedAt) : null;
+    /* "Live · 3 min ago" reads as one honest sentence instead of the old
+       bare "Current";14px keeps it comfortable on small screens. */
+    const compactText = effectiveStatus === "live" && age ? `${compactLabel} · ${age}` : compactLabel;
     return (
       <span
         role="status"
         aria-label={accessibleLabel}
         title={`${label} · ${detail}`}
-        className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium ${TEXT_COLORS[variant]}`}
+        className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium ${TEXT_COLORS[variant]}`}
       >
         <span aria-hidden="true" className={`size-2 rounded-full ${DOT_COLORS[variant]}`} />
-        {COMPACT_LABELS[effectiveStatus] ?? label}
+        {compactText}
       </span>
     );
   }
