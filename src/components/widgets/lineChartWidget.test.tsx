@@ -1,9 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import LineChartWidget from "./LineChartWidget";
+import type { VolumePoint } from "../../lib/types";
 
 const now = Date.now();
-const data = Array.from({ length: 48 }, (_, index) => ({
+const data: VolumePoint[] = Array.from({ length: 48 }, (_, index) => ({
   timestamp: now - (47 - index) * 60 * 60 * 1000,
   value: 1_000_000 + index * 1000,
 }));

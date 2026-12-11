@@ -36,6 +36,16 @@ function SparkleIcon() {
   );
 }
 
+/**
+ * @param {{
+ *   marketCap: number | null,
+ *   marketCapChange?: number | null,
+ *   marketCapSeries?: import("../../lib/types").VolumePoint[],
+ *   coins?: import("../../lib/types").MarketCoin[],
+ *   loading?: boolean,
+ *   status?: keyof typeof STATUS_COPY,
+ * }} props
+ */
 export default function MarketHero({
   marketCap,
   marketCapChange,
