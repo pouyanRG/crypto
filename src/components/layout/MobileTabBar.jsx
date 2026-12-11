@@ -25,7 +25,7 @@ export default function MobileTabBar() {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 className={clsx(
-                  "relative flex h-14 flex-col items-center justify-center gap-1 rounded-[18px] text-[10px] font-semibold tracking-[-0.01em] transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--color-accent)] active:scale-[0.97]",
+                  "relative flex h-14 flex-col items-center justify-center rounded-[18px] text-[10px] font-semibold tracking-[-0.01em] transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--color-accent)] active:scale-[0.97]",
                   isActive
                     ? "bg-[linear-gradient(160deg,rgba(59,130,246,0.22),rgba(79,70,229,0.14))] text-[var(--color-text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                     : "text-[var(--color-text-muted)] hover:bg-white/5 hover:text-[var(--color-text-secondary)]",
@@ -38,13 +38,16 @@ export default function MobileTabBar() {
                     isActive ? "text-[var(--color-accent-text)] drop-shadow-[0_0_8px_rgba(96,165,250,0.55)]" : undefined,
                   )}
                 />
-                <span className="truncate">{link.label}</span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-[var(--color-accent-text)] shadow-[0_0_10px_var(--color-accent)]"
-                  />
-                )}
+                <span className="mt-1 truncate leading-[1.2]">{link.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={clsx(
+                    "mt-[2px] h-1 w-1 rounded-full transition-opacity duration-200",
+                    isActive
+                      ? "bg-[var(--color-accent-text)] opacity-100 shadow-[0_0_8px_var(--color-accent)]"
+                      : "opacity-0",
+                  )}
+                />
               </Link>
             </li>
           );

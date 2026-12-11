@@ -28,6 +28,9 @@ describe("LineChartWidget", () => {
     render(<LineChartWidget data={data} />);
 
     expect(screen.getByRole("heading", { name: /Market trend, 7 days/i })).toBeInTheDocument();
-    expect(screen.getByText("USD")).toBeInTheDocument();
+    const usdPill = screen.getByText("USD");
+    const timeframeGroup = screen.getByRole("group", { name: "Chart timeframe" });
+    expect(usdPill).toHaveClass("h-10", "items-center");
+    expect(timeframeGroup).toHaveClass("h-10", "items-center");
   });
 });

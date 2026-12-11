@@ -9,15 +9,26 @@ export default function MiniAreaChart({ data = [], color = "var(--color-accent)"
   }
 
   return (
-    <AreaChart width={width} height={height} data={data} accessibilityLayer={false} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
+    <AreaChart width={width} height={height} data={data} accessibilityLayer={false} margin={{ top: 6, right: 4, bottom: 2, left: 2 }}>
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity={0.35} />
+          <stop offset="0%" stopColor={color} stopOpacity={0.28} />
+          <stop offset="55%" stopColor={color} stopOpacity={0.1} />
           <stop offset="100%" stopColor={color} stopOpacity={0} />
         </linearGradient>
       </defs>
-      <YAxis hide domain={["dataMin", "dataMax"]} />
-      <Area type="monotone" dataKey="value" stroke={color} fill={`url(#${id})`} strokeWidth={2} dot={false} isAnimationActive={false} />
+      <YAxis hide domain={["dataMin", "dataMax"]} padding={{ top: 4, bottom: 10 }} />
+      <Area
+        type="monotone"
+        dataKey="value"
+        stroke={color}
+        fill={`url(#${id})`}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        dot={false}
+        isAnimationActive={false}
+      />
     </AreaChart>
   );
 }

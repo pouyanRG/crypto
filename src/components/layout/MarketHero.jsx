@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import MiniAreaChart from "../widgets/MiniAreaChart";
-import { formatCompact } from "../../lib/formatters";
 import DashboardActionsMenu from "./DashboardActionsMenu";
 import NavIcon from "./NavIcon";
 
@@ -23,9 +22,22 @@ const compactUsd = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
+const compactUsdTrimmed = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
 function formatMarketCap(value) {
   if (value === null || value === undefined || !Number.isFinite(value)) return "—";
   return compactUsd.format(value);
+}
+
+function formatCompactUsd(value) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
+  return compactUsdTrimmed.format(value);
 }
 
 function SparkleIcon() {
@@ -63,24 +75,24 @@ export default function MarketHero({
   return (
     <section className="market-hero" aria-labelledby="market-overview-title">
       <div className="dashboard-topbar">
-        <div className="dashboard-heading">
-          <div className="dashboard-meta-row">
-            <p className="dashboard-eyebrow">Portfolio overview</p>
-            <span
-              className="market-status-chip"
-              data-state={statusMeta.state}
-              role="status"
-              aria-label={`Market data status: ${statusMeta.label}`}
-            >
-              <span className="market-status-dot" aria-hidden="true" />
-              {statusMeta.label}
-            </span>
-          </div>
-          <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
+        <div className="dashboard-meta-row">
+          <p className="dashboard-eyebrow">Portfolio overview</p>
+          <span
+            className="market-status-chip"
+            data-state={statusMeta.state}
+            role="status"
+            aria-label={`Market data status: ${statusMeta.label}`}
+          >
+            <span className="market-status-dot" aria-hidden="true" />
+            {statusMeta.label}
+          </span>
         </div>
 
-        <div className="dashboard-topbar-actions">
-          <DashboardActionsMenu coins={coins} loading={loading} />
+        <div className="dashboard-title-row">
+          <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
+          <div className="dashboard-topbar-actions">
+            <DashboardActionsMenu coins={coins} loading={loading} />
+          </div>
         </div>
       </div>
 
@@ -106,7 +118,7 @@ export default function MarketHero({
         </div>
 
         {hasSeries && (
-          <div className="market-summary-spark" aria-hidden="true">
+          <div className="market-summary-spark" style={{ color: trendColor }} aria-hidden="true">
             <MiniAreaChart id="hero-pulse" data={marketCapSeries} color={trendColor} width={112} height={56} />
           </div>
         )}
@@ -116,7 +128,7 @@ export default function MarketHero({
         <dl className="market-summary-meta">
           <div>
             <dt className="market-summary-meta-label">24h volume</dt>
-            <dd className="market-summary-meta-value font-tabular">{loading ? "—" : formatCompact(totalVolume)}</dd>
+            <dd className="market-summary-meta-value font-tabular">{loading ? "—" : formatCompactUsd(totalVolume)}</dd>
           </div>
           <div>
             <dt className="market-summary-meta-label">Assets tracked</dt>
@@ -126,7 +138,9 @@ export default function MarketHero({
 
         <div className="market-hero-actions">
           <Link href="/market" className="market-hero-cta">
-            <SparkleIcon />
+            <span className="market-hero-cta-icon" aria-hidden="true">
+              <SparkleIcon />
+            </span>
             <span className="market-hero-cta-label">Review opportunities</span>
             <span className="market-hero-cta-arrow" aria-hidden="true">
               <NavIcon name="arrowRight" className="size-4" />

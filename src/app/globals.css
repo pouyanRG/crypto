@@ -851,35 +851,41 @@ textarea,
 
 .dashboard-topbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.35rem;
   padding-block: 0.25rem;
 }
 
-.dashboard-heading {
+.dashboard-meta-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
   min-width: 0;
+  min-height: 1.6rem;
 }
 
 .dashboard-eyebrow {
   margin: 0;
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--color-text-muted);
 }
 
-.dashboard-meta-row {
+.dashboard-title-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 1.75rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .dashboard-title {
-  margin: 0.3rem 0 0;
+  margin: 0;
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
@@ -897,6 +903,88 @@ textarea,
   flex-shrink: 0;
   align-items: center;
   gap: 0.5rem;
+}
+
+@keyframes bubble-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bubble-pop-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.65);
+  }
+}
+
+@keyframes bubble-item-in {
+  0% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: var(--menu-item-opacity, 1);
+    transform: translateX(0);
+  }
+}
+
+.dashboard-bubble-menu {
+  transform-origin: top right;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 22, 32, 0.85);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  will-change: transform, opacity;
+}
+
+[data-theme="light"] .dashboard-bubble-menu {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-bubble-menu[data-state="open"] {
+  animation: bubble-pop-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.dashboard-bubble-menu[data-state="closed"] {
+  animation: bubble-pop-out 200ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.dashboard-bubble-menu [role="menuitem"]:disabled {
+  --menu-item-opacity: 0.5;
+}
+
+.dashboard-bubble-menu[data-state="open"] [role="menuitem"] {
+  animation: bubble-item-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dashboard-bubble-menu[data-state="open"] [role="menuitem"]:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+.dashboard-bubble-menu[data-state="open"] [role="menuitem"]:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.dashboard-bubble-menu[data-state="open"] [role="menuitem"]:nth-child(3) {
+  animation-delay: 0.12s;
 }
 
 /* Live status chip */
@@ -1046,15 +1134,20 @@ textarea,
 
 .market-summary-head {
   min-width: 0;
-  padding-right: 6.5rem;
+  padding-right: 7.5rem;
 }
 
 .market-summary-spark {
   position: absolute;
   top: 1.25rem;
-  right: 1.1rem;
-  width: 6.5rem;
+  right: 1.15rem;
+  padding: 0.25rem 0.25rem 0 0;
+  width: 7.25rem;
   pointer-events: none;
+}
+
+.market-summary-spark .recharts-area-curve {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 65%, transparent));
 }
 
 .market-summary-divider {
@@ -1114,6 +1207,9 @@ textarea,
 }
 
 .market-hero-cta {
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1151,9 +1247,18 @@ textarea,
   transform: translateY(0) scale(0.99);
 }
 
+.market-hero-cta-icon {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
 .market-hero-cta-label {
   flex: 1 1 auto;
-  text-align: left;
+  text-align: center;
 }
 
 .market-hero-cta-arrow {
@@ -1230,7 +1335,8 @@ textarea,
     grid-area: spark;
     justify-self: end;
     align-self: center;
-    width: 7rem;
+    padding: 0.25rem 0.25rem 0 0;
+    width: 7.25rem;
   }
   .market-summary-divider { display: none; }
   .market-summary-meta { grid-area: meta; margin: 0; max-width: 26rem; }

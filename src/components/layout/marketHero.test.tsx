@@ -40,7 +40,39 @@ describe("MarketHero", () => {
     render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} />);
 
     expect(screen.getByText(/^\$1\.7\d?T$/)).toBeInTheDocument();
-    expect(screen.getByText("50B")).toBeInTheDocument();
+    expect(screen.getByText("$50B")).toBeInTheDocument();
     expect(screen.getByText("Assets tracked").nextElementSibling).toHaveTextContent("2");
+  });
+
+  it("places eyebrow and status chip in a top meta row above the title and actions row", () => {
+    const { container } = render(
+      <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
+    );
+
+    const metaRow = container.querySelector(".dashboard-meta-row");
+    const titleRow = container.querySelector(".dashboard-title-row");
+    expect(metaRow).toContainElement(screen.getByText("Portfolio overview"));
+    expect(metaRow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
+    expect(titleRow).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
+    expect(titleRow).toContainElement(screen.getByRole("button", { name: "Open dashboard options" }));
+  });
+
+  it("formats fractional compact volume with a dollar sign and no trailing zero", () => {
+    const fractionalCoins: MarketCoin[] = [
+      { ...coins[0], total_volume: 60_500_000_000 },
+      { ...coins[1], total_volume: 35_300_000_000 },
+    ];
+    render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={-1.2} coins={fractionalCoins} />);
+
+    expect(screen.getByText("$95.8B")).toBeInTheDocument();
+  });
+
+  it("balances the primary CTA label between a sparkle icon slot and arrow container", () => {
+    render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} />);
+
+    const cta = screen.getByRole("link", { name: /Review opportunities/i });
+    expect(cta.querySelector(".market-hero-cta-icon")).toBeInTheDocument();
+    expect(cta.querySelector(".market-hero-cta-label")).toHaveTextContent("Review opportunities");
+    expect(cta.querySelector(".market-hero-cta-arrow")).toBeInTheDocument();
   });
 });
