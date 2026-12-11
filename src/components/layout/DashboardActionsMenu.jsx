@@ -1,9 +1,15 @@
 "use client";
 
-import clsx from "clsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import NavIcon from "./NavIcon";
 import ThemeSwitcher from "./ThemeSwitcher";
+
+const CLOSED_SIZE = 56;
+const OPEN_WIDTH = 210;
+const ITEM_HEIGHT = 48;
+const PANEL_PADDING = 10;
+const ITEM_COUNT = 2;
+const OPEN_HEIGHT = PANEL_PADDING * 2 + ITEM_COUNT * ITEM_HEIGHT;
 
 function downloadMarketCsv(coins) {
   const rows = [
@@ -41,34 +47,25 @@ function ExportIcon() {
 
 export default function DashboardActionsMenu({ coins = [], loading = false }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isRendered, setIsRendered] = useState(false);
+  const [direction, setDirection] = useState("down");
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
-  const closeTimerRef = useRef(null);
-
-  const clearCloseTimer = useCallback(() => {
-    if (closeTimerRef.current !== null) {
-      window.clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-  }, []);
 
   const openMenu = useCallback(() => {
-    clearCloseTimer();
-    setIsRendered(true);
+    const trigger = triggerRef.current;
+    if (trigger && typeof window !== "undefined") {
+      const rect = trigger.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      // Grow upward when there is not enough room below (and more room above).
+      setDirection(spaceBelow < OPEN_HEIGHT + 16 && spaceAbove > spaceBelow ? "up" : "down");
+    }
     setIsOpen(true);
-  }, [clearCloseTimer]);
+  }, []);
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
-    clearCloseTimer();
-    closeTimerRef.current = window.setTimeout(() => {
-      setIsRendered(false);
-      closeTimerRef.current = null;
-    }, 220);
-  }, [clearCloseTimer]);
-
-  useEffect(() => clearCloseTimer, [clearCloseTimer]);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -92,64 +89,57 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
   }, [closeMenu, isOpen]);
 
   return (
-    <div ref={menuRef} className="relative md:hidden">
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-label={isOpen ? "Close dashboard options" : "Open dashboard options"}
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        aria-controls="dashboard-actions-menu"
-        className={clsx(
-          "inline-flex size-11 items-center justify-center rounded-full border backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.92]",
-          isOpen
-            ? "border-[var(--color-border-strong)] bg-[var(--color-surface-hover)] text-[var(--color-text-primary)]"
-            : "border-[var(--color-border)] bg-[var(--color-glass)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]",
-        )}
-        onClick={() => (isOpen ? closeMenu() : openMenu())}
+    <div ref={menuRef} className="dashboard-glass-menu-anchor md:hidden">
+      <div
+        className="dashboard-glass-menu"
+        data-state={isOpen ? "open" : "closed"}
+        data-direction={direction}
+        style={{
+          width: isOpen ? OPEN_WIDTH : CLOSED_SIZE,
+          height: isOpen ? OPEN_HEIGHT : CLOSED_SIZE,
+        }}
       >
-        <NavIcon
-          name="more"
-          className={clsx(
-            "transition-transform duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-            isOpen && "rotate-90",
-          )}
-        />
-      </button>
-      {isRendered && (
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={isOpen ? "Close dashboard options" : "Open dashboard options"}
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          aria-controls="dashboard-actions-menu"
+          tabIndex={isOpen ? -1 : 0}
+          className="dashboard-glass-menu__trigger"
+          onClick={() => (isOpen ? closeMenu() : openMenu())}
+        >
+          <span className="dashboard-glass-menu__dots" aria-hidden="true">
+            <NavIcon name="more" />
+          </span>
+        </button>
         <div
           id="dashboard-actions-menu"
           role="menu"
           aria-label="Dashboard options"
           aria-hidden={!isOpen || undefined}
           data-state={isOpen ? "open" : "closed"}
-          onAnimationEnd={(event) => {
-            if (!isOpen && event.target === event.currentTarget) {
-              clearCloseTimer();
-              setIsRendered(false);
-            }
-          }}
-          className={clsx(
-            "dashboard-bubble-menu absolute right-0 top-[calc(100%+0.5rem)] z-40 w-52 p-1.5",
-            !isOpen && "pointer-events-none",
-          )}
+          inert={!isOpen || undefined}
+          className="dashboard-glass-menu__panel"
         >
           <button
             type="button"
             role="menuitem"
             disabled={loading || coins.length === 0}
+            tabIndex={isOpen ? 0 : -1}
             className="inline-flex min-h-11 w-full items-center justify-start gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-secondary)] transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-accent)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
             onClick={() => {
               downloadMarketCsv(coins);
               closeMenu();
             }}
           >
-            <ExportIcon />
             <span>Export</span>
+            <ExportIcon />
           </button>
-          <ThemeSwitcher compact onAction={closeMenu} />
+          <ThemeSwitcher compact onAction={closeMenu} tabIndex={isOpen ? 0 : -1} />
         </div>
-      )}
+      </div>
     </div>
   );
 }
