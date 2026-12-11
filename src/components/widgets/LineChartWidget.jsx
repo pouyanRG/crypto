@@ -143,7 +143,7 @@ export default function LineChartWidget({
     <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden !p-4 sm:!p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-white/10 [background-image:var(--gradient-primary-soft)] text-[var(--color-accent-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]">
             <ChartIcon />
           </span>
           <div className="min-w-0">
@@ -181,10 +181,10 @@ export default function LineChartWidget({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setRange(item.value)}
-                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold leading-none tracking-[0.04em] transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
+                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold leading-none tracking-[0.04em] transition-[background-color,color,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
                     isActive
-                      ? "[background-image:var(--gradient-primary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-6px_rgba(37,99,235,0.9)]"
-                      : "text-[var(--color-text-secondary)] hover:bg-white/5 hover:text-[var(--color-text-primary)]"
+                      ? "bg-[var(--color-accent)] text-white"
+                      : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]"
                   }`}
                 >
                   {item.label}

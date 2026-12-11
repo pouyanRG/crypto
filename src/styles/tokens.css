@@ -37,7 +37,6 @@
   --color-accent-muted: rgba(59, 130, 246, 0.12);
   --color-up-text: #4ade80;
   --gradient-primary: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  --gradient-primary-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(79, 70, 229, 0.18));
 
   /* ---- Market status (neon on soft translucent) ---- */
   --color-up: #4ade80;
@@ -93,13 +92,8 @@
   /* ---- Elevation ---- */
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
-  --shadow-glow-accent: 0 8px 24px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --chart-grid: rgba(255, 255, 255, 0.06);
   --chart-tooltip: rgba(18, 22, 32, 0.88);
-  --ambient-glow:
-    radial-gradient(58rem 32rem at 8% -12%, rgba(99, 102, 241, 0.2), transparent 62%),
-    radial-gradient(46rem 28rem at 96% -2%, rgba(56, 189, 248, 0.12), transparent 60%),
-    radial-gradient(52rem 36rem at 50% 108%, rgba(79, 70, 229, 0.14), transparent 68%);
 }
 
 [data-theme="light"] {
@@ -138,10 +132,6 @@
   --color-compare-series-3: #4f46e5;
   --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --shadow-float: 0 16px 32px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.06);
-  --shadow-glow-accent: 0 8px 20px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --chart-grid: rgba(15, 23, 42, 0.08);
   --chart-tooltip: rgba(255, 255, 255, 0.92);
-  --ambient-glow:
-    radial-gradient(58rem 32rem at 8% -12%, rgba(99, 102, 241, 0.12), transparent 62%),
-    radial-gradient(46rem 28rem at 96% -2%, rgba(56, 189, 248, 0.1), transparent 60%);
 }

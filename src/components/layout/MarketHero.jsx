@@ -41,14 +41,6 @@ function formatCompactUsd(value) {
   return compactUsdTrimmed.format(value);
 }
 
-function SparkleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0" fill="currentColor">
-      <path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4L12 2Z" />
-    </svg>
-  );
-}
-
 /**
  * @param {{
  *   marketCap: number | null,
@@ -143,13 +135,8 @@ export default function MarketHero({
 
           <div className="market-hero-actions">
             <Link href="/market" className="market-hero-cta">
-              <span className="market-hero-cta-icon" aria-hidden="true">
-                <SparkleIcon />
-              </span>
-              <span className="market-hero-cta-label">Review opportunities</span>
-              <span className="market-hero-cta-arrow" aria-hidden="true">
-                <NavIcon name="arrowRight" className="size-4" />
-              </span>
+              <span className="market-hero-cta-label">View markets</span>
+              <NavIcon name="arrowRight" className="market-hero-cta-arrow size-4 shrink-0" />
             </Link>
           </div>
         </div>

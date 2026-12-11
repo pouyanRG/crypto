@@ -5,7 +5,7 @@ import LiveDataSourceStatus from "./LiveDataSourceStatus";
 
 function BrandMark() {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 shrink-0 rounded-[var(--radius-md)] p-1.5 text-white [background-image:var(--gradient-primary)] shadow-[var(--shadow-glow-accent)]">
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 shrink-0 rounded-[var(--radius-md)] p-1.5 text-white [background-image:var(--gradient-primary)]">
       <path d="M7 18.5 15.2 7l4.8 4.9 5 6.2-2.3.1-3.8-4.5-3.2 3.1-3.9-4.2-4.8 6.4H7Z" fill="currentColor" opacity="0.95" />
     </svg>
   );

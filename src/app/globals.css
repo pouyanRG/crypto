@@ -58,9 +58,6 @@
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-body);
     background-color: var(--color-bg);
-    background-image: var(--ambient-glow);
-    background-attachment: fixed;
-    background-repeat: no-repeat;
     color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -1054,49 +1051,37 @@
   margin-inline-start: auto;
 }
 
-/* Account button: same glass circle and rim treatment as the kebab button,
-   mirrored to the left edge of the title row. */
+/* Account button: a plain bordered circle — the gradient rim, backdrop
+   blur and accent glow were removed for a calm chrome. */
 .dashboard-account-action {
-  --account-ring-top: color-mix(in srgb, var(--color-text-primary) 48%, transparent);
-  --account-ring-bottom: color-mix(in srgb, var(--color-accent-strong) 26%, transparent);
-
   display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background:
-    linear-gradient(color-mix(in srgb, var(--color-neutral) 17%, transparent), color-mix(in srgb, var(--color-neutral) 17%, transparent)) padding-box,
-    linear-gradient(180deg, var(--account-ring-top) 0%, transparent 50%, var(--account-ring-bottom) 100%) border-box;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
   color: var(--color-text-primary);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-accent-text) 36%, transparent));
   transition:
     background-color 0.2s ease,
-    transform 0.2s ease,
     color 0.2s ease;
 }
 
-[data-theme="light"] .dashboard-account-action {
-  background:
-    linear-gradient(color-mix(in srgb, var(--color-accent) 8%, transparent), color-mix(in srgb, var(--color-accent) 8%, transparent)) padding-box,
-    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, transparent 50%, color-mix(in srgb, var(--color-accent-strong) 18%, transparent) 100%) border-box;
-}
-
 .dashboard-account-action:hover {
+  background: var(--color-surface-hover);
   color: var(--color-accent-text);
-  transform: translateY(-1px);
 }
 
 .dashboard-account-action:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-/* iOS-style glass morph menu: the 38px ⋮ button itself expands into the list. */
+/* Morphing menu: the 38px ⋮ button itself expands into the list.
+   The glass treatment (gradient rim, backdrop blur, dot glow, blur-in/out
+   reveals) was replaced with a plain bordered surface; only the calm
+   width/height morph and an opacity fade remain. */
 .dashboard-glass-menu-anchor {
   position: relative;
   inset-block-start: 3.5px;
@@ -1107,11 +1092,6 @@
 }
 
 .dashboard-glass-menu {
-  --glass-menu-fill: color-mix(in srgb, var(--color-neutral) 17%, transparent);
-  --glass-menu-highlight-top: color-mix(in srgb, var(--color-text-primary) 48%, transparent);
-  --glass-menu-highlight-bottom: color-mix(in srgb, var(--color-accent-strong) 26%, transparent);
-  --glass-menu-dot-glow: color-mix(in srgb, var(--color-accent-text) 36%, transparent);
-
   position: absolute;
   inset-inline-end: 0;
   top: 0;
@@ -1121,61 +1101,29 @@
   max-width: calc(100vw - 16px);
   padding: 0;
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background:
-    linear-gradient(var(--glass-menu-fill), var(--glass-menu-fill)) padding-box,
-    linear-gradient(
-      180deg,
-      var(--glass-menu-highlight-top) 0%,
-      transparent 50%,
-      var(--glass-menu-highlight-bottom) 100%
-    ) border-box;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
   color: var(--color-text-primary);
   transition:
     width 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
     height 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
     border-radius 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
-    padding 0.5s cubic-bezier(0.34, 1.35, 0.5, 1);
-  will-change: width, height;
-}
-
-/* Keep the same subtle glass treatment legible when the dashboard uses light mode. */
-[data-theme="light"] .dashboard-glass-menu {
-  --glass-menu-fill: color-mix(in srgb, var(--color-accent) 8%, transparent);
-  --glass-menu-highlight-top: rgba(255, 255, 255, 0.85);
-  --glass-menu-highlight-bottom: color-mix(in srgb, var(--color-accent-strong) 18%, transparent);
-  --glass-menu-dot-glow: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    padding 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
+    background-color 0.2s ease;
 }
 
 .dashboard-glass-menu[data-state="open"] {
   width: 210px;
-  height: 116px;
+  height: 164px;
   padding: 10px;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-elevated);
 }
 
 .dashboard-glass-menu[data-direction="up"] {
   top: auto;
   bottom: 0;
-}
-
-.dashboard-glass-menu[data-direction="down"] {
-  --menu-origin: calc(100% - 20px) 20px;
-}
-
-.dashboard-glass-menu[data-direction="up"] {
-  --menu-origin: calc(100% - 20px) calc(100% - 20px);
-}
-
-[dir="rtl"] .dashboard-glass-menu[data-direction="down"] {
-  --menu-origin: 20px 20px;
-}
-
-[dir="rtl"] .dashboard-glass-menu[data-direction="up"] {
-  --menu-origin: 20px calc(100% - 20px);
 }
 
 .dashboard-glass-menu__trigger {
@@ -1193,7 +1141,7 @@
 }
 
 .dashboard-glass-menu__trigger:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -1202,17 +1150,11 @@
   width: 100%;
   height: 100%;
   place-items: center;
-  filter: drop-shadow(0 0 4px var(--glass-menu-dot-glow));
-  transition:
-    opacity 0.2s ease,
-    filter 0.2s ease,
-    transform 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .dashboard-glass-menu[data-state="open"] .dashboard-glass-menu__dots {
   opacity: 0;
-  filter: blur(8px);
-  transform: scale(0.8);
 }
 
 .dashboard-glass-menu[data-state="open"] .dashboard-glass-menu__trigger {
@@ -1228,28 +1170,19 @@
   flex-direction: column;
   padding: 10px;
   opacity: 0;
-  filter: blur(10px);
-  transform: scale(0.8);
-  transform-origin: var(--menu-origin, top right);
   visibility: hidden;
   pointer-events: none;
   transition:
     opacity 0.3s ease,
-    filter 0.3s ease,
-    transform 0.3s ease,
     visibility 0s linear 0.3s;
 }
 
 .dashboard-glass-menu[data-state="open"] .dashboard-glass-menu__panel {
   opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
   visibility: visible;
   pointer-events: auto;
   transition:
     opacity 0.3s ease 0.1s,
-    filter 0.3s ease 0.1s,
-    transform 0.3s ease 0.1s,
     visibility 0s;
 }
 
@@ -1279,11 +1212,11 @@
 .dashboard-glass-menu [role="menuitem"]:hover,
 .dashboard-glass-menu [role="menuitem"]:active,
 .dashboard-glass-menu [role="menuitem"]:focus-visible {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--color-surface-hover);
 }
 
 .dashboard-glass-menu [role="menuitem"]:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
@@ -1348,7 +1281,6 @@
   flex-shrink: 0;
   border-radius: 999px;
   background: currentColor;
-  box-shadow: 0 0 10px currentColor;
 }
 
 .market-status-chip[data-state="live"] .market-status-dot,
@@ -1357,8 +1289,8 @@
 }
 
 @keyframes status-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
-  50% { opacity: 0.55; box-shadow: 0 0 16px currentColor; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 .market-hero {
@@ -1367,9 +1299,9 @@
   min-width: 0;
 }
 
-/* Summary card: violet/blue ambient wash + glass fill.
-   It is the dashboard's top sheet: edge-to-edge, flush with the top of the
-   page (behind the status bar) and rounded only along the bottom edge. */
+/* Summary card: one flat surface + one hairline border. All gradients,
+   radial washes, backdrop blur and drop shadows were removed for a calm
+   mobile hero — the sheet treatment now comes from padding + border only. */
 .market-summary {
   position: relative;
   isolation: isolate;
@@ -1386,21 +1318,7 @@
   border-start-end-radius: 0;
   border-end-start-radius: 24px;
   border-end-end-radius: 24px;
-  background:
-    radial-gradient(120% 150% at 100% 0%, rgba(99, 102, 241, 0.13), transparent 58%),
-    radial-gradient(90% 120% at 0% 110%, rgba(37, 99, 235, 0.09), transparent 60%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(18, 22, 32, 0.72));
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.22),
-    0 14px 28px -22px rgba(79, 70, 229, 0.28);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-}
-
-[data-theme="light"] .market-summary {
-  background:
-    radial-gradient(120% 150% at 100% 0%, rgba(99, 102, 241, 0.08), transparent 58%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.85));
+  background: var(--color-bg-elevated);
 }
 
 .market-summary-label {
@@ -1474,7 +1392,7 @@
 .market-summary-divider {
   height: 1px;
   margin-block: 1rem;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--color-border) 90%, transparent), transparent);
+  background: var(--color-border-subtle);
 }
 
 .market-summary-meta {
@@ -1501,80 +1419,41 @@
   color: var(--color-text-primary);
 }
 
-/* Primary CTA: electric blue → indigo gradient pill */
+/* Primary CTA: one solid accent fill, plain label + a simple arrow.
+   The gradient, shimmer sweep, glow shadow, sparkle icon and the circular
+   arrow badge were all removed. */
 .market-hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.75rem;
 }
 
-.market-hero-cta,
-.market-hero-export {
+.market-hero-cta {
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   min-height: 3rem;
   padding-inline: 1.15rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   transition:
     transform var(--duration-normal) var(--ease-standard),
-    box-shadow var(--duration-normal) var(--ease-standard),
-    background-color var(--duration-normal) var(--ease-standard),
     opacity var(--duration-normal) var(--ease-standard);
-}
-
-.market-hero-cta {
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-inline: 0.75rem;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: #3b5bdb;
-  background-image: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 28px -12px rgba(37, 99, 235, 0.9);
-}
-
-.market-hero-cta::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.18) 45%, transparent 62%);
-  transform: translateX(-120%);
-  transition: transform 650ms var(--ease-standard);
-  content: "";
-  pointer-events: none;
-}
-
-.market-hero-cta:hover::before {
-  transform: translateX(120%);
 }
 
 .market-hero-cta:hover {
   transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 16px 34px -14px rgba(79, 70, 229, 1);
 }
 
 .market-hero-cta:active {
   transform: translateY(0) scale(0.99);
-}
-
-.market-hero-cta-icon {
-  display: inline-flex;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
 }
 
 .market-hero-cta-label {
@@ -1584,54 +1463,19 @@
 
 .market-hero-cta-arrow {
   display: inline-flex;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  transition: transform var(--duration-normal) var(--ease-standard), background-color var(--duration-normal) var(--ease-standard);
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-standard);
 }
 
 .market-hero-cta:hover .market-hero-cta-arrow {
   transform: translateX(2px);
-  background: rgba(255, 255, 255, 0.24);
 }
 
-.market-hero-export {
-  justify-content: center;
-  border: 1px solid var(--color-border);
-  background: var(--color-glass);
-  color: var(--color-text-primary);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.market-hero-export:hover:not(:disabled) {
-  background: var(--color-surface-hover);
-  transform: translateY(-1px);
-}
-
-.market-hero-export:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.market-hero-export:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.market-hero-cta:focus-visible,
-.market-hero-export:focus-visible {
+.market-hero-cta:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-}
-
-.market-hero-btn-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 @media (min-width: 768px) {
