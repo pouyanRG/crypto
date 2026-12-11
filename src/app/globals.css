@@ -1055,6 +1055,11 @@ textarea,
 }
 
 .dashboard-glass-menu {
+  --glass-menu-fill: rgba(255, 255, 255, 0.12);
+  --glass-menu-highlight-top: rgba(255, 255, 255, 0.45);
+  --glass-menu-highlight-bottom: rgba(255, 255, 255, 0.25);
+  --glass-menu-dot-glow: rgba(255, 255, 255, 0.35);
+
   position: absolute;
   inset-inline-end: 0;
   top: 0;
@@ -1064,15 +1069,14 @@ textarea,
   max-width: calc(100vw - 16px);
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.06));
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass-menu-fill);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.35),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
-    0 4px 14px rgba(0, 0, 0, 0.14);
+    inset 0 1.5px 1px var(--glass-menu-highlight-top),
+    inset 0 -1px 1px var(--glass-menu-highlight-bottom);
   color: var(--color-text-primary);
   transition:
     width 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
@@ -1080,6 +1084,14 @@ textarea,
     border-radius 0.5s cubic-bezier(0.34, 1.35, 0.5, 1),
     padding 0.5s cubic-bezier(0.34, 1.35, 0.5, 1);
   will-change: width, height;
+}
+
+/* Keep the same subtle glass treatment legible when the dashboard uses light mode. */
+[data-theme="light"] .dashboard-glass-menu {
+  --glass-menu-fill: rgba(15, 23, 42, 0.06);
+  --glass-menu-highlight-top: rgba(255, 255, 255, 0.85);
+  --glass-menu-highlight-bottom: rgba(15, 23, 42, 0.12);
+  --glass-menu-dot-glow: rgba(15, 23, 42, 0.24);
 }
 
 .dashboard-glass-menu[data-state="open"] {
@@ -1132,6 +1144,7 @@ textarea,
 .dashboard-glass-menu__dots {
   display: grid;
   place-items: center;
+  filter: drop-shadow(0 0 4px var(--glass-menu-dot-glow));
   transition:
     opacity 0.2s ease,
     filter 0.2s ease,
