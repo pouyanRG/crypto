@@ -60,6 +60,21 @@ describe("MarketHero", () => {
     expect(titleRow).toContainElement(screen.getByRole("button", { name: "Open dashboard options" }));
   });
 
+  it("renders the header inside the summary sheet above the body content", () => {
+    const { container } = render(
+      <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
+    );
+
+    const sheet = container.querySelector(".market-summary");
+    const topbar = container.querySelector(".dashboard-topbar");
+    const body = container.querySelector(".market-summary-body");
+
+    expect(sheet?.firstElementChild).toBe(topbar);
+    expect(sheet?.children[1]).toBe(body);
+    expect(topbar).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
+    expect(body).toContainElement(screen.getByRole("link", { name: /Review opportunities/i }));
+  });
+
   it("formats fractional compact volume with a dollar sign and no trailing zero", () => {
     const fractionalCoins: MarketCoin[] = [
       { ...coins[0], total_volume: 60_500_000_000 },

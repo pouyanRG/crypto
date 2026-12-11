@@ -990,9 +990,23 @@ textarea,
   padding-block: 0 0.25rem;
 }
 
+/* Inside the edge-to-edge hero the menu button aligns with the sheet's
+   content inset instead of the old floating-card offset. */
+.market-summary .dashboard-glass-menu-anchor {
+  inset-inline-end: 0;
+}
+
 @media (max-width: 767px) {
+  /* The dashboard owns its gutters so the hero sheet can bleed to the screen edges. */
   .app-content:has(> .dashboard-shell) {
-    padding-block-start: 3px;
+    width: 100%;
+    padding-inline: 0;
+    padding-block-start: 0;
+  }
+
+  /* Every section below the hero keeps the original page gutter (12px). */
+  .app-content:has(> .dashboard-shell) > .dashboard-shell > :not(.market-hero) {
+    padding-inline: 12px;
   }
 }
 
@@ -1314,34 +1328,37 @@ textarea,
 .market-hero {
   display: grid;
   gap: 1rem;
+  min-width: 0;
 }
 
-/* Summary card: violet/blue ambient wash + glass fill */
+/* Summary card: violet/blue ambient wash + glass fill.
+   It is the dashboard's top sheet: edge-to-edge, flush with the top of the
+   page (behind the status bar) and rounded only along the bottom edge. */
 .market-summary {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 1.15rem;
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
+  min-width: 0;
+  margin: 0;
+  /* Flush with the page sides; the status-bar inset is added on top so the
+     sheet paints behind it while the content starts below it. */
+  padding-block: calc(env(safe-area-inset-top, 0px) + 1rem) 1.15rem;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: 24px;
+  border-end-end-radius: 24px;
   background:
     radial-gradient(120% 150% at 100% 0%, rgba(99, 102, 241, 0.13), transparent 58%),
     radial-gradient(90% 120% at 0% 110%, rgba(37, 99, 235, 0.09), transparent 60%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(18, 22, 32, 0.72));
   box-shadow:
-    var(--shadow-card),
-    0 18px 36px -24px rgba(79, 70, 229, 0.35);
+    0 8px 24px rgba(0, 0, 0, 0.22),
+    0 14px 28px -22px rgba(79, 70, 229, 0.28);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
-}
-
-.market-summary::after {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-  content: "";
-  pointer-events: none;
 }
 
 [data-theme="light"] .market-summary {
@@ -1392,15 +1409,23 @@ textarea,
   color: var(--color-down);
 }
 
+/* The header block sits above this wrapper inside the same card surface;
+   on mobile the body is the positioning context for the inline spark. */
+.market-summary-body {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
 .market-summary-head {
   min-width: 0;
-  padding-right: 7.5rem;
+  padding-inline-end: 7.5rem;
 }
 
 .market-summary-spark {
   position: absolute;
-  top: 1.25rem;
-  right: 1.15rem;
+  inset-block-start: 1.25rem;
+  inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
   padding: 0.25rem 0.25rem 0 0;
   width: 7.25rem;
   pointer-events: none;
@@ -1575,6 +1600,10 @@ textarea,
 
 @media (min-width: 768px) {
   .market-summary {
+    padding: 1.5rem;
+  }
+
+  .market-summary-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
     grid-template-areas:
@@ -1583,12 +1612,12 @@ textarea,
     align-items: center;
     column-gap: 1.75rem;
     row-gap: 0.5rem;
-    padding: 1.5rem;
+    padding-block-start: 0.25rem;
   }
 
   .market-summary-head {
     grid-area: head;
-    padding-right: 0;
+    padding-inline-end: 0;
   }
   .market-summary-spark {
     position: static;

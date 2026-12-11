@@ -74,78 +74,80 @@ export default function MarketHero({
 
   return (
     <section className="market-hero" aria-labelledby="market-overview-title">
-      <div className="dashboard-topbar">
-        <div className="dashboard-title-row">
-          <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
-          <div className="dashboard-topbar-actions">
-            <DashboardActionsMenu coins={coins} loading={loading} />
-          </div>
-        </div>
-
-        <div className="dashboard-meta-row">
-          <p className="dashboard-eyebrow">Portfolio overview</p>
-          <span
-            className="market-status-chip"
-            data-state={statusMeta.state}
-            role="status"
-            aria-label={`Market data status: ${statusMeta.label}`}
-          >
-            <span className="market-status-dot" aria-hidden="true" />
-            {statusMeta.label}
-          </span>
-        </div>
-      </div>
-
       <div className="market-summary">
-        <div className="market-summary-head">
-          <p className="market-summary-label">Total market cap</p>
-          <p className="market-summary-value font-display" aria-busy={loading || undefined}>
-            <span aria-hidden={loading ? true : undefined}>{loading ? "—" : formatMarketCap(marketCap)}</span>
-            <span className="sr-only">
-              {loading
-                ? "Loading total market cap"
-                : `Total market cap ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(marketCap)}`}
+        <div className="dashboard-topbar">
+          <div className="dashboard-title-row">
+            <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
+            <div className="dashboard-topbar-actions">
+              <DashboardActionsMenu coins={coins} loading={loading} />
+            </div>
+          </div>
+
+          <div className="dashboard-meta-row">
+            <p className="dashboard-eyebrow">Portfolio overview</p>
+            <span
+              className="market-status-chip"
+              data-state={statusMeta.state}
+              role="status"
+              aria-label={`Market data status: ${statusMeta.label}`}
+            >
+              <span className="market-status-dot" aria-hidden="true" />
+              {statusMeta.label}
             </span>
-          </p>
-          {marketCapChange != null && (
-            <span className={`market-summary-change font-tabular ${isUp ? "up" : "down"}`}>
-              <NavIcon name={isUp ? "arrowUp" : "arrowDown"} className="size-3.5" />
-              {isUp ? "+" : ""}
-              {Number(marketCapChange).toFixed(2)}%
-              <span className="font-medium opacity-70">· 24h</span>
-            </span>
-          )}
+          </div>
         </div>
 
-        {hasSeries && (
-          <div className="market-summary-spark" style={{ color: trendColor }} aria-hidden="true">
-            <MiniAreaChart id="hero-pulse" data={marketCapSeries} color={trendColor} width={112} height={56} />
+        <div className="market-summary-body">
+          <div className="market-summary-head">
+            <p className="market-summary-label">Total market cap</p>
+            <p className="market-summary-value font-display" aria-busy={loading || undefined}>
+              <span aria-hidden={loading ? true : undefined}>{loading ? "—" : formatMarketCap(marketCap)}</span>
+              <span className="sr-only">
+                {loading
+                  ? "Loading total market cap"
+                  : `Total market cap ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(marketCap)}`}
+              </span>
+            </p>
+            {marketCapChange != null && (
+              <span className={`market-summary-change font-tabular ${isUp ? "up" : "down"}`}>
+                <NavIcon name={isUp ? "arrowUp" : "arrowDown"} className="size-3.5" />
+                {isUp ? "+" : ""}
+                {Number(marketCapChange).toFixed(2)}%
+                <span className="font-medium opacity-70">· 24h</span>
+              </span>
+            )}
           </div>
-        )}
 
-        <div className="market-summary-divider" />
+          {hasSeries && (
+            <div className="market-summary-spark" style={{ color: trendColor }} aria-hidden="true">
+              <MiniAreaChart id="hero-pulse" data={marketCapSeries} color={trendColor} width={112} height={56} />
+            </div>
+          )}
 
-        <dl className="market-summary-meta">
-          <div>
-            <dt className="market-summary-meta-label">24h volume</dt>
-            <dd className="market-summary-meta-value font-tabular">{loading ? "—" : formatCompactUsd(totalVolume)}</dd>
+          <div className="market-summary-divider" />
+
+          <dl className="market-summary-meta">
+            <div>
+              <dt className="market-summary-meta-label">24h volume</dt>
+              <dd className="market-summary-meta-value font-tabular">{loading ? "—" : formatCompactUsd(totalVolume)}</dd>
+            </div>
+            <div>
+              <dt className="market-summary-meta-label">Assets tracked</dt>
+              <dd className="market-summary-meta-value font-tabular">{loading ? "—" : coins.length}</dd>
+            </div>
+          </dl>
+
+          <div className="market-hero-actions">
+            <Link href="/market" className="market-hero-cta">
+              <span className="market-hero-cta-icon" aria-hidden="true">
+                <SparkleIcon />
+              </span>
+              <span className="market-hero-cta-label">Review opportunities</span>
+              <span className="market-hero-cta-arrow" aria-hidden="true">
+                <NavIcon name="arrowRight" className="size-4" />
+              </span>
+            </Link>
           </div>
-          <div>
-            <dt className="market-summary-meta-label">Assets tracked</dt>
-            <dd className="market-summary-meta-value font-tabular">{loading ? "—" : coins.length}</dd>
-          </div>
-        </dl>
-
-        <div className="market-hero-actions">
-          <Link href="/market" className="market-hero-cta">
-            <span className="market-hero-cta-icon" aria-hidden="true">
-              <SparkleIcon />
-            </span>
-            <span className="market-hero-cta-label">Review opportunities</span>
-            <span className="market-hero-cta-arrow" aria-hidden="true">
-              <NavIcon name="arrowRight" className="size-4" />
-            </span>
-          </Link>
         </div>
       </div>
     </section>
