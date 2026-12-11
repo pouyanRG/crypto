@@ -6,6 +6,8 @@ export const NAV_LINKS = [
   { href: "/watchlist", label: "Watchlist", icon: "watchlist" },
 ];
 
+export const MOBILE_NAV_LINKS = NAV_LINKS.filter((link) => link.href !== "/watchlist");
+
 export function isActivePath(pathname, href) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }

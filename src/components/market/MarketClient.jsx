@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import useCoinsMarket from "../../lib/hooks/useCoinsMarket";
+import useTrendingCoins from "../../lib/hooks/useTrendingCoins";
 import { useAppStore } from "../../lib/store/useAppStore";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
@@ -12,7 +13,7 @@ import MarketTable from "./MarketTable";
 
 const PER_PAGE = 100;
 const PAGE_SIZE = 50;
-const TABS = ["all", "gainers", "losers"];
+const TABS = ["all", "trending", "high_volume", "watchlist"];
 const DEFAULTS = { tab: "all", sort: "market_cap", dir: "desc", page: "1", q: "" };
 const SORT_OPTIONS = [
   ["market_cap:desc", "Market cap ↓"],
@@ -32,7 +33,7 @@ const SORT_FIELDS = {
 };
 
 function sortCoins(coins, sort) {
-  const field = SORT_FIELDS[sort.key];
+  const field = SORT_FIELDS[sort.key] ?? SORT_FIELDS.market_cap;
   const direction = sort.direction === "asc" ? 1 : -1;
   return [...coins].sort((a, b) => {
     const first = a[field];
@@ -43,10 +44,9 @@ function sortCoins(coins, sort) {
   });
 }
 
-function filterByTab(coins, tab) {
-  if (tab === "gainers") return coins.filter((coin) => (coin.price_change_percentage_24h ?? 0) > 0);
-  if (tab === "losers") return coins.filter((coin) => (coin.price_change_percentage_24h ?? 0) < 0);
-  return coins;
+function getDefaultSort(tab) {
+  if (tab === "high_volume") return { sort: "volume", dir: "desc" };
+  return { sort: DEFAULTS.sort, dir: DEFAULTS.dir };
 }
 
 function useMarketUrlState() {
@@ -55,20 +55,38 @@ function useMarketUrlState() {
 
   const rawTab = params.get("tab");
   const rawSort = params.get("sort");
+  const rawDir = params.get("dir");
   const tab = TABS.includes(rawTab) ? rawTab : DEFAULTS.tab;
-  const sortKey = rawSort && SORT_FIELDS[rawSort] ? rawSort : DEFAULTS.sort;
-  const direction = params.get("dir") === "asc" ? "asc" : "desc";
+  const defaultSort = getDefaultSort(tab);
+  const sortKey = rawSort && SORT_FIELDS[rawSort] ? rawSort : defaultSort.sort;
+  const direction = rawDir === "asc" || rawDir === "desc" ? rawDir : defaultSort.dir;
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   const q = params.get("q") ?? "";
 
   const update = useCallback(
     (patch) => {
       const next = new URLSearchParams(params.toString());
+      const nextTab = "tab" in patch ? String(patch.tab ?? "") : (next.get("tab") ?? DEFAULTS.tab);
+      const tabDefaults = { ...DEFAULTS, ...getDefaultSort(nextTab) };
+
       for (const [key, value] of Object.entries(patch)) {
         const text = value == null ? "" : String(value);
-        if (text === "" || text === DEFAULTS[key]) next.delete(key);
+        if (text === "" || text === tabDefaults[key]) next.delete(key);
         else next.set(key, text);
       }
+
+      // When the tab changes, drop sort/dir that merely restate the new tab's defaults.
+      if ("tab" in patch) {
+        if (!("sort" in patch)) {
+          const sortValue = next.get("sort") ?? DEFAULTS.sort;
+          if (sortValue === tabDefaults.sort) next.delete("sort");
+        }
+        if (!("dir" in patch)) {
+          const dirValue = next.get("dir") ?? DEFAULTS.dir;
+          if (dirValue === tabDefaults.dir) next.delete("dir");
+        }
+      }
+
       if (!("page" in patch)) next.delete("page");
       const qs = next.toString();
       window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
@@ -119,12 +137,83 @@ export default function MarketClient() {
     return () => clearTimeout(timeout);
   }, [search, q, update]);
 
-  const { data, isLoading, isError, refetch } = useCoinsMarket({ page: 1, perPage: PER_PAGE });
+  const isTrendingTab = tab === "trending";
+  const isWatchlistTab = tab === "watchlist";
+  const isMarketTab = tab === "all" || tab === "high_volume";
+  const marketOrder = tab === "high_volume" ? "volume_desc" : "market_cap_desc";
+
+  const {
+    data: marketData,
+    isLoading: isMarketLoading,
+    isError: isMarketError,
+    refetch: refetchMarket,
+  } = useCoinsMarket({ page: 1, perPage: PER_PAGE, order: marketOrder, enabled: isMarketTab });
+
+  const {
+    data: trendingData,
+    isLoading: isTrendingLoading,
+    isError: isTrendingError,
+    refetch: refetchTrending,
+  } = useTrendingCoins({ enabled: isTrendingTab });
+
+  const trendingIds = useMemo(() => (trendingData ?? []).map((coin) => coin.id), [trendingData]);
+
+  const {
+    data: trendingMarketData,
+    isLoading: isTrendingMarketLoading,
+    isError: isTrendingMarketError,
+    refetch: refetchTrendingMarket,
+  } = useCoinsMarket({
+    ids: trendingIds,
+    perPage: Math.max(trendingIds.length, 1),
+    enabled: isTrendingTab && trendingIds.length > 0,
+  });
+
   const watchlistIds = useAppStore((state) => state.watchlistIds);
   const toggleWatchlist = useAppStore((state) => state.toggleWatchlist);
   const handleToggleWatchlist = useCallback((coin) => toggleWatchlist(coin.id), [toggleWatchlist]);
 
-  const coins = useMemo(() => data ?? [], [data]);
+  const {
+    data: watchlistData,
+    isLoading: isWatchlistLoading,
+    isError: isWatchlistError,
+    refetch: refetchWatchlist,
+  } = useCoinsMarket({
+    ids: watchlistIds,
+    perPage: Math.max(watchlistIds.length, 1),
+    enabled: isWatchlistTab && watchlistIds.length > 0,
+  });
+
+  const coins = useMemo(() => {
+    if (tab === "trending") return trendingMarketData ?? [];
+    if (tab === "watchlist") return watchlistData ?? [];
+    return marketData ?? [];
+  }, [tab, trendingMarketData, watchlistData, marketData]);
+
+  const isLoading = isTrendingTab
+    ? isTrendingLoading || (trendingIds.length > 0 && isTrendingMarketLoading)
+    : isWatchlistTab
+      ? watchlistIds.length > 0 && isWatchlistLoading
+      : isMarketLoading;
+
+  const isError = isTrendingTab
+    ? isTrendingError || (trendingIds.length > 0 && isTrendingMarketError)
+    : isWatchlistTab
+      ? watchlistIds.length > 0 && isWatchlistError
+      : isMarketError;
+
+  const refetch = useCallback(() => {
+    if (isTrendingTab) {
+      refetchTrending();
+      if (trendingIds.length > 0) refetchTrendingMarket();
+      return;
+    }
+    if (isWatchlistTab) {
+      if (watchlistIds.length > 0) refetchWatchlist();
+      return;
+    }
+    refetchMarket();
+  }, [isTrendingTab, isWatchlistTab, refetchTrending, refetchTrendingMarket, refetchWatchlist, refetchMarket, trendingIds.length, watchlistIds.length]);
 
   const visibleCoins = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -134,8 +223,16 @@ export default function MarketClient() {
         (coin) => coin.name?.toLowerCase().includes(term) || coin.symbol?.toLowerCase().includes(term),
       );
     }
-    return sortCoins(filterByTab(result, tab), { key: sortKey, direction });
-  }, [coins, q, tab, sortKey, direction]);
+
+    if (tab === "trending" && sortKey === "market_cap" && direction === "desc") {
+      const order = new Map(trendingIds.map((id, index) => [id, index]));
+      return [...result].sort(
+        (a, b) => (order.get(a.id) ?? Number.POSITIVE_INFINITY) - (order.get(b.id) ?? Number.POSITIVE_INFINITY),
+      );
+    }
+
+    return sortCoins(result, { key: sortKey, direction });
+  }, [coins, q, tab, sortKey, direction, trendingIds]);
 
   const pageCount = Math.max(1, Math.ceil(visibleCoins.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -144,6 +241,18 @@ export default function MarketClient() {
   const handleSort = (key) =>
     update({ sort: key, dir: sortKey === key && direction === "desc" ? "asc" : "desc" });
 
+  const handleTabChange = (next) => {
+    const patch = { tab: next };
+    if (next === "high_volume") {
+      patch.sort = "volume";
+      patch.dir = "desc";
+    } else {
+      patch.sort = "market_cap";
+      patch.dir = "desc";
+    }
+    update(patch);
+  };
+
   const currentSortValue = `${sortKey}:${direction}`;
   const currentSortLabel = SORT_OPTIONS.find(([value]) => value === currentSortValue)?.[1] ?? "Market cap ↓";
 
@@ -151,6 +260,15 @@ export default function MarketClient() {
     update({ page: nextPage });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const emptyMessage =
+    tab === "watchlist" && watchlistIds.length === 0
+      ? "Your watchlist is empty. Star coins from All, Trending, or High Volume to track them here."
+      : q
+        ? `No coins match "${q}"`
+        : tab === "trending"
+          ? "No trending coins available right now"
+          : "No market data available";
 
   return (
     <section className="market-page space-y-5">
@@ -209,7 +327,7 @@ export default function MarketClient() {
         </div>
 
         <div className="md:order-first md:flex-none">
-          <TabsBar active={tab} onChange={(next) => update({ tab: next })} />
+          <TabsBar active={tab} onChange={handleTabChange} />
         </div>
       </div>
 
@@ -224,7 +342,7 @@ export default function MarketClient() {
             loading={isLoading}
             error={isError ? "Could not load market data" : undefined}
             onRetry={refetch}
-            emptyMessage={q ? `No coins match "${q}"` : "No market data available"}
+            emptyMessage={emptyMessage}
           />
         </Card>
 
