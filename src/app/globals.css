@@ -976,12 +976,6 @@
   padding-block: 0 0.25rem;
 }
 
-/* Inside the hero card the menu button aligns with the card's content
-   edge instead of the old floating-card offset. */
-.market-summary .dashboard-glass-menu-anchor {
-  inset-inline-end: 0;
-}
-
 @media (max-width: 767px) {
   /* The hero is a normal card inside the shared gutter now, so the page
      only needs to clear the status bar on notched devices. */
@@ -1000,6 +994,8 @@
   min-height: 1.5rem;
 }
 
+/* The hero is a normal card now: the title row sits at the card's content
+   edge and both circles align with the copy — no edge-pinning offsets. */
 .dashboard-title-row {
   display: flex;
   align-items: center;
@@ -1057,7 +1053,6 @@
    width/height morph and an opacity fade remain. */
 .dashboard-glass-menu-anchor {
   position: relative;
-  inset-inline-end: -5.5px;
   width: 38px;
   height: 38px;
   flex-shrink: 0;
