@@ -44,7 +44,7 @@ describe("MarketHero", () => {
     expect(screen.getByText("Assets tracked").nextElementSibling).toHaveTextContent("2");
   });
 
-  it("places the title and actions first, above the smaller portfolio status row", () => {
+  it("places the title and actions first, above the smaller market status row", () => {
     const { container } = render(
       <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
     );
@@ -54,10 +54,27 @@ describe("MarketHero", () => {
     const metaRow = container.querySelector(".dashboard-meta-row");
     expect(topbar?.firstElementChild).toBe(titleRow);
     expect(topbar?.children[1]).toBe(metaRow);
-    expect(metaRow).toContainElement(screen.getByText("Portfolio overview"));
     expect(metaRow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
     expect(titleRow).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
     expect(titleRow).toContainElement(screen.getByRole("button", { name: "Open dashboard options" }));
+  });
+
+  it("drops the portfolio eyebrow copy from the hero", () => {
+    render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />);
+
+    expect(screen.queryByText("Portfolio overview")).not.toBeInTheDocument();
+  });
+
+  it("mirrors the kebab button with a sign-in action for signed-out visitors", () => {
+    const { container } = render(
+      <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
+    );
+
+    const leftSlot = container.querySelector(".dashboard-title-side");
+    const account = screen.getByRole("link", { name: "Sign in" });
+    expect(leftSlot).toContainElement(account);
+    expect(account).toHaveAttribute("href", "/login");
+    expect(account).toHaveClass("dashboard-account-action");
   });
 
   it("renders the header inside the summary sheet above the body content", () => {

@@ -1020,22 +1020,28 @@ textarea,
   min-height: 1.28rem;
 }
 
-.dashboard-eyebrow {
-  margin: 0;
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-text-muted);
-}
-
 .dashboard-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   min-width: 0;
+}
+
+/* Left slot of the title row: the account button mirrors the ⋮ control. */
+.dashboard-title-side {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  /* Match the kebab's optical offset so both circles share one baseline. */
+  margin-block-start: 3.5px;
+}
+
+.dashboard-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dashboard-title {
@@ -1058,6 +1064,48 @@ textarea,
   align-self: center;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* Account button: same glass circle and rim treatment as the kebab button,
+   mirrored to the left edge of the title row. */
+.dashboard-account-action {
+  --account-ring-top: color-mix(in srgb, var(--color-text-primary) 48%, transparent);
+  --account-ring-bottom: color-mix(in srgb, var(--color-accent-strong) 26%, transparent);
+
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-neutral) 17%, transparent), color-mix(in srgb, var(--color-neutral) 17%, transparent)) padding-box,
+    linear-gradient(180deg, var(--account-ring-top) 0%, transparent 50%, var(--account-ring-bottom) 100%) border-box;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--color-text-primary);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-accent-text) 36%, transparent));
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+[data-theme="light"] .dashboard-account-action {
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-accent) 8%, transparent), color-mix(in srgb, var(--color-accent) 8%, transparent)) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, transparent 50%, color-mix(in srgb, var(--color-accent-strong) 18%, transparent) 100%) border-box;
+}
+
+.dashboard-account-action:hover {
+  color: var(--color-accent-text);
+  transform: translateY(-1px);
+}
+
+.dashboard-account-action:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 /* iOS-style glass morph menu: the 38px ⋮ button itself expands into the list. */

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import MiniAreaChart from "../widgets/MiniAreaChart";
+import AccountAction from "./AccountAction";
 import DashboardActionsMenu from "./DashboardActionsMenu";
 import NavIcon from "./NavIcon";
 
@@ -77,6 +78,9 @@ export default function MarketHero({
       <div className="market-summary">
         <div className="dashboard-topbar">
           <div className="dashboard-title-row">
+            <div className="dashboard-title-side">
+              <AccountAction />
+            </div>
             <h1 id="market-overview-title" className="dashboard-title">Market Overview</h1>
             <div className="dashboard-topbar-actions">
               <DashboardActionsMenu coins={coins} loading={loading} />
@@ -84,7 +88,6 @@ export default function MarketHero({
           </div>
 
           <div className="dashboard-meta-row">
-            <p className="dashboard-eyebrow">Portfolio overview</p>
             <span
               className="market-status-chip"
               data-state={statusMeta.state}
