@@ -73,7 +73,7 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls="dashboard-actions-menu"
-        className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.98]"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-glass)] text-[var(--color-text-secondary)] backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.98]"
         onClick={() => setIsOpen((open) => !open)}
       >
         <NavIcon name="more" />
@@ -83,7 +83,7 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
           id="dashboard-actions-menu"
           role="menu"
           aria-label="Dashboard options"
-          className="absolute right-0 top-0 z-40 w-52 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-2 shadow-[var(--shadow-card)]"
+          className="absolute right-0 top-0 z-40 w-52 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-glass-strong)] p-1.5 shadow-[var(--shadow-float)] backdrop-blur-xl"
         >
           <button
             type="button"

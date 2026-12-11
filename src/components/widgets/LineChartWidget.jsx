@@ -1,7 +1,15 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Card from "../ui/Card";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const RANGES = [
+  { value: "24h", label: "24H", days: 1 },
+  { value: "7d", label: "7D", days: 7 },
+];
 
 const formatValue = (value) =>
   new Intl.NumberFormat("en-US", {
@@ -16,22 +24,24 @@ function getDate(timestamp) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-const formatDate = (timestamp) => {
+const formatAxisDate = (timestamp, range = "7d") => {
   const date = getDate(timestamp);
-  return date
-    ? new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric" }).format(date)
-    : "";
+  if (!date) return "";
+  return new Intl.DateTimeFormat(
+    "en-US",
+    range === "24h" ? { hour: "numeric" } : { month: "short", day: "numeric" },
+  ).format(date);
 };
 
 function ChartIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-5"
+      className="size-4"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -41,51 +51,15 @@ function ChartIcon() {
   );
 }
 
-function CalendarIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-3.5 shrink-0"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="4.5" width="14" height="12" rx="2" />
-      <path d="M6.5 3v3M13.5 3v3M3 8h14" />
-    </svg>
-  );
-}
-
-function CurrencyIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-3.5 shrink-0"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="10" cy="10" r="7.25" />
-      <path d="M12.5 7.5h-3a1.75 1.75 0 0 0 0 3.5h1a1.75 1.75 0 0 1 0 3.5h-3M10 5.75v8.5" />
-    </svg>
-  );
-}
-
 function ClockIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="size-4"
+      className="size-3.5"
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -106,33 +80,30 @@ function MarketTooltip({ active, payload, label, xKey }) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="min-w-48 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3 shadow-[var(--shadow-float)]"
+      className="min-w-44 rounded-[var(--radius-lg)] border border-white/10 p-3 shadow-[var(--shadow-float)] backdrop-blur-md"
+      style={{ backgroundColor: "var(--chart-tooltip)" }}
     >
-      <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]">
-          <ClockIcon />
-        </span>
+      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)]">
+        <ClockIcon />
         {date ? (
           <time dateTime={date.toISOString()}>
             {new Intl.DateTimeFormat("en-US", {
               month: "short",
               day: "numeric",
-              year: "numeric",
               hour: "numeric",
               minute: "2-digit",
             }).format(date)}
           </time>
         ) : (
-          <span>Selected time</span>
+          <span>Selected point</span>
         )}
       </div>
-      <div className="my-3 h-px bg-[var(--color-border-subtle)]" />
-      <div className="flex items-center justify-between gap-5">
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-text-secondary)]">
-          <span aria-hidden="true" className="size-2 rounded-full bg-[var(--color-accent)]" />
+      <div className="mt-2 flex items-baseline justify-between gap-4">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)]">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--color-accent-text)] shadow-[0_0_8px_var(--color-accent)]" />
           {point.name ?? "Market cap"}
         </span>
-        <strong className="font-tabular text-sm font-semibold text-[var(--color-text-primary)]">
+        <strong className="font-tabular text-sm font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
           {formatValue(Number(point.value))}
         </strong>
       </div>
@@ -146,72 +117,111 @@ export default function LineChartWidget({
   dataKey = "value",
   xKey = "timestamp",
 }) {
-  const [heading, range] = title.split(" · ", 2);
+  const [range, setRange] = useState("7d");
+
+  const visibleData = useMemo(() => {
+    if (range === "7d" || data.length < 2) return data;
+    const lastTimestamp = Number(data[data.length - 1]?.[xKey]);
+    if (!Number.isFinite(lastTimestamp)) return data;
+    const cutoff = lastTimestamp - DAY_MS;
+    const slice = data.filter((point) => Number(point[xKey]) >= cutoff);
+    return slice.length > 1 ? slice : data.slice(-2);
+  }, [data, range, xKey]);
+
+  const activeRange = RANGES.find((item) => item.value === range) ?? RANGES[1];
+  const chartLabel = `Market capitalization trend, last ${activeRange.days === 1 ? "24 hours" : "7 days"}`;
 
   return (
-    <Card
-      as="section"
-      aria-labelledby="market-cap-chart-title"
-      className="border-[var(--color-border-subtle)] !p-4 sm:!p-6"
-    >
-      <div className="market-cap-chart-header mb-6 flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="market-cap-chart-icon flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-lg)] text-[var(--color-accent-text)]">
+    <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden !p-4 sm:!p-6">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-white/10 [background-image:var(--gradient-primary-soft)] text-[var(--color-accent-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
             <ChartIcon />
           </span>
           <div className="min-w-0">
             <h2
               id="market-cap-chart-title"
-              aria-label={title}
-              className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold leading-snug tracking-[var(--letter-spacing-heading)] text-[var(--color-text-primary)] sm:text-lg"
+              aria-label={`${title}, ${activeRange.days === 1 ? "24 hours" : "7 days"}`}
+              className="truncate text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text-primary)]"
             >
-              <span className="truncate">{heading}</span>
-              {range && (
-                <span className="market-cap-chart-range inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-pill)] px-2 py-1 text-[11px] font-semibold tracking-normal">
-                  <CalendarIcon />
-                  {range}
-                </span>
-              )}
+              {title}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
-              Total crypto market capitalization
+            <p className="mt-0.5 truncate text-[11px] font-medium text-[var(--color-text-muted)]">
+              Market cap · {activeRange.days === 1 ? "24H" : "7D"}
             </p>
           </div>
         </div>
-        <span className="market-cap-chart-currency inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[var(--radius-pill)] px-3 text-xs font-semibold tracking-wide">
-          <CurrencyIcon />
-          USD
-        </span>
+
+        <div className="ml-auto flex items-center gap-2">
+          <span
+            translate="no"
+            className="inline-flex min-h-8 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] px-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--color-text-secondary)] backdrop-blur-md"
+            title="Values in US dollars"
+          >
+            USD
+          </span>
+          <div
+            role="group"
+            aria-label="Chart timeframe"
+            className="inline-flex items-center gap-0.5 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] p-1 backdrop-blur-md"
+          >
+            {RANGES.map((item) => {
+              const isActive = item.value === range;
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setRange(item.value)}
+                  className={`inline-flex min-h-8 min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold tracking-[0.04em] transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
+                    isActive
+                      ? "[background-image:var(--gradient-primary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-6px_rgba(37,99,235,0.9)]"
+                      : "text-[var(--color-text-secondary)] hover:bg-white/5 hover:text-[var(--color-text-primary)]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="h-72 w-full sm:h-80">
+      <div className="h-60 w-full sm:h-72" role="img" aria-label={chartLabel}>
         {data.length === 0 ? (
           <div className="flex h-full items-center justify-center text-sm text-[var(--color-text-secondary)]">
             No chart data available
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} accessibilityLayer={false} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <AreaChart data={visibleData} accessibilityLayer={false} margin={{ top: 12, right: 4, left: 4, bottom: 0 }}>
               <defs>
                 <linearGradient id="market-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={0.32} />
+                  <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={0.2} />
+                  <stop offset="45%" stopColor="var(--color-accent)" stopOpacity={0.08} />
                   <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="market-stroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#38bdf8" />
+                  <stop offset="55%" stopColor="var(--color-accent)" />
+                  <stop offset="100%" stopColor="#818cf8" />
                 </linearGradient>
               </defs>
               <XAxis
                 dataKey={xKey}
-                tickFormatter={formatDate}
-                tick={{ fill: "var(--color-text-secondary)", fontSize: 12, fontWeight: 500 }}
+                tickFormatter={(value) => formatAxisDate(value, range)}
+                tick={{ fill: "var(--color-text-muted)", fontSize: 10, fontWeight: 500 }}
                 tickLine={false}
-                axisLine={{ stroke: "var(--color-border)" }}
-                minTickGap={40}
-                tickMargin={12}
+                axisLine={false}
+                minTickGap={44}
+                tickMargin={10}
+                height={26}
               />
               <YAxis hide domain={["auto", "auto"]} />
               <Tooltip
                 content={<MarketTooltip xKey={xKey} />}
-                cursor={{ stroke: "var(--color-border)", strokeDasharray: "4 4" }}
-                animationDuration={200}
+                cursor={{ stroke: "rgba(255,255,255,0.18)", strokeWidth: 1 }}
+                animationDuration={180}
                 animationEasing="cubic-bezier(0.2,0,0,1)"
                 isAnimationActive="auto"
               />
@@ -219,15 +229,15 @@ export default function LineChartWidget({
                 type="monotone"
                 dataKey={dataKey}
                 name="Market cap"
-                stroke="var(--color-accent)"
+                stroke="url(#market-stroke)"
                 fill="url(#market-area)"
                 strokeWidth={2}
                 dot={false}
                 activeDot={{
-                  r: 4,
-                  fill: "var(--color-accent)",
-                  stroke: "var(--color-bg-elevated)",
-                  strokeWidth: 2,
+                  r: 4.5,
+                  fill: "var(--color-bg-elevated)",
+                  stroke: "var(--color-accent-text)",
+                  strokeWidth: 2.5,
                 }}
               />
             </AreaChart>

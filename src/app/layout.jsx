@@ -15,16 +15,8 @@ const inter = localFont({
   display: "swap",
 });
 
-const jetbrainsMono = localFont({
-  src: [
-    { path: "../../public/fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "../../public/fonts/jetbrains-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-mono",
-  display: "swap",
-});
-
+/* Geometric sans only — no monospace/terminal fonts. Inter is the UI
+   sans (SF Pro-like); Space Grotesk is reserved for display numerals. */
 const spaceGrotesk = localFont({
   src: [
     { path: "../../public/fonts/space-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -75,7 +67,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       dir="ltr"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full bg-[var(--color-bg)] text-[var(--color-text-primary)] font-sans">

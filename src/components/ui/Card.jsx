@@ -1,11 +1,15 @@
 import clsx from "clsx";
 
 const VARIANTS = {
-  default: "border border-[var(--color-border)] bg-[var(--color-surface)]",
-  elevated: "border border-[var(--color-border)] bg-[var(--color-bg-elevated)]",
+  default:
+    "border border-[var(--color-border)] bg-[var(--color-glass-strong)] shadow-[var(--shadow-card)] backdrop-blur-xl",
+  elevated:
+    "border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[var(--shadow-card)]",
   outlined: "border border-[var(--color-border)] bg-transparent",
-  interactive: "border border-[var(--color-border)] bg-[var(--color-surface)] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-standard)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] active:translate-y-px",
-  compact: "border border-[var(--color-border)] bg-[var(--color-surface)] p-3",
+  interactive:
+    "border border-[var(--color-border)] bg-[var(--color-glass-strong)] shadow-[var(--shadow-card)] backdrop-blur-xl transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-standard)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] active:translate-y-px",
+  compact:
+    "border border-[var(--color-border)] bg-[var(--color-glass-strong)] p-3 shadow-[var(--shadow-card)] backdrop-blur-xl",
 };
 
 /** @param {{ as?: import("react").ElementType, variant?: string, className?: string, children?: import("react").ReactNode, onClick?: (event: import("react").KeyboardEvent | import("react").MouseEvent) => void, [key: string]: any }} props */
