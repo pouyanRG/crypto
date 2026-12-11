@@ -990,12 +990,6 @@ textarea,
   padding-block: 0 0.25rem;
 }
 
-/* Inside the edge-to-edge hero the menu button aligns with the sheet's
-   content inset instead of the old floating-card offset. */
-.market-summary .dashboard-glass-menu-anchor {
-  inset-inline-end: 0;
-}
-
 @media (max-width: 767px) {
   /* The dashboard owns its gutters so the hero sheet can bleed to the screen edges. */
   .app-content:has(> .dashboard-shell) {
@@ -1021,10 +1015,20 @@ textarea,
 }
 
 .dashboard-title-row {
+  /* The two circular controls sit 6px from the sheet's top and side edges.
+     Negative margins cancel the sheet's 1rem top padding and its 20px inline
+     padding (plus any device safe-area inset) without touching the rest of
+     the hero copy, which keeps the wider content gutter. */
+  --dashboard-control-inset: 6px;
+
   display: flex;
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
+  margin-block-start: calc(var(--dashboard-control-inset) - 1rem);
+  margin-inline:
+    calc(var(--dashboard-control-inset) - max(20px, env(safe-area-inset-left, 0px)))
+    calc(var(--dashboard-control-inset) - max(20px, env(safe-area-inset-right, 0px)));
 }
 
 /* Left slot of the title row: the account button mirrors the ⋮ control. */
@@ -1032,8 +1036,6 @@ textarea,
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  /* Match the kebab's optical offset so both circles share one baseline. */
-  margin-block-start: 3.5px;
 }
 
 .dashboard-topbar-actions {
@@ -1091,8 +1093,6 @@ textarea,
 /* iOS-style glass morph menu: the 38px ⋮ button itself expands into the list. */
 .dashboard-glass-menu-anchor {
   position: relative;
-  inset-block-start: 3.5px;
-  inset-inline-end: -5.5px;
   width: 38px;
   height: 38px;
   flex-shrink: 0;
@@ -1629,6 +1629,13 @@ textarea,
 @media (min-width: 768px) {
   .market-summary {
     padding: 1.5rem;
+  }
+
+  /* The sheet switches to a 1.5rem content inset on wide screens, so the two
+     top controls re-cancel that value to stay 6px from the sheet edges. */
+  .dashboard-title-row {
+    margin-block-start: calc(var(--dashboard-control-inset) - 1.5rem);
+    margin-inline: calc(var(--dashboard-control-inset) - 1.5rem);
   }
 
   .market-summary-body {
