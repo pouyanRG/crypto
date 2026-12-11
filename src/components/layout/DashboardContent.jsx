@@ -141,7 +141,6 @@ export default function DashboardContent() {
       <MarketHero
         marketCap={marketCap}
         marketCapChange={coins.length ? marketCapChange : null}
-        marketCapSeries={marketCapSeries}
         coins={coins}
         loading={isLoading}
         status={pulseStatus}
