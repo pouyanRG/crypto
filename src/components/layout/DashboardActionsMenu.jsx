@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import NavIcon from "./NavIcon";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -8,7 +9,7 @@ const CLOSED_SIZE = 40;
 const OPEN_WIDTH = 210;
 const ITEM_HEIGHT = 48;
 const PANEL_PADDING = 10;
-const ITEM_COUNT = 2;
+const ITEM_COUNT = 3;
 const OPEN_HEIGHT = PANEL_PADDING * 2 + ITEM_COUNT * ITEM_HEIGHT;
 
 function downloadMarketCsv(coins) {
@@ -123,6 +124,16 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
           inert={!isOpen || undefined}
           className="dashboard-glass-menu__panel"
         >
+          <Link
+            href="/watchlist"
+            role="menuitem"
+            tabIndex={isOpen ? 0 : -1}
+            className="inline-flex min-h-11 w-full items-center justify-start gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-secondary)] transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-accent)] active:scale-[0.98]"
+            onClick={closeMenu}
+          >
+            <span>Watchlist</span>
+            <NavIcon name="watchlist" className="size-5" />
+          </Link>
           <button
             type="button"
             role="menuitem"

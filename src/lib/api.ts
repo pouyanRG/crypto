@@ -44,6 +44,7 @@ export interface MarketsQuery {
   perPage?: number;
   ids?: string[];
   sparkline?: boolean;
+  order?: string;
 }
 
 export function getMarketsUrl({
@@ -51,10 +52,11 @@ export function getMarketsUrl({
   perPage = 50,
   ids = [],
   sparkline = true,
+  order = "market_cap_desc",
 }: MarketsQuery = {}): string {
   const params = new URLSearchParams({
     vs_currency: "usd",
-    order: "market_cap_desc",
+    order,
     per_page: String(perPage),
     page: String(page),
     sparkline: String(sparkline),

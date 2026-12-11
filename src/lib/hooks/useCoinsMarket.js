@@ -9,13 +9,14 @@ export default function useCoinsMarket(options = {}) {
     perPage = 50,
     ids = [],
     sparkline = true,
+    order = "market_cap_desc",
     refreshInterval = 60000,
     enabled = true,
   } = options;
-  const key = getMarketsUrl({ page, perPage, ids, sparkline });
+  const key = getMarketsUrl({ page, perPage, ids, sparkline, order });
 
   return useQuery({
-    queryKey: ["markets", page, perPage, ids, sparkline],
+    queryKey: ["markets", page, perPage, ids, sparkline, order],
     queryFn: ({ signal }) => fetcher(key, { signal }),
     enabled,
     placeholderData: keepPreviousData,

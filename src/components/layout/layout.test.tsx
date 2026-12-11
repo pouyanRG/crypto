@@ -54,15 +54,23 @@ describe("shared layout", () => {
 
     const desktopNav = screen.getByRole("navigation", { name: "Primary navigation" });
     expect(within(desktopNav).getByRole("link", { name: "Markets" })).toHaveClass("min-h-11");
-    const mobileLinks = screen.getAllByRole("link").filter((link) => link.closest('[aria-label="Mobile navigation"]'));
-    expect(mobileLinks).toHaveLength(5);
+    expect(within(desktopNav).getByRole("link", { name: "Watchlist" })).toBeInTheDocument();
+
+    const mobileNav = screen.getByRole("navigation", { name: "Mobile navigation" });
+    const mobileLinks = within(mobileNav).getAllByRole("link");
+    expect(mobileLinks).toHaveLength(4);
+    expect(mobileLinks.map((link) => link.textContent)).toEqual(["Dashboard", "Markets", "Discover", "Compare"]);
     expect(mobileLinks.every((link) => link.className.includes("min-h-18"))).toBe(true);
+    expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
+
+    const moreButton = within(mobileNav).getByRole("button", { name: "More options" });
+    expect(moreButton).toHaveClass("min-h-18");
+    expect(moreButton).toHaveClass("w-full");
 
     const activeMobileLink = mobileLinks.find((link) => link.getAttribute("aria-current") === "page");
     expect(activeMobileLink).toBeDefined();
     expect(activeMobileLink).toHaveClass("mobile-tab-link-active");
     expect(activeMobileLink?.querySelector("span[aria-hidden='true']")).toBeNull();
-    expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
   });
 
   it("hides the header below the desktop breakpoint", () => {
@@ -95,19 +103,20 @@ describe("shared layout", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(menu).toHaveAttribute("aria-hidden", "true");
     expect(menu).toHaveAttribute("inert");
-    expect([...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].every((item) => item.tabIndex === -1)).toBe(true);
+    expect([...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].every((item) => item.tabIndex === -1)).toBe(true);
 
     fireEvent.click(trigger);
     const openMenu = screen.getByRole("menu", { name: "Dashboard options" });
     expect(openMenu).toHaveAttribute("data-state", "open");
     expect(morph).toHaveAttribute("data-state", "open");
     expect(morph).toHaveAttribute("data-direction", "down");
-    expect(morph).toHaveStyle({ width: "210px", height: "116px" });
+    expect(morph).toHaveStyle({ width: "210px", height: "164px" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(trigger).toHaveAttribute("tabindex", "-1");
     expect(openMenu).not.toHaveAttribute("inert");
-    expect([...openMenu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].every((item) => item.tabIndex === 0 || item.disabled)).toBe(true);
+    expect([...openMenu.querySelectorAll<HTMLElement>('[role="menuitem"]')].every((item) => item.tabIndex === 0 || (item instanceof HTMLButtonElement && item.disabled))).toBe(true);
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+      "Watchlist",
       "Export",
       "Light theme",
     ]);
