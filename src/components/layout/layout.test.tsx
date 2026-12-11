@@ -75,18 +75,31 @@ describe("shared layout", () => {
     expect(screen.getByRole("banner")).toHaveClass("hidden", "md:block");
   });
 
-  it("opens dashboard options and switches the theme", () => {
+  it("morphs dashboard options into a glass menu and closes it accessibly", () => {
     const { container } = render(<DashboardActionsMenu />);
 
+    const morph = container.querySelector<HTMLDivElement>(".dashboard-glass-menu");
+    const menu = container.querySelector<HTMLDivElement>("#dashboard-actions-menu");
+    if (!morph || !menu) throw new Error("The dashboard glass menu should render while closed.");
     const trigger = screen.getByRole("button", { name: "Open dashboard options" });
-    expect(trigger).toHaveClass("active:scale-[0.92]");
+
+    expect(morph).toHaveAttribute("data-state", "closed");
+    expect(morph).toHaveStyle({ width: "56px", height: "56px" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(menu).toHaveAttribute("aria-hidden", "true");
+    expect(menu).toHaveAttribute("inert");
+    expect([...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].every((item) => item.tabIndex === -1)).toBe(true);
 
     fireEvent.click(trigger);
-    const menu = screen.getByRole("menu", { name: "Dashboard options" });
-    expect(menu).toBeInTheDocument();
-    expect(menu).toHaveClass("dashboard-bubble-menu");
-    expect(menu).toHaveAttribute("data-state", "open");
-    expect(trigger.querySelector("svg")).toHaveClass("rotate-90");
+    const openMenu = screen.getByRole("menu", { name: "Dashboard options" });
+    expect(openMenu).toHaveAttribute("data-state", "open");
+    expect(morph).toHaveAttribute("data-state", "open");
+    expect(morph).toHaveAttribute("data-direction", "down");
+    expect(morph).toHaveStyle({ width: "210px", height: "116px" });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(trigger).toHaveAttribute("tabindex", "-1");
+    expect(openMenu).not.toHaveAttribute("inert");
+    expect([...openMenu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].every((item) => item.tabIndex === 0 || item.disabled)).toBe(true);
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
       "Export",
       "Light theme",
@@ -94,19 +107,43 @@ describe("shared layout", () => {
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
-    expect(container.querySelector("#dashboard-actions-menu")).toHaveAttribute("data-state", "closed");
+    expect(menu).toHaveAttribute("data-state", "closed");
+    expect(menu).toHaveAttribute("aria-hidden", "true");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveFocus();
 
     fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
-    expect(container.querySelector("#dashboard-actions-menu")).toHaveAttribute("data-state", "closed");
+    expect(menu).toHaveAttribute("data-state", "closed");
 
     fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Switch to light theme" }));
 
     expect(useAppStore.getState().theme).toBe("light");
     expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
+    expect(menu).toHaveAttribute("data-state", "closed");
+  });
+
+  it("opens the glass menu upward when the trigger is near the viewport bottom", () => {
+    const { container } = render(<DashboardActionsMenu />);
+    const trigger = screen.getByRole("button", { name: "Open dashboard options" });
+    const top = window.innerHeight - 68;
+    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue({
+      x: 300,
+      y: top,
+      top,
+      left: 300,
+      right: 356,
+      bottom: top + 56,
+      width: 56,
+      height: 56,
+      toJSON: () => ({}),
+    } as DOMRect);
+
+    fireEvent.click(trigger);
+
+    expect(container.querySelector(".dashboard-glass-menu")).toHaveAttribute("data-direction", "up");
   });
 
   it("toggles the persisted theme through the shared store", () => {
