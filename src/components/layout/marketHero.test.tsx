@@ -16,10 +16,12 @@ describe("MarketHero", () => {
 
   afterEach(cleanup);
 
-  it("uses a compact heading instead of the old oversized title", () => {
+  it("hides the Market Overview title visually but keeps it for assistive tech", () => {
     render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Market Overview" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1, name: "Market Overview" });
+    expect(heading).toHaveClass("sr-only");
+    expect(heading).not.toHaveClass("dashboard-title");
     expect(screen.queryByText(/Tracked crypto market snapshot/i)).not.toBeInTheDocument();
   });
 
@@ -44,7 +46,7 @@ describe("MarketHero", () => {
     expect(screen.getByText("Assets tracked").nextElementSibling).toHaveTextContent("2");
   });
 
-  it("places the title and actions first, above the smaller market status row", () => {
+  it("places the account button and actions first, above the smaller market status row", () => {
     const { container } = render(
       <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
     );

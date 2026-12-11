@@ -1036,34 +1036,14 @@ textarea,
   margin-block-start: 3.5px;
 }
 
-.dashboard-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dashboard-title {
-  margin: 0;
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  color: var(--color-text-primary);
-}
-
-@media (min-width: 640px) {
-  .dashboard-title { font-size: 1.75rem; }
-}
-
 .dashboard-topbar-actions {
   display: flex;
   flex-shrink: 0;
   align-self: center;
   align-items: center;
   gap: 0.5rem;
+  /* The title is screen-reader only now, so the kebab takes the trailing edge. */
+  margin-inline-start: auto;
 }
 
 /* Account button: same glass circle and rim treatment as the kebab button,
