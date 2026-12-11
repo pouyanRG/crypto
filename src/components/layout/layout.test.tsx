@@ -57,6 +57,11 @@ describe("shared layout", () => {
     const mobileLinks = screen.getAllByRole("link").filter((link) => link.closest('[aria-label="Mobile navigation"]'));
     expect(mobileLinks).toHaveLength(5);
     expect(mobileLinks.every((link) => link.className.includes("h-14"))).toBe(true);
+
+    const activeMobileLink = mobileLinks.find((link) => link.getAttribute("aria-current") === "page");
+    expect(activeMobileLink).toBeDefined();
+    const dot = activeMobileLink?.querySelector("span[aria-hidden='true']");
+    expect(dot).toHaveClass("mt-[2px]", "opacity-100");
   });
 
   it("hides the header below the desktop breakpoint", () => {
@@ -71,10 +76,17 @@ describe("shared layout", () => {
   });
 
   it("opens dashboard options and switches the theme", () => {
-    render(<DashboardActionsMenu />);
+    const { container } = render(<DashboardActionsMenu />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
-    expect(screen.getByRole("menu", { name: "Dashboard options" })).toBeInTheDocument();
+    const trigger = screen.getByRole("button", { name: "Open dashboard options" });
+    expect(trigger).toHaveClass("active:scale-[0.92]");
+
+    fireEvent.click(trigger);
+    const menu = screen.getByRole("menu", { name: "Dashboard options" });
+    expect(menu).toBeInTheDocument();
+    expect(menu).toHaveClass("dashboard-bubble-menu");
+    expect(menu).toHaveAttribute("data-state", "open");
+    expect(trigger.querySelector("svg")).toHaveClass("rotate-90");
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
       "Export",
       "Light theme",
@@ -82,6 +94,13 @@ describe("shared layout", () => {
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
+    expect(container.querySelector("#dashboard-actions-menu")).toHaveAttribute("data-state", "closed");
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
+    expect(container.querySelector("#dashboard-actions-menu")).toHaveAttribute("data-state", "closed");
 
     fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Switch to light theme" }));

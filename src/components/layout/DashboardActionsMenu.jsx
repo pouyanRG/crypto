@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
+import { useCallback, useEffect, useRef, useState } from "react";
 import NavIcon from "./NavIcon";
 import ThemeSwitcher from "./ThemeSwitcher";
 
@@ -40,18 +41,44 @@ function ExportIcon() {
 
 export default function DashboardActionsMenu({ coins = [], loading = false }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isRendered, setIsRendered] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openMenu = useCallback(() => {
+    clearCloseTimer();
+    setIsRendered(true);
+    setIsOpen(true);
+  }, [clearCloseTimer]);
+
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsRendered(false);
+      closeTimerRef.current = null;
+    }, 220);
+  }, [clearCloseTimer]);
+
+  useEffect(() => clearCloseTimer, [clearCloseTimer]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const handlePointerDown = (event) => {
-      if (!menuRef.current?.contains(event.target)) setIsOpen(false);
+      if (!menuRef.current?.contains(event.target)) closeMenu();
     };
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        closeMenu();
         triggerRef.current?.focus();
       }
     };
@@ -62,7 +89,7 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [closeMenu, isOpen]);
 
   return (
     <div ref={menuRef} className="relative md:hidden">
@@ -73,17 +100,39 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls="dashboard-actions-menu"
-        className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-glass)] text-[var(--color-text-secondary)] backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.98]"
-        onClick={() => setIsOpen((open) => !open)}
+        className={clsx(
+          "inline-flex size-11 items-center justify-center rounded-full border backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.92]",
+          isOpen
+            ? "border-[var(--color-border-strong)] bg-[var(--color-surface-hover)] text-[var(--color-text-primary)]"
+            : "border-[var(--color-border)] bg-[var(--color-glass)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]",
+        )}
+        onClick={() => (isOpen ? closeMenu() : openMenu())}
       >
-        <NavIcon name="more" />
+        <NavIcon
+          name="more"
+          className={clsx(
+            "transition-transform duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+            isOpen && "rotate-90",
+          )}
+        />
       </button>
-      {isOpen && (
+      {isRendered && (
         <div
           id="dashboard-actions-menu"
           role="menu"
           aria-label="Dashboard options"
-          className="absolute right-0 top-0 z-40 w-52 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-glass-strong)] p-1.5 shadow-[var(--shadow-float)] backdrop-blur-xl"
+          aria-hidden={!isOpen || undefined}
+          data-state={isOpen ? "open" : "closed"}
+          onAnimationEnd={(event) => {
+            if (!isOpen && event.target === event.currentTarget) {
+              clearCloseTimer();
+              setIsRendered(false);
+            }
+          }}
+          className={clsx(
+            "dashboard-bubble-menu absolute right-0 top-[calc(100%+0.5rem)] z-40 w-52 p-1.5",
+            !isOpen && "pointer-events-none",
+          )}
         >
           <button
             type="button"
@@ -92,13 +141,13 @@ export default function DashboardActionsMenu({ coins = [], loading = false }) {
             className="inline-flex min-h-11 w-full items-center justify-start gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-secondary)] transition-[background-color,color,transform] duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-accent)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
             onClick={() => {
               downloadMarketCsv(coins);
-              setIsOpen(false);
+              closeMenu();
             }}
           >
             <ExportIcon />
             <span>Export</span>
           </button>
-          <ThemeSwitcher compact onAction={() => setIsOpen(false)} />
+          <ThemeSwitcher compact onAction={closeMenu} />
         </div>
       )}
     </div>
