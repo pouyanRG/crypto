@@ -93,7 +93,7 @@ describe("shared layout", () => {
     const trigger = screen.getByRole("button", { name: "Open dashboard options" });
 
     expect(morph).toHaveAttribute("data-state", "closed");
-    expect(morph).toHaveStyle({ width: "40px", height: "40px" });
+    expect(morph).toHaveStyle({ width: "38px", height: "38px" });
     expect(trigger).toHaveClass("dashboard-glass-menu__trigger");
     const dots = [...morph.querySelectorAll<SVGCircleElement>(".dashboard-glass-menu__dots circle")];
     expect(dots).toHaveLength(3);

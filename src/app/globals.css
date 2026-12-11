@@ -1046,11 +1046,11 @@ textarea,
   gap: 0.5rem;
 }
 
-/* iOS-style glass morph menu: the 40px ⋮ button itself expands into the list. */
+/* iOS-style glass morph menu: the 38px ⋮ button itself expands into the list. */
 .dashboard-glass-menu-anchor {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
@@ -1064,8 +1064,8 @@ textarea,
   inset-inline-end: 0;
   top: 0;
   z-index: 40;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   max-width: calc(100vw - 16px);
   padding: 0;
   overflow: hidden;
@@ -1130,11 +1130,11 @@ textarea,
   position: absolute;
   inset: 0;
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   place-items: center;
   border: 0;
-  border-radius: 20px;
+  border-radius: 50%;
   background: transparent;
   color: var(--color-text-primary);
   cursor: pointer;
@@ -1147,6 +1147,8 @@ textarea,
 
 .dashboard-glass-menu__dots {
   display: grid;
+  width: 100%;
+  height: 100%;
   place-items: center;
   filter: drop-shadow(0 0 4px var(--glass-menu-dot-glow));
   transition:
