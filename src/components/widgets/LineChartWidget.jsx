@@ -206,9 +206,9 @@ export default function LineChartWidget({
   };
 
   return (
-    <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden !p-4 sm:!p-6">
+    <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2">
           <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]">
             <ChartIcon />
           </span>
@@ -216,11 +216,11 @@ export default function LineChartWidget({
             <h2
               id="market-cap-chart-title"
               aria-label={`${title}, ${activeRange.days === 1 ? "24 hours" : "7 days"}`}
-              className="truncate text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text-primary)]"
+              className="truncate text-base font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text-primary)]"
             >
               {title}
             </h2>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-[var(--color-text-muted)]">
+            <p className="mt-1 truncate text-xs font-medium text-[var(--color-text-muted)]">
               Market cap · USD · {activeRange.days === 1 ? "24H" : "7D"}
             </p>
           </div>
@@ -230,7 +230,7 @@ export default function LineChartWidget({
           <div
             role="group"
             aria-label="Chart timeframe"
-            className="inline-flex h-10 items-center gap-0.5 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] p-[3px]"
+            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] p-1"
           >
             {RANGES.map((item) => {
               const isActive = item.value === range;
@@ -240,7 +240,7 @@ export default function LineChartWidget({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => selectRange(item.value)}
-                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold leading-none tracking-[0.04em] transition-[background-color,color,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
+                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-3 text-xs font-semibold leading-none tracking-[0.04em] transition-[background-color,color,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
                     isActive
                       ? "bg-[var(--color-accent)] text-white"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]"

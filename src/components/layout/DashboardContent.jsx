@@ -152,7 +152,7 @@ export default function DashboardContent() {
             <div className="mb-4 flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">Market trend</h2>
-                <p className="mt-0.5 truncate text-xs font-medium text-[var(--color-text-muted)]">Market cap · USD · 7D</p>
+                <p className="mt-1 truncate text-xs font-medium text-[var(--color-text-muted)]">Market cap · USD · 7D</p>
               </div>
             </div>
             <Skeleton className="h-60 w-full" />
@@ -174,8 +174,7 @@ export default function DashboardContent() {
         <Card ref={panelRef} className="market-panel scroll-mt-24">
           <div className="market-panel-header mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="eyebrow">Markets</p>
-              <h2 className="mt-1 text-lg font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">Top assets</h2>
+              <h2 className="text-xl font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">Top assets</h2>
             </div>
             <div className="market-panel-toolbar flex items-center gap-3">
               <span className="flex items-center gap-2 text-xs text-[var(--color-text-muted)] sm:text-sm">
@@ -220,7 +219,7 @@ export default function DashboardContent() {
                               className="coin-avatar shrink-0 bg-white/[0.04] object-contain"
                             />
                           ) : (
-                            <span className="coin-avatar shrink-0 bg-[var(--color-accent-muted)] text-[11px] font-semibold text-[var(--color-accent-text)]">
+                            <span className="coin-avatar shrink-0 bg-[var(--color-accent-muted)] text-xs font-semibold text-[var(--color-accent-text)]">
                               {coin.symbol.slice(0, 2).toUpperCase()}
                             </span>
                           )}
@@ -228,10 +227,10 @@ export default function DashboardContent() {
                           {/* The name wraps instead of truncating — it is
                               never cut off, even for long asset names. */}
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
+                            <span className="block text-base font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
                               {coin.name}
                             </span>
-                            <span className="mt-0.5 block truncate text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+                            <span className="mt-1 block truncate text-xs font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
                               {coin.symbol}
                               <span aria-hidden="true" className="px-1 opacity-60">·</span>
                               <span className="font-tabular tracking-normal normal-case">{formatCompact(coin.market_cap)}</span>
@@ -239,7 +238,7 @@ export default function DashboardContent() {
                           </span>
 
                           <span className="shrink-0 text-right">
-                            <span className="block font-tabular text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
+                            <span className="block font-tabular text-sm font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
                               {formatPrice(coin.current_price)}
                             </span>
                             <span className={`price-pill mt-1 ${isUp ? "up" : "down"}`}>{formatChange(change24h)}</span>
@@ -347,7 +346,7 @@ export default function DashboardContent() {
                 <p className="eyebrow">Top movers</p>
                 <h2 className="mt-1 text-base font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">Momentum</h2>
               </div>
-              <span className="rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">24h</span>
+              <span className="rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">24h</span>
             </div>
 
             {gainers.length === 0 && losers.length === 0 ? (
@@ -382,8 +381,7 @@ export default function DashboardContent() {
           <Card className="market-side-card">
             <div className="market-side-heading mb-4 flex items-center justify-between gap-3">
               <div>
-                <p className="eyebrow">Market signal</p>
-                <h2 className="mt-1 text-base font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">Watchlist</h2>
+                <h2 className="text-base font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">Watchlist</h2>
               </div>
               <Link
                 href="/watchlist"
