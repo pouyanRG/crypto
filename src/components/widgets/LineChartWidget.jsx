@@ -1,10 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Card from "../ui/Card";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+/*7-day sparklines arrive with ~168 hourly points; sampling down to <=60
+   keeps the line smooth instead of jagged without changing the data. */
+const MAX_POINTS = 60;
 
 const RANGES = [
   { value: "24h", label: "24H", days: 1 },
@@ -19,19 +23,50 @@ const formatValue = (value) =>
     maximumFractionDigits: 2,
   }).format(value);
 
+const hourFormatter = new Intl.DateTimeFormat("en-US", { hour: "numeric" });
+const dayMonthFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+const dayFormatter = new Intl.DateTimeFormat("en-US", { day: "numeric" });
+const readoutFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
 function getDate(timestamp) {
   const date = new Date(Number(timestamp));
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-const formatAxisDate = (timestamp, range = "7d") => {
-  const date = getDate(timestamp);
+/** Evenly spaced time ticks: every 6h for 24H, every 24h for 7D. */
+function getTimeTicks(data, xKey, range) {
+  if (data.length < 2) return [];
+  const min = Number(data[0][xKey]);
+  const max = Number(data[data.length - 1][xKey]);
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return [];
+  const step = range === "24h" ? 6 * HOUR_MS : DAY_MS;
+  const ticks = [];
+  for (let tick = Math.ceil(min / step) * step; tick <= max; tick += step) ticks.push(tick);
+  if (ticks.length < 2) return [min, max];
+  return ticks;
+}
+
+/* 24H shows the hour; 7D shows "Dec 5" on the first tick and bare day
+   numbers afterwards so seven labels fit a 360px screen without overlap. */
+function formatAxisTick(value, index, ticks, range) {
+  const date = getDate(value);
   if (!date) return "";
-  return new Intl.DateTimeFormat(
-    "en-US",
-    range === "24h" ? { hour: "numeric" } : { month: "short", day: "numeric" },
-  ).format(date);
-};
+  if (range === "24h") return hourFormatter.format(date);
+  const previous = index > 0 ? getDate(ticks[index - 1]) : null;
+  const showMonth = index === 0 || !previous || previous.getMonth() !== date.getMonth();
+  return showMonth ? dayMonthFormatter.format(date) : dayFormatter.format(date);
+}
+
+function downsample(data, maxPoints) {
+  if (data.length <= maxPoints) return data;
+  const stride = Math.ceil(data.length / maxPoints);
+  return data.filter((_, index) => index % stride === 0 || index === data.length - 1);
+}
 
 function ChartIcon() {
   return (
@@ -69,6 +104,7 @@ function ClockIcon() {
   );
 }
 
+/** Floating tooltip — desktop (hover) only; mobile uses the fixed readout. */
 function MarketTooltip({ active, payload, label, xKey }) {
   const point = payload?.[0];
   if (!active || !point || point.value == null || !Number.isFinite(Number(point.value))) return null;
@@ -80,27 +116,20 @@ function MarketTooltip({ active, payload, label, xKey }) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="min-w-44 rounded-[var(--radius-lg)] border border-white/10 p-3 shadow-[var(--shadow-float)] backdrop-blur-md"
+      className="min-w-40 rounded-[var(--radius-lg)] border border-[var(--color-border)] p-3 shadow-[var(--shadow-float)] backdrop-blur-md"
       style={{ backgroundColor: "var(--chart-tooltip)" }}
     >
-      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)]">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
         <ClockIcon />
         {date ? (
-          <time dateTime={date.toISOString()}>
-            {new Intl.DateTimeFormat("en-US", {
-              month: "short",
-              day: "numeric",
-              hour: "numeric",
-              minute: "2-digit",
-            }).format(date)}
-          </time>
+          <time dateTime={date.toISOString()}>{readoutFormatter.format(date)}</time>
         ) : (
           <span>Selected point</span>
         )}
       </div>
       <div className="mt-2 flex items-baseline justify-between gap-4">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-secondary)]">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--color-accent-text)] shadow-[0_0_8px_var(--color-accent)]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--color-accent-text)]" />
           {point.name ?? "Market cap"}
         </span>
         <strong className="font-tabular text-sm font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
@@ -109,6 +138,10 @@ function MarketTooltip({ active, payload, label, xKey }) {
       </div>
     </div>
   );
+}
+
+function HiddenTooltip() {
+  return null;
 }
 
 /**
@@ -126,52 +159,78 @@ export default function LineChartWidget({
   xKey = "timestamp",
 }) {
   const [range, setRange] = useState("7d");
+  const [activeIndex, setActiveIndex] = useState(null);
+  /* Floating tooltip only where there is a real pointer; touch devices get
+     the fixed readout above the chart (and no stuck cursor line). The
+     widget is loaded with ssr:false, so window exists on first render. */
+  const [canHover] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+  );
+
+  const selectRange = (value) => {
+    setRange(value);
+    setActiveIndex(null);
+  };
 
   const visibleData = useMemo(() => {
-    if (range === "7d" || data.length < 2) return data;
-    const lastTimestamp = Number(data[data.length - 1]?.[xKey]);
-    if (!Number.isFinite(lastTimestamp)) return data;
-    const cutoff = lastTimestamp - DAY_MS;
-    const slice = data.filter((point) => Number(point[xKey]) >= cutoff);
-    return slice.length > 1 ? slice : data.slice(-2);
+    let slice = data;
+    if (range === "24h" && data.length >= 2) {
+      const lastTimestamp = Number(data[data.length - 1]?.[xKey]);
+      if (Number.isFinite(lastTimestamp)) {
+        const cutoff = lastTimestamp - DAY_MS;
+        const trimmed = data.filter((point) => Number(point[xKey]) >= cutoff);
+        slice = trimmed.length > 1 ? trimmed : data.slice(-2);
+      }
+    }
+    return downsample(slice, MAX_POINTS);
   }, [data, range, xKey]);
 
   const activeRange = RANGES.find((item) => item.value === range) ?? RANGES[1];
   const chartLabel = `Market capitalization trend, last ${activeRange.days === 1 ? "24 hours" : "7 days"}`;
+  const ticks = useMemo(() => getTimeTicks(visibleData, xKey, range), [visibleData, xKey, range]);
+  const activePoint = visibleData[activeIndex] ?? visibleData[visibleData.length - 1] ?? null;
+
+  const handleChartMove = (state) => {
+    const index = Number(state?.activeTooltipIndex ?? state?.activeIndex);
+    const nextIndex = Number.isInteger(index) && visibleData[index] ? index : null;
+    setActiveIndex((current) => (current === nextIndex ? current : nextIndex));
+  };
+
+  const getYDomain = ([dataMin, dataMax]) => {
+    if (!Number.isFinite(dataMin) || !Number.isFinite(dataMax)) return ["auto", "auto"];
+    const padding = Math.max((dataMax - dataMin) * 0.08, Math.abs(dataMax) * 0.002, 1);
+    return [dataMin - padding, dataMax + padding];
+  };
 
   return (
-    <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden !p-4 sm:!p-6">
+    <Card as="section" aria-labelledby="market-cap-chart-title" className="overflow-hidden">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-white/10 [background-image:var(--gradient-primary-soft)] text-[var(--color-accent-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]">
             <ChartIcon />
           </span>
           <div className="min-w-0">
             <h2
               id="market-cap-chart-title"
               aria-label={`${title}, ${activeRange.days === 1 ? "24 hours" : "7 days"}`}
-              className="truncate text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text-primary)]"
+              className="truncate text-base font-semibold leading-tight tracking-[-0.02em] text-[var(--color-text-primary)]"
             >
               {title}
             </h2>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-[var(--color-text-muted)]">
-              Market cap · {activeRange.days === 1 ? "24H" : "7D"}
+            <p className="mt-1 truncate text-xs font-medium text-[var(--color-text-muted)]">
+              Market cap · USD · {activeRange.days === 1 ? "24H" : "7D"}
             </p>
           </div>
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <span
-            translate="no"
-            className="inline-flex h-10 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] px-3 text-[11px] font-semibold leading-none tracking-[0.06em] text-[var(--color-text-secondary)] backdrop-blur-md"
-            title="Values in US dollars"
-          >
-            USD
-          </span>
           <div
             role="group"
             aria-label="Chart timeframe"
-            className="inline-flex h-10 items-center gap-0.5 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] p-[3px] backdrop-blur-md"
+            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-glass)] p-1"
           >
             {RANGES.map((item) => {
               const isActive = item.value === range;
@@ -180,11 +239,11 @@ export default function LineChartWidget({
                   key={item.value}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setRange(item.value)}
-                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold leading-none tracking-[0.04em] transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
+                  onClick={() => selectRange(item.value)}
+                  className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-3 text-xs font-semibold leading-none tracking-[0.04em] transition-[background-color,color,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
                     isActive
-                      ? "[background-image:var(--gradient-primary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-6px_rgba(37,99,235,0.9)]"
-                      : "text-[var(--color-text-secondary)] hover:bg-white/5 hover:text-[var(--color-text-primary)]"
+                      ? "bg-[var(--color-accent)] text-white"
+                      : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]"
                   }`}
                 >
                   {item.label}
@@ -195,58 +254,102 @@ export default function LineChartWidget({
         </div>
       </div>
 
-      <div className="h-60 w-full sm:h-72" role="img" aria-label={chartLabel}>
+      {/* Fixed readout above the plot: the mobile replacement for the
+          floating tooltip (date + value, like CompareNormalizedChart). */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="mb-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2"
+      >
+        <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+          <ClockIcon />
+          {activePoint && getDate(activePoint[xKey]) ? (
+            <time dateTime={getDate(activePoint[xKey]).toISOString()}>
+              {readoutFormatter.format(getDate(activePoint[xKey]))}
+            </time>
+          ) : (
+            <span>—</span>
+          )}
+        </span>
+        <span className="flex items-baseline gap-2 text-xs text-[var(--color-text-secondary)]">
+          Market cap
+          <strong className="font-tabular text-sm font-semibold text-[var(--color-text-primary)]">
+            {activePoint && Number.isFinite(Number(activePoint[dataKey]))
+              ? formatValue(Number(activePoint[dataKey]))
+              : "—"}
+          </strong>
+        </span>
+      </div>
+
+      <div
+        className="h-60 w-full min-w-0 overflow-hidden sm:h-72"
+        role="img"
+        aria-label={chartLabel}
+      >
         {data.length === 0 ? (
           <div className="flex h-full items-center justify-center text-sm text-[var(--color-text-secondary)]">
             No chart data available
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={visibleData} accessibilityLayer={false} margin={{ top: 12, right: 4, left: 4, bottom: 0 }}>
-              <defs>
-                <linearGradient id="market-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={0.2} />
-                  <stop offset="45%" stopColor="var(--color-accent)" stopOpacity={0.08} />
-                  <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="market-stroke" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#38bdf8" />
-                  <stop offset="55%" stopColor="var(--color-accent)" />
-                  <stop offset="100%" stopColor="#818cf8" />
-                </linearGradient>
-              </defs>
+            <AreaChart
+              data={visibleData}
+              accessibilityLayer={false}
+              margin={{ top: 12, right: 20, left: 4, bottom: 0 }}
+              onMouseMove={handleChartMove}
+              onMouseLeave={() => setActiveIndex(null)}
+              onTouchMove={handleChartMove}
+              onClick={handleChartMove}
+            >
+              <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
               <XAxis
                 dataKey={xKey}
-                tickFormatter={(value) => formatAxisDate(value, range)}
-                tick={{ fill: "var(--color-text-muted)", fontSize: 10, fontWeight: 500 }}
+                type="number"
+                scale="time"
+                domain={["dataMin", "dataMax"]}
+                ticks={ticks}
+                interval={0}
+                tickFormatter={(value, index) => formatAxisTick(value, index, ticks, range)}
+                tick={{ fill: "var(--color-text-muted)", fontSize: 12, fontWeight: 500 }}
                 tickLine={false}
                 axisLine={false}
-                minTickGap={44}
-                tickMargin={10}
-                height={26}
+                tickMargin={8}
+                height={28}
               />
-              <YAxis hide domain={["auto", "auto"]} />
-              <Tooltip
-                content={<MarketTooltip xKey={xKey} />}
-                cursor={{ stroke: "rgba(255,255,255,0.18)", strokeWidth: 1 }}
-                animationDuration={180}
-                animationEasing="cubic-bezier(0.2,0,0,1)"
-                isAnimationActive="auto"
+              <YAxis
+                tickCount={3}
+                tickFormatter={formatValue}
+                tick={{ fill: "var(--color-text-muted)", fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+                width={52}
+                domain={getYDomain}
               />
+              {canHover && (
+                <Tooltip
+                  content={<MarketTooltip xKey={xKey} />}
+                  cursor={{ stroke: "var(--color-border-strong)", strokeWidth: 1 }}
+                  animationDuration={180}
+                  animationEasing="cubic-bezier(0.2,0,0,1)"
+                />
+              )}
               <Area
                 type="monotone"
                 dataKey={dataKey}
                 name="Market cap"
-                stroke="url(#market-stroke)"
-                fill="url(#market-area)"
+                stroke="var(--color-accent)"
+                fill="var(--color-accent)"
+                fillOpacity={0.12}
                 strokeWidth={2}
                 dot={false}
                 activeDot={{
-                  r: 4.5,
-                  fill: "var(--color-bg-elevated)",
-                  stroke: "var(--color-accent-text)",
-                  strokeWidth: 2.5,
+                  r: 4,
+                  fill: "var(--color-accent)",
+                  stroke: "var(--color-bg-elevated)",
+                  strokeWidth: 2,
                 }}
+                isAnimationActive={false}
               />
             </AreaChart>
           </ResponsiveContainer>

@@ -31,10 +31,10 @@ describe("MarketHero", () => {
     expect(screen.getByRole("status", { name: "Market data status: Live market" })).toHaveTextContent("Live market");
   });
 
-  it("links the gradient call to action to the market screen", () => {
+  it("links the solid call to action to the market screen", () => {
     render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={-0.4} coins={coins} />);
 
-    const cta = screen.getByRole("link", { name: /Review opportunities/i });
+    const cta = screen.getByRole("link", { name: /View markets/i });
     expect(cta).toHaveAttribute("href", "/market");
   });
 
@@ -91,7 +91,7 @@ describe("MarketHero", () => {
     expect(sheet?.firstElementChild).toBe(topbar);
     expect(sheet?.children[1]).toBe(body);
     expect(topbar).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
-    expect(body).toContainElement(screen.getByRole("link", { name: /Review opportunities/i }));
+    expect(body).toContainElement(screen.getByRole("link", { name: /View markets/i }));
   });
 
   it("formats fractional compact volume with a dollar sign and no trailing zero", () => {
@@ -104,12 +104,12 @@ describe("MarketHero", () => {
     expect(screen.getByText("$95.8B")).toBeInTheDocument();
   });
 
-  it("balances the primary CTA label between a sparkle icon slot and arrow container", () => {
+  it("renders the CTA as a plain label with a simple arrow", () => {
     render(<MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} />);
 
-    const cta = screen.getByRole("link", { name: /Review opportunities/i });
-    expect(cta.querySelector(".market-hero-cta-icon")).toBeInTheDocument();
-    expect(cta.querySelector(".market-hero-cta-label")).toHaveTextContent("Review opportunities");
+    const cta = screen.getByRole("link", { name: /View markets/i });
+    expect(cta.querySelector(".market-hero-cta-label")).toHaveTextContent("View markets");
     expect(cta.querySelector(".market-hero-cta-arrow")).toBeInTheDocument();
+    expect(cta.querySelector(".market-hero-cta-icon")).toBeNull();
   });
 });
