@@ -31,6 +31,29 @@ const SORT_FIELDS = {
   volume: "total_volume",
   market_cap: "market_cap",
 };
+const SORT_FIELD_LABELS = {
+  rank: "rank",
+  price: "price",
+  change_1h: "1-hour change",
+  change_24h: "24-hour change",
+  change_7d: "7-day change",
+  volume: "volume",
+  market_cap: "market cap",
+};
+const compactUsdFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+function SortDirectionIcon({ direction }) {
+  return (
+    <svg viewBox="0 0 20 20" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {direction === "asc" ? <path d="M10 16V4m-4 4 4-4 4 4" /> : <path d="M10 4v12m-4-4 4 4 4-4" />}
+    </svg>
+  );
+}
 
 function sortCoins(coins, sort) {
   const field = SORT_FIELDS[sort.key] ?? SORT_FIELDS.market_cap;
@@ -189,6 +212,11 @@ export default function MarketClient() {
     if (tab === "watchlist") return watchlistData ?? [];
     return marketData ?? [];
   }, [tab, trendingMarketData, watchlistData, marketData]);
+  const totalListedVolume = useMemo(
+    () => coins.reduce((total, coin) => total + (Number.isFinite(coin.total_volume) ? coin.total_volume : 0), 0),
+    [coins],
+  );
+  const formattedListedVolume = compactUsdFormatter.format(totalListedVolume);
 
   const isLoading = isTrendingTab
     ? isTrendingLoading || (trendingIds.length > 0 && isTrendingMarketLoading)
@@ -254,7 +282,8 @@ export default function MarketClient() {
   };
 
   const currentSortValue = `${sortKey}:${direction}`;
-  const currentSortLabel = SORT_OPTIONS.find(([value]) => value === currentSortValue)?.[1] ?? "Market cap ↓";
+  const currentSortFieldLabel = SORT_FIELD_LABELS[sortKey] ?? "market cap";
+  const sortTriggerLabel = `Sort coins by ${currentSortFieldLabel}, ${direction === "asc" ? "ascending" : "descending"}`;
 
   const goToPage = (nextPage) => {
     update({ page: nextPage });
@@ -271,30 +300,61 @@ export default function MarketClient() {
           : "No market data available";
 
   return (
-    <section className="market-page space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <section className="market-page space-y-4">
+      <div className="market-page-heading">
         <h1 className="market-page-title text-2xl leading-tight font-semibold tracking-[var(--letter-spacing-heading)] text-[var(--color-text-primary)]">Markets</h1>
+        <p
+          className="market-page-summary"
+          aria-label={
+            coins.length > 0
+              ? `${coins.length} listed assets; 24-hour volume ${formattedListedVolume}`
+              : isLoading
+                ? "Loading 24-hour market volume"
+                : "24-hour market volume unavailable"
+          }
+        >
+          {coins.length > 0 && (
+            <>
+              <span>{coins.length} assets</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span>24h vol</span>
+          <strong>{coins.length > 0 ? formattedListedVolume : "—"}</strong>
+        </p>
       </div>
 
-      <div className="market-controls flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <SearchBar value={search} onChange={setSearch} />
+      <div className="market-controls flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+        <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
+          <SearchBar value={search} onChange={setSearch} />
 
-        <div className="md:hidden">
-          <div ref={sortMenuRef} className="relative">
+          <div ref={sortMenuRef} className="market-sort-control relative shrink-0">
             <button
               type="button"
-              aria-label="Sort coins"
+              aria-label={sortTriggerLabel}
+              title={sortTriggerLabel}
               aria-haspopup="listbox"
+              aria-controls={sortMenuOpen ? "market-sort-options" : undefined}
               aria-expanded={sortMenuOpen}
               onClick={() => setSortMenuOpen((open) => !open)}
-              className="market-sort-trigger flex min-h-11 w-full items-center justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left text-base font-medium text-[var(--color-text-primary)] transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
+              className="market-sort-trigger inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
             >
-              <span className="market-sort-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square"><path d="M5 19v-6M12 19V9M19 19V3" /></svg><span className="tracking-[-0.01em]">{currentSortValue === "market_cap:desc" ? "Market cap" : currentSortLabel}</span></span>
-              <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 text-[var(--color-text-secondary)] transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)]" style={{ transform: sortMenuOpen ? "rotate(180deg)" : "rotate(0deg)" }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5 7.5 5 5 5-5" /></svg>
+              <span className="market-sort-label">
+                <SortDirectionIcon direction={direction} />
+                <span>Sort</span>
+              </span>
+              <svg viewBox="0 0 20 20" aria-hidden="true" className={`size-3.5 shrink-0 text-[var(--color-text-secondary)] transition-transform duration-200 ${sortMenuOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
             </button>
 
             {sortMenuOpen && (
-              <div role="listbox" aria-label="Sort coin list" className="mt-2 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_18px_32px_rgba(2,6,23,0.38),0_8px_16px_rgba(0,0,0,0.18)]">
+              <div
+                id="market-sort-options"
+                role="listbox"
+                aria-label="Sort coin list"
+                className="market-sort-menu absolute end-0 top-full z-30 mt-2 w-56 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_14px_28px_rgba(0,0,0,0.32)]"
+              >
                 {SORT_OPTIONS.map(([value, label], index) => {
                   const isSelected = value === currentSortValue;
                   return (
@@ -309,15 +369,15 @@ export default function MarketClient() {
                         setSortMenuOpen(false);
                       }}
                       className={[
-                        "flex w-full items-center justify-between px-4 py-3 text-left text-base font-medium transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)]",
+                        "flex w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)]",
                         isSelected
-                          ? "bg-[linear-gradient(90deg,rgba(191,219,254,0.82),rgba(219,234,254,0.65))] text-[#0f172a]"
+                          ? "bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]"
                           : "bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
                         index !== SORT_OPTIONS.length - 1 && "border-b border-[var(--color-border-subtle)]",
                       ].join(" ")}
                     >
                       <span className="tracking-[-0.01em]">{label}</span>
-                      {isSelected && <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded-full bg-[#0f172a]/10 text-[11px] font-bold text-[#0f172a]">✓</span>}
+                      {isSelected && <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent-muted)] text-xs font-bold text-[var(--color-accent-text)]">✓</span>}
                     </button>
                   );
                 })}
@@ -326,7 +386,7 @@ export default function MarketClient() {
           </div>
         </div>
 
-        <div className="md:order-first md:flex-none">
+        <div className="market-controls-tabs min-w-0 md:order-first md:flex-none">
           <TabsBar active={tab} onChange={handleTabChange} />
         </div>
       </div>
