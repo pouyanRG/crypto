@@ -55,6 +55,7 @@ export default function Sparkline({ data = [], positive = true, className = "h-7
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
         opacity="0.35"
+        style={{ filter: `drop-shadow(0 0 5px ${color})` }}
       />
       <path
         d={smoothPath(points)}

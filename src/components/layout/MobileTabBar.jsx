@@ -50,7 +50,7 @@ export default function MobileTabBar() {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 className={clsx(
-                  "mobile-tab-link flex min-h-18 w-full flex-col items-center justify-center gap-1 px-1 py-1 text-center text-xs leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--color-accent-text)]",
+                  "mobile-tab-link flex min-h-18 w-full flex-col items-center justify-center gap-1 px-0.5 py-1 text-center text-[10px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--color-accent-text)]",
                   isActive ? "mobile-tab-link-active font-semibold" : "font-medium",
                 )}
               >
@@ -70,7 +70,7 @@ export default function MobileTabBar() {
             aria-controls="mobile-more-menu"
             onClick={() => setMoreOpen((value) => !value)}
             className={clsx(
-              "mobile-tab-link flex min-h-18 w-full flex-col items-center justify-center gap-1 px-1 py-1 text-center text-xs leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--color-accent-text)]",
+              "mobile-tab-link flex min-h-18 w-full flex-col items-center justify-center gap-1 px-0.5 py-1 text-center text-[10px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--color-accent-text)]",
               isWatchlistActive || moreOpen ? "mobile-tab-link-active font-semibold" : "font-medium",
             )}
           >
@@ -83,7 +83,7 @@ export default function MobileTabBar() {
               id="mobile-more-menu"
               role="menu"
               aria-label="More options"
-              className="absolute bottom-full right-1 mb-2 min-w-[180px] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-2 shadow-[var(--shadow-float)]"
+              className="absolute bottom-full right-1 mb-2 min-w-[180px] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-2 shadow-[0_18px_32px_rgba(2,6,23,0.38),0_8px_16px_rgba(0,0,0,0.18)]"
             >
               <Link
                 href="/watchlist"
