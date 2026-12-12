@@ -1155,6 +1155,7 @@ textarea,
   padding: 0;
   border: 0;
   background: transparent;
+  color: #fff;
   border-radius: 50%;
 }
 .glass-menu-panel[data-side="right"] .trigger { left: auto; right: 0; }
@@ -1218,6 +1219,30 @@ textarea,
 .glass-menu-items [role="menuitem"]:focus-visible { outline: 2px solid #aab4d4; outline-offset: -2px; }
 .glass-menu-panel[data-state="open"] .glass-menu-items [role="menuitem"]:disabled { opacity: .5; cursor: not-allowed; }
 .glass-menu-items [role="menuitem"] svg { flex-shrink: 0; }
+/* Light glass controls retain the same shape and morph as the dark theme. */
+[data-theme="light"] .dashboard-account-action,
+[data-theme="light"] .panel.glass-menu-panel {
+  background: rgba(253, 252, 254, .88);
+  border-color: rgba(54, 47, 64, .2);
+  box-shadow: 0 12px 32px rgba(54, 47, 64, .12);
+}
+[data-theme="light"] .dashboard-account-action,
+[data-theme="light"] .glass-menu-panel .trigger,
+[data-theme="light"] .glass-menu-items [role="menuitem"] {
+  color: #1b1922;
+}
+[data-theme="light"] .dashboard-account-action svg,
+[data-theme="light"] .glass-menu-panel[data-state="closed"] .trigger svg { filter: none; }
+[data-theme="light"] .panel.glass-menu-panel::before {
+  background: linear-gradient(155deg, #fdfcfe 0%, #f5f2f8 48%, #ede8f2 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+[data-theme="light"] .glass-menu-items [role="menuitem"]:hover,
+[data-theme="light"] .glass-menu-items [role="menuitem"]:focus-visible { background: rgba(103, 90, 124, .12); }
+[data-theme="light"] .dashboard-account-action:focus-visible,
+[data-theme="light"] .panel.glass-menu-panel:has(.trigger:focus-visible),
+[data-theme="light"] .glass-menu-panel .trigger:focus-visible,
+[data-theme="light"] .glass-menu-items [role="menuitem"]:focus-visible { outline-color: #675a7c; }
 @media (prefers-reduced-motion: reduce) {
   .panel.glass-menu-panel, .panel.glass-menu-panel[data-state="open"], .panel.glass-menu-panel::before, .glass-menu-panel .trigger svg, .glass-menu-panel[data-state="open"] .trigger svg, .glass-menu-items, .glass-menu-panel[data-state="open"] .glass-menu-items, .glass-menu-items [role="menuitem"], .glass-menu-panel[data-state="open"] .glass-menu-items [role="menuitem"] { transition: none; }
 }

@@ -46,3 +46,30 @@ describe("auth-inspired theme palette", () => {
     for (const color of colors) expect(contrast(text, color)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+
+describe("authentication light theme", () => {
+  const authCss = readFileSync("src/components/auth/login-screen.css", "utf8");
+  const lightAuth = authCss.split('[data-theme="light"] .auth-page')[1];
+
+  it("keeps the light authentication controls and text readable", () => {
+    for (const [text, background] of [
+      ["auth-title", "auth-bg"],
+      ["auth-subtitle", "auth-bg"],
+      ["auth-divider-text", "auth-bg"],
+      ["auth-label", "auth-bg"],
+      ["auth-link", "auth-bg"],
+      ["auth-signup", "auth-bg"],
+      ["auth-legal", "auth-bg"],
+      ["auth-mode", "auth-bg"],
+      ["auth-google-text", "auth-google-bg"],
+      ["auth-input-text", "auth-input-bg"],
+      ["auth-placeholder", "auth-input-bg"],
+      ["auth-show", "auth-input-bg"],
+      ["auth-submit-text", "auth-submit-bg"],
+      ["auth-submit-text", "auth-submit-hover"],
+    ]) {
+      expect(contrast(token(text, lightAuth), token(background, lightAuth))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
