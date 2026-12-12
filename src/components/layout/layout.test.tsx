@@ -92,6 +92,8 @@ describe("shared layout", () => {
     expect(morph).toHaveStyle({ width: "48px", height: "48px" });
     expect([...trigger.querySelectorAll("circle")].map((dot) => [dot.getAttribute("cy"), dot.getAttribute("r")])).toEqual([["6", "2.2"], ["12", "2.2"], ["18", "2.2"]]);
     expect(menu).toHaveAttribute("inert");
+    expect(menu).toHaveStyle({ width: "206px", height: "158px" });
+    expect(menu).not.toHaveAttribute("data-scroll");
     fireEvent.click(trigger);
     expect(morph).toHaveStyle({ width: "208px", height: "160px" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -107,6 +109,8 @@ describe("shared layout", () => {
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(menu).toHaveAttribute("inert");
+    expect(menu).toHaveStyle({ width: "206px", height: "158px" });
+    expect(morph.closest(".glass-menu-slot")).toHaveAttribute("data-closing");
     fireEvent.click(trigger);
     fireEvent.pointerDown(document.body);
     expect(trigger).toHaveFocus();
@@ -116,6 +120,26 @@ describe("shared layout", () => {
     expect(useAppStore.getState().theme).toBe("light");
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("allows keyboard scrolling only when the viewport constrains the menu", () => {
+    vi.stubGlobal("innerHeight", 120);
+    try {
+      const { container } = render(<DashboardActionsMenu />);
+      fireEvent.click(screen.getByRole("button", { name: "More options" }));
+      const menu = container.querySelector<HTMLElement>("[role=menu]")!;
+      const theme = screen.getByRole("menuitem", { name: "Switch to light theme" });
+      expect(menu).toHaveAttribute("data-scroll", "true");
+      expect(menu).toHaveStyle({ height: "86px" });
+      Object.defineProperty(menu, "clientHeight", { value: 86 });
+      Object.defineProperty(theme, "offsetTop", { value: 103 });
+      Object.defineProperty(theme, "offsetHeight", { value: 48 });
+      fireEvent.keyDown(screen.getByRole("menuitem", { name: "Watchlist" }), { key: "ArrowDown" });
+      expect(theme).toHaveFocus();
+      expect(menu.scrollTop).toBe(65);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("opens inward from the viewport corner and supports RTL", () => {

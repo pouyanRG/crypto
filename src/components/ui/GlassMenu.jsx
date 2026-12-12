@@ -73,6 +73,16 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
   }, []);
 
   const items = () => [...(menuRef.current?.querySelectorAll('[role="menuitem"]:not(:disabled):not([aria-disabled="true"])') ?? [])];
+  const focusItem = (item) => {
+    item?.focus({ preventScroll: true });
+    const menu = menuRef.current;
+    if (!menu || !item || menu.dataset.scroll !== "true") return;
+    // Keep keyboard focus visible in a height-constrained menu without scrolling the page.
+    if (item.offsetTop < menu.scrollTop) menu.scrollTop = item.offsetTop;
+    else if (item.offsetTop + item.offsetHeight > menu.scrollTop + menu.clientHeight) {
+      menu.scrollTop = item.offsetTop + item.offsetHeight - menu.clientHeight;
+    }
+  };
   useEffect(() => {
     if (!open) return undefined;
     items()[0]?.focus({ preventScroll: true });
@@ -102,7 +112,7 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
     const index = event.key === "Home" ? 0 : event.key === "End" ? enabled.length - 1
       : event.key === "ArrowDown" ? (current + 1) % enabled.length
       : (current - 1 + enabled.length) % enabled.length;
-    enabled[index].focus({ preventScroll: true });
+    focusItem(enabled[index]);
   };
 
   return (
@@ -151,6 +161,11 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
             aria-hidden={!open || undefined}
             inert={!open || undefined}
             className="glass-menu-items"
+            data-scroll={position && position.height < PADDING + count * ROW ? "true" : undefined}
+            style={{
+              width: (position?.width ?? WIDTH) - 2,
+              height: (position?.height ?? PADDING + count * ROW) - 2,
+            }}
             onKeyDown={onMenuKeyDown}
             onClick={(event) => {
               const item = event.target.closest('[role="menuitem"]');
