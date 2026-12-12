@@ -149,7 +149,7 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
               }
             }}
           >
-            <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="6" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="12" cy="18" r="2.2" />
             </svg>
           </button>

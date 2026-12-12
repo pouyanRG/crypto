@@ -34,6 +34,19 @@
   --auth-signup: #aaa8b6;
   --auth-legal: #96939f;
   --auth-icon: #a3a2b1;
+  --auth-glow: rgba(96, 84, 132, 0.18);
+  --auth-google-text: #fbfafd;
+  --auth-google-hover: #1c1b24;
+  --auth-google-hover-border: #3b3a42;
+  --auth-input-text: #e9e7f2;
+  --auth-show-hover: #a5a3b1;
+  --auth-link-hover: #90a2ce;
+  --auth-submit-text: #14131b;
+  --auth-submit-hover: #e2dcee;
+  --auth-mode: #ece9f3;
+  --auth-mode-hover: #ffffff;
+  --auth-legal-separator: #4d4a55;
+  --auth-legal-hover: #8d8a97;
 
   display: flex;
   flex-direction: column;
@@ -43,13 +56,47 @@
   background:
     radial-gradient(
       120% 46% at 50% 0%,
-      rgba(96, 84, 132, 0.18) 0%,
+      var(--auth-glow) 0%,
       rgba(96, 84, 132, 0) 100%
     ),
     var(--auth-bg);
   color: var(--auth-title);
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Follow the same persisted theme as the rest of the site. */
+[data-theme="light"] .auth-page {
+  --auth-bg: #f7f5f9;
+  --auth-hairline: #d7d2dd;
+  --auth-google-bg: #fdfcfe;
+  --auth-google-border: #c8c2ce;
+  --auth-input-bg: #fdfcfe;
+  --auth-input-border: #c8c2ce;
+  --auth-submit-bg: #675a7c;
+  --auth-title: #1b1922;
+  --auth-subtitle: #585361;
+  --auth-divider-text: #696371;
+  --auth-label: #403a49;
+  --auth-link: #594c6b;
+  --auth-placeholder: #696371;
+  --auth-show: #585361;
+  --auth-signup: #585361;
+  --auth-legal: #696371;
+  --auth-icon: #696371;
+  --auth-glow: rgba(140, 128, 164, 0.1);
+  --auth-google-text: #1b1922;
+  --auth-google-hover: #eeebf2;
+  --auth-google-hover-border: #aaa1b2;
+  --auth-input-text: #1b1922;
+  --auth-show-hover: #1b1922;
+  --auth-link-hover: #40354f;
+  --auth-submit-text: #ffffff;
+  --auth-submit-hover: #594c6b;
+  --auth-mode: #594c6b;
+  --auth-mode-hover: #40354f;
+  --auth-legal-separator: #696371;
+  --auth-legal-hover: #40354f;
 }
 
 .auth-page,
@@ -112,7 +159,7 @@
   border: 1px solid var(--auth-google-border);
   border-radius: 12px;
   background: var(--auth-google-bg);
-  color: #fbfafd;
+  color: var(--auth-google-text);
   font-family: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -125,8 +172,8 @@
 }
 
 .auth-google:hover {
-  background: #1c1b24;
-  border-color: #3b3a42;
+  background: var(--auth-google-hover);
+  border-color: var(--auth-google-hover-border);
 }
 
 .auth-google svg {
@@ -233,7 +280,7 @@
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0;
-  color: #e9e7f2;
+  color: var(--auth-input-text);
   outline: none;
 }
 
@@ -265,7 +312,7 @@
 }
 
 .auth-control-trailing:hover {
-  color: #a5a3b1;
+  color: var(--auth-show-hover);
 }
 
 /* ---------- forgot password (aligned to the end) ---------- */
@@ -301,7 +348,7 @@
 }
 
 .auth-forgot:hover {
-  color: #90a2ce;
+  color: var(--auth-link-hover);
 }
 
 /* ---------- primary button (centered label, no icon) ---------- */
@@ -317,7 +364,7 @@
   border: 0;
   border-radius: 12px;
   background: var(--auth-submit-bg);
-  color: #14131b;
+  color: var(--auth-submit-text);
   font-family: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -328,7 +375,7 @@
 }
 
 .auth-submit:hover {
-  background: #e2dcee;
+  background: var(--auth-submit-hover);
 }
 
 /* ---------- sign-up / sign-in switch ---------- */
@@ -364,12 +411,12 @@
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0;
-  color: #ece9f3;
+  color: var(--auth-mode);
   cursor: pointer;
 }
 
 .auth-mode-link:hover {
-  color: #ffffff;
+  color: var(--auth-mode-hover);
 }
 
 /* ---------- footer ---------- */
@@ -398,7 +445,7 @@
 
 .auth-legal-links i {
   font-style: normal;
-  color: #4d4a55;
+  color: var(--auth-legal-separator);
 }
 
 /* 44px touch targets; negative bottom margin keeps the line height */
@@ -414,7 +461,7 @@
 }
 
 .auth-legal a:hover {
-  color: #8d8a97;
+  color: var(--auth-legal-hover);
 }
 
 /* ---------- focus states ---------- */
