@@ -41,8 +41,8 @@ function SignInIcon() {
 }
 
 /**
- * Mirror of DashboardActionsMenu's circular glass button: same 38px circle,
- * same glass rim, same placement. It either opens the profile (signed in) or
+ * Mirror of DashboardActionsMenu's 48px circular glass button. It opens the
+ * profile (signed in) or
  * the sign-in screen (signed out) — never a menu.
  */
 export default function AccountAction() {

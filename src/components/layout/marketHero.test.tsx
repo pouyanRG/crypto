@@ -58,7 +58,7 @@ describe("MarketHero", () => {
     expect(topbar?.children[1]).toBe(metaRow);
     expect(metaRow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
     expect(titleRow).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
-    expect(titleRow).toContainElement(screen.getByRole("button", { name: "Open dashboard options" }));
+    expect(titleRow).toContainElement(screen.getByRole("button", { name: "More options" }));
   });
 
   it("drops the portfolio eyebrow copy from the hero", () => {
