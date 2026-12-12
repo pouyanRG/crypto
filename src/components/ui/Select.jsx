@@ -181,13 +181,13 @@ export default function Select({
                   className={clsx(
                     "flex min-h-12 w-full items-center justify-between px-4 py-3 text-left text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
                     isSelected
-                      ? "bg-[linear-gradient(90deg,rgba(191,219,254,0.82),rgba(219,234,254,0.65))] text-[#0f172a]"
+                      ? "bg-[var(--color-selection-bg)] text-[var(--color-selection-text)]"
                       : "bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
                     index < options.length - 1 && "border-b border-[var(--color-border-subtle)]",
                   )}
                 >
                   <span>{option.props.children}</span>
-                  {isSelected && <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded-full bg-[#0f172a]/10 text-[11px] font-bold text-[#0f172a]">✓</span>}
+                  {isSelected && <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded-full bg-black/10 text-[11px] font-bold text-[var(--color-selection-text)]">✓</span>}
                 </button>
               );
             })}

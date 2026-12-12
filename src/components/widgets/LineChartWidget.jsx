@@ -183,7 +183,7 @@ export default function LineChartWidget({
                   onClick={() => setRange(item.value)}
                   className={`inline-flex h-full min-w-11 items-center justify-center rounded-[var(--radius-pill)] px-2.5 text-[11px] font-semibold leading-none tracking-[0.04em] transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-95 ${
                     isActive
-                      ? "[background-image:var(--gradient-primary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-6px_rgba(37,99,235,0.9)]"
+                      ? "[background-image:var(--gradient-primary)] text-[var(--color-on-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_14px_-6px_rgba(96,84,132,0.35)]"
                       : "text-[var(--color-text-secondary)] hover:bg-white/5 hover:text-[var(--color-text-primary)]"
                   }`}
                 >
@@ -210,9 +210,9 @@ export default function LineChartWidget({
                   <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="market-stroke" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#38bdf8" />
+                  <stop offset="0%" stopColor="var(--color-text-muted)" />
                   <stop offset="55%" stopColor="var(--color-accent)" />
-                  <stop offset="100%" stopColor="#818cf8" />
+                  <stop offset="100%" stopColor="var(--color-accent-strong)" />
                 </linearGradient>
               </defs>
               <XAxis
