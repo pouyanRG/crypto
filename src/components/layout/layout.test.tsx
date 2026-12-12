@@ -64,8 +64,8 @@ describe("shared layout", () => {
     expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
 
     const moreButton = within(mobileNav).getByRole("button", { name: "More options" });
-    expect(moreButton).toHaveClass("min-h-18");
-    expect(moreButton).toHaveClass("w-full");
+    expect(moreButton).toHaveClass("trigger");
+    expect(moreButton).toHaveAttribute("aria-expanded", "false");
 
     const activeMobileLink = mobileLinks.find((link) => link.getAttribute("aria-current") === "page");
     expect(activeMobileLink).toBeDefined();
@@ -84,82 +84,64 @@ describe("shared layout", () => {
     expect(screen.getByRole("banner")).toHaveClass("hidden", "md:block");
   });
 
-  it("morphs dashboard options into a glass menu and closes it accessibly", () => {
+  it("morphs dashboard options and supports keyboard navigation and dismissal", () => {
     const { container } = render(<DashboardActionsMenu />);
-
-    const morph = container.querySelector<HTMLDivElement>(".dashboard-glass-menu");
-    const menu = container.querySelector<HTMLDivElement>("#dashboard-actions-menu");
-    if (!morph || !menu) throw new Error("The dashboard glass menu should render while closed.");
-    const trigger = screen.getByRole("button", { name: "Open dashboard options" });
-
-    expect(morph).toHaveAttribute("data-state", "closed");
-    expect(morph).toHaveStyle({ width: "38px", height: "38px" });
-    expect(trigger).toHaveClass("dashboard-glass-menu__trigger");
-    const dots = [...morph.querySelectorAll<SVGCircleElement>(".dashboard-glass-menu__dots circle")];
-    expect(dots).toHaveLength(3);
-    expect(dots.map((dot) => dot.getAttribute("r"))).toEqual(["2", "2", "2"]);
-    expect(dots.every((dot) => dot.getAttribute("fill") === "currentColor" && dot.getAttribute("stroke") === "none")).toBe(true);
-    expect(morph.querySelector(".dashboard-glass-menu__dots svg")).toHaveClass("size-6");
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(menu).toHaveAttribute("aria-hidden", "true");
+    const morph = container.querySelector<HTMLElement>(".glass-menu-panel")!;
+    const menu = container.querySelector<HTMLElement>("[role=menu]")!;
+    const trigger = screen.getByRole("button", { name: "More options" });
+    expect(morph).toHaveStyle({ width: "48px", height: "48px" });
+    expect([...trigger.querySelectorAll("circle")].map((dot) => [dot.getAttribute("cy"), dot.getAttribute("r")])).toEqual([["6", "2.2"], ["12", "2.2"], ["18", "2.2"]]);
     expect(menu).toHaveAttribute("inert");
-    expect([...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].every((item) => item.tabIndex === -1)).toBe(true);
-
     fireEvent.click(trigger);
-    const openMenu = screen.getByRole("menu", { name: "Dashboard options" });
-    expect(openMenu).toHaveAttribute("data-state", "open");
-    expect(morph).toHaveAttribute("data-state", "open");
-    expect(morph).toHaveAttribute("data-direction", "down");
-    expect(morph).toHaveStyle({ width: "210px", height: "164px" });
+    expect(morph).toHaveStyle({ width: "208px", height: "160px" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(trigger).toHaveAttribute("tabindex", "-1");
-    expect(openMenu).not.toHaveAttribute("inert");
-    expect([...openMenu.querySelectorAll<HTMLElement>('[role="menuitem"]')].every((item) => item.tabIndex === 0 || (item instanceof HTMLButtonElement && item.disabled))).toBe(true);
-    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
-      "Watchlist",
-      "Export",
-      "Light theme",
-    ]);
-
+    const watchlist = screen.getByRole("menuitem", { name: "Watchlist" });
+    const theme = screen.getByRole("menuitem", { name: "Switch to light theme" });
+    expect(watchlist).toHaveFocus();
+    expect(screen.getByRole("menuitem", { name: "Export" })).toBeDisabled();
+    fireEvent.keyDown(watchlist, { key: "ArrowDown" });
+    expect(theme).toHaveFocus();
+    fireEvent.keyDown(theme, { key: "ArrowDown" });
+    expect(watchlist).toHaveFocus();
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
-    expect(menu).toHaveAttribute("data-state", "closed");
-    expect(menu).toHaveAttribute("aria-hidden", "true");
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveFocus();
-
-    fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(menu).toHaveAttribute("inert");
+    fireEvent.click(trigger);
     fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
-    expect(menu).toHaveAttribute("data-state", "closed");
-
-    fireEvent.click(screen.getByRole("button", { name: "Open dashboard options" }));
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("menuitem", { name: "Switch to light theme" }));
-
     expect(useAppStore.getState().theme).toBe("light");
-    expect(screen.queryByRole("menu", { name: "Dashboard options" })).not.toBeInTheDocument();
-    expect(menu).toHaveAttribute("data-state", "closed");
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("opens the glass menu upward when the trigger is near the viewport bottom", () => {
-    const { container } = render(<DashboardActionsMenu />);
-    const trigger = screen.getByRole("button", { name: "Open dashboard options" });
-    const top = window.innerHeight - 52;
-    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue({
-      x: 300,
-      y: top,
-      top,
-      left: 300,
-      right: 340,
-      bottom: top + 40,
-      width: 40,
-      height: 40,
-      toJSON: () => ({}),
+  it("opens inward from the viewport corner and supports RTL", () => {
+    const { container } = render(<div dir="rtl"><DashboardActionsMenu /></div>);
+    const anchor = container.querySelector<HTMLElement>(".glass-menu-anchor")!;
+    const top = window.innerHeight - 54;
+    vi.spyOn(anchor, "getBoundingClientRect").mockReturnValue({
+      x: 6, y: top, top, left: 6, right: 54, bottom: top + 48, width: 48, height: 48, toJSON: () => ({}),
     } as DOMRect);
+    fireEvent.click(screen.getByRole("button", { name: "More options" }));
+    const panel = container.querySelector<HTMLElement>(".glass-menu-panel")!;
+    expect(panel).toHaveAttribute("data-direction", "up");
+    expect(panel).toHaveAttribute("data-side", "left");
+    expect(panel).toHaveStyle({ left: "10px", top: "-122px" });
+  });
 
+  it("uses the shared menu for mobile navigation and retains its watchlist link", () => {
+    render(<MobileTabBar />);
+    const trigger = screen.getByRole("button", { name: "More options" });
     fireEvent.click(trigger);
-
-    expect(container.querySelector(".dashboard-glass-menu")).toHaveAttribute("data-direction", "up");
+    const link = screen.getByRole("menuitem", { name: "Watchlist" });
+    expect(link).toHaveAttribute("href", "/watchlist");
+    expect(link.querySelector("svg")).toBeInTheDocument();
+    fireEvent.click(link);
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
   });
 
   it("toggles the persisted theme through the shared store", () => {
