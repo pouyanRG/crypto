@@ -69,7 +69,7 @@ describe("shared UI primitives", () => {
     expect(activeTab).toHaveClass("flex-1");
     expect(activeTab).toHaveClass("text-sm");
     expect(activeTab).toHaveClass("bg-[var(--color-accent)]");
-    expect(activeTab).toHaveClass("text-white");
+    expect(activeTab).toHaveClass("text-[var(--color-on-accent)]");
     expect(screen.getByRole("tab", { name: "7d" })).toHaveAttribute("aria-selected", "false");
   });
 
@@ -139,7 +139,7 @@ describe("shared UI primitives", () => {
     fireEvent.click(screen.getByRole("combobox", { name: "Currency" }));
     const selectedOption = screen.getByRole("option", { name: "USD" });
     expect(selectedOption).toHaveAttribute("aria-selected", "true");
-    expect(selectedOption).toHaveClass("bg-[linear-gradient(90deg,rgba(191,219,254,0.82),rgba(219,234,254,0.65))]");
+    expect(selectedOption).toHaveClass("bg-[var(--color-selection-bg)]");
     fireEvent.click(screen.getByRole("option", { name: "EUR" }));
     expect(onChange).toHaveBeenCalledWith({ target: { value: "eur" } });
   });

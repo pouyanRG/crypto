@@ -4,12 +4,12 @@ import clsx from "clsx";
 
 const VARIANTS = {
   primary:
-    "border border-white/15 [background-image:var(--gradient-primary)] text-white shadow-[var(--shadow-glow-accent)] hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:brightness-95",
+    "border border-white/15 [background-image:var(--gradient-primary)] text-[var(--color-on-primary)] shadow-[var(--shadow-glow-accent)] hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:brightness-95",
   secondary:
     "border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] active:bg-[var(--color-surface-hover)]",
   outline: "border border-[var(--color-border)] bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)] active:bg-[var(--color-surface-hover)]",
   ghost: "bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]",
-  destructive: "border border-transparent bg-[var(--color-down)] text-white hover:opacity-90 active:opacity-85",
+  destructive: "border border-transparent bg-[var(--color-down)] text-[var(--color-on-down)] hover:opacity-90 active:opacity-85",
 };
 
 const SIZES = {

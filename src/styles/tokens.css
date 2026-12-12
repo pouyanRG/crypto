@@ -4,8 +4,8 @@
  * always reference these tokens (via Tailwind's `@theme inline` mapping
  * in globals.css, or directly as `var(--token-name)`).
  *
- * Dark theme: deep slate/charcoal (#0B0E14) with glass surfaces,
- * electric-blue → indigo brand gradient, and neon market accents.
+ * Auth-inspired dark plum surfaces and soft lavender accents, with
+ * semantic market colors retained for gains and losses.
  */
 
 :root {
@@ -14,47 +14,52 @@
   --color-warning: #eab308;
   --color-warning-muted: rgba(234, 179, 8, 0.14);
 
-  /* ---- Surfaces (deep slate, dark) ---- */
-  --color-bg: #0b0e14;
-  --color-bg-elevated: #0f131c;
-  --color-surface: #121622;
-  --color-surface-hover: #1a1f2e;
-  --color-glass: rgba(255, 255, 255, 0.03);
-  --color-glass-strong: rgba(18, 22, 32, 0.72);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-subtle: rgba(255, 255, 255, 0.06);
-  --color-border-strong: rgba(255, 255, 255, 0.12);
+  /* ---- Surfaces (auth-inspired dark plum) ---- */
+  --color-bg: #0e0d14;
+  --color-bg-elevated: #16151e;
+  --color-surface: #18171f;
+  --color-surface-hover: #22212b;
+  --color-glass: rgba(217, 209, 230, 0.04);
+  --color-glass-strong: rgba(24, 23, 31, 0.84);
+  --color-border: rgba(203, 201, 212, 0.14);
+  --color-border-subtle: rgba(203, 201, 212, 0.09);
+  --color-border-strong: rgba(203, 201, 212, 0.22);
 
   /* ---- Text ---- */
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #8494ab;
+  --color-text-primary: #fbfafd;
+  --color-text-secondary: #b1aebb;
+  --color-text-muted: #a09eae;
 
-  /* ---- Brand / accent (electric blue → indigo) ---- */
-  --color-accent: #3b82f6;
-  --color-accent-strong: #4f46e5;
-  --color-accent-text: #60a5fa;
-  --color-accent-muted: rgba(59, 130, 246, 0.12);
+  /* ---- Brand / accent (muted lavender) ---- */
+  --color-accent: #aab4d4;
+  --color-on-accent: #14131b;
+  --color-on-primary: #14131b;
+  --color-selection-bg: #d9d1e6;
+  --color-selection-text: #14131b;
+  --color-accent-strong: #8c80a4;
+  --color-accent-text: #bbc4df;
+  --color-accent-muted: rgba(170, 180, 212, 0.12);
   --color-up-text: #4ade80;
-  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  --gradient-primary-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(79, 70, 229, 0.18));
+  --gradient-primary: linear-gradient(135deg, #e2dcee 0%, #cec4db 100%);
+  --gradient-primary-soft: linear-gradient(135deg, rgba(170, 180, 212, 0.14), rgba(140, 128, 164, 0.16));
 
   /* ---- Market status (neon on soft translucent) ---- */
   --color-up: #4ade80;
   --color-up-muted: rgba(34, 197, 94, 0.12);
   --color-down: #f87171;
+  --color-on-down: #14131b;
   --color-down-muted: rgba(239, 68, 68, 0.12);
-  --color-neutral: #94a3b8;
-  --color-neutral-muted: rgba(148, 163, 184, 0.12);
+  --color-neutral: #a09eae;
+  --color-neutral-muted: rgba(160, 158, 174, 0.12);
 
   /* ---- Chart-only (not for chrome / buttons / hero) ---- */
-  --color-chart-series-2: #64748b;
-  --color-chart-series-3: #94a3b8;
+  --color-chart-series-2: #968ba7;
+  --color-chart-series-3: #c3bdce;
   --color-chart-warm: #d97706;
-  --color-chart-violet: #6366f1;
-  --color-compare-series-1: #3b82f6;
+  --color-chart-violet: #b6a2d2;
+  --color-compare-series-1: #aab4d4;
   --color-compare-series-2: #d97706;
-  --color-compare-series-3: #6366f1;
+  --color-compare-series-3: #b6a2d2;
 
   /* ---- Radius ---- */
   --radius-sm: 8px;
@@ -93,55 +98,52 @@
   /* ---- Elevation ---- */
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
-  --shadow-glow-accent: 0 8px 24px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-glow-accent: 0 8px 24px rgba(96, 84, 132, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --chart-grid: rgba(255, 255, 255, 0.06);
-  --chart-tooltip: rgba(18, 22, 32, 0.88);
-  --ambient-glow:
-    radial-gradient(58rem 32rem at 8% -12%, rgba(99, 102, 241, 0.2), transparent 62%),
-    radial-gradient(46rem 28rem at 96% -2%, rgba(56, 189, 248, 0.12), transparent 60%),
-    radial-gradient(52rem 36rem at 50% 108%, rgba(79, 70, 229, 0.14), transparent 68%);
+  --chart-tooltip: rgba(24, 23, 31, 0.94);
+  --ambient-glow: radial-gradient(120% 46% at 50% 0%, rgba(96, 84, 132, 0.18), transparent 100%);
 }
 
 [data-theme="light"] {
   color-scheme: light;
   --color-warning: #a16207;
   --color-warning-muted: rgba(202, 138, 4, 0.12);
-  --color-bg: #f8fafc;
-  --color-bg-elevated: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f1f5f9;
+  --color-bg: #f7f5f9;
+  --color-bg-elevated: #fdfcfe;
+  --color-surface: #fdfcfe;
+  --color-surface-hover: #eeebf2;
   --color-glass: rgba(255, 255, 255, 0.6);
   --color-glass-strong: rgba(255, 255, 255, 0.85);
-  --color-border: rgba(15, 23, 42, 0.1);
-  --color-border-subtle: rgba(15, 23, 42, 0.07);
-  --color-border-strong: rgba(15, 23, 42, 0.16);
-  --color-text-primary: #0b0e14;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --color-accent: #2563eb;
-  --color-accent-strong: #4f46e5;
-  --color-accent-text: #1d4ed8;
-  --color-accent-muted: rgba(37, 99, 235, 0.1);
+  --color-border: rgba(54, 47, 64, 0.13);
+  --color-border-subtle: rgba(54, 47, 64, 0.08);
+  --color-border-strong: rgba(54, 47, 64, 0.2);
+  --color-text-primary: #1b1922;
+  --color-text-secondary: #585361;
+  --color-text-muted: #696371;
+  --color-accent: #675a7c;
+  --color-on-accent: #fff;
+  --color-accent-strong: #8c80a4;
+  --color-accent-text: #594c6b;
+  --color-accent-muted: rgba(103, 90, 124, 0.1);
   --color-up-text: #15803d;
   --color-up: #16a34a;
   --color-up-muted: rgba(22, 163, 74, 0.1);
   --color-down: #dc2626;
+  --color-on-down: #fff;
   --color-down-muted: rgba(220, 38, 38, 0.1);
-  --color-neutral: #64748b;
-  --color-neutral-muted: rgba(100, 116, 139, 0.1);
-  --color-chart-series-2: #64748b;
-  --color-chart-series-3: #94a3b8;
+  --color-neutral: #696371;
+  --color-neutral-muted: rgba(105, 99, 113, 0.1);
+  --color-chart-series-2: #776c84;
+  --color-chart-series-3: #a598ad;
   --color-chart-warm: #d97706;
-  --color-chart-violet: #4f46e5;
-  --color-compare-series-1: #2563eb;
+  --color-chart-violet: #7a6597;
+  --color-compare-series-1: #675a7c;
   --color-compare-series-2: #d97706;
-  --color-compare-series-3: #4f46e5;
+  --color-compare-series-3: #9170ac;
   --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --shadow-float: 0 16px 32px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.06);
-  --shadow-glow-accent: 0 8px 20px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --shadow-glow-accent: 0 8px 20px rgba(96, 84, 132, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --chart-grid: rgba(15, 23, 42, 0.08);
   --chart-tooltip: rgba(255, 255, 255, 0.92);
-  --ambient-glow:
-    radial-gradient(58rem 32rem at 8% -12%, rgba(99, 102, 241, 0.12), transparent 62%),
-    radial-gradient(46rem 28rem at 96% -2%, rgba(56, 189, 248, 0.1), transparent 60%);
+  --ambient-glow: radial-gradient(120% 46% at 50% 0%, rgba(140, 128, 164, 0.1), transparent 100%);
 }
