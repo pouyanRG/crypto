@@ -762,11 +762,6 @@ textarea,
     padding-inline-start: 2.75rem;
   }
 
-  .market-search input:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2), 0 0 0 0.4px var(--color-accent-muted);
-  }
-
   .market-search > div > div > span:first-child {
     inset-inline-start: 1rem;
   }
@@ -817,10 +812,6 @@ textarea,
     backdrop-filter: blur(20px) saturate(150%);
   }
 
-  [data-theme="light"] .market-search input:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: 0 12px 32px rgba(54, 47, 64, 0.12), 0 0 0 0.4px var(--color-accent-muted);
-  }
 }
 
 @media (min-width: 768px) {
@@ -1802,4 +1793,10 @@ textarea,
 }
 @media (prefers-reduced-motion: reduce) {
   .top-assets { scroll-behavior: auto; }
+}
+
+/* Remove visible focus rings throughout the app while retaining keyboard focus behavior. */
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
