@@ -199,6 +199,7 @@ export default function ExchangesPanel({ query }) {
             onChange={(event) => updateFilter("query", event.target.value)}
             onClear={() => updateFilter("query", "")}
             leadingIcon={<SearchIcon />}
+            leadingIconPosition="left"
             appearance="polished"
             className="min-h-11 rounded-[var(--radius-md)] bg-[var(--color-bg-elevated)] text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-text-muted)]"
           />
