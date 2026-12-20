@@ -213,39 +213,39 @@ export function parseTrendingCoins(value: unknown): TrendingCoin[] {
   });
 }
 
+function parseFiniteNumber(value: unknown): number | null {
+  if (typeof value !== "number" && typeof value !== "string") return null;
+  if (typeof value === "string" && !value.trim()) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 export function parseDefiProtocols(value: unknown): DefiProtocol[] {
   if (!Array.isArray(value)) {
     throw new Error("DeFiLlama returned an invalid protocol list.");
   }
 
-  return value.map((entry) => {
-    if (
-      !isRecord(entry) ||
-      (typeof entry.id !== "string" && typeof entry.id !== "number") ||
-      typeof entry.name !== "string" ||
-      !Array.isArray(entry.chains) ||
-      !entry.chains.every((chain) => typeof chain === "string") ||
-      typeof entry.tvl !== "number" ||
-      !Number.isFinite(entry.tvl) ||
-      (entry.symbol != null && typeof entry.symbol !== "string") ||
-      (entry.category != null && typeof entry.category !== "string") ||
-      !isNullableFiniteNumber(entry.change_1d) ||
-      !isNullableFiniteNumber(entry.change_7d)
-    ) {
-      throw new Error("DeFiLlama returned malformed protocol data.");
-    }
+  const protocols = value.flatMap((entry): DefiProtocol[] => {
+    if (!isRecord(entry) || (typeof entry.id !== "string" && typeof entry.id !== "number") || typeof entry.name !== "string") return [];
+    const tvl = parseFiniteNumber(entry.tvl);
+    if (tvl === null) return [];
 
-    return {
+    return [{
       id: String(entry.id),
       name: entry.name,
-      symbol: entry.symbol as string | undefined,
-      category: entry.category as string | undefined,
-      chains: entry.chains as string[],
-      tvl: entry.tvl,
-      change_1d: entry.change_1d as number | null | undefined,
-      change_7d: entry.change_7d as number | null | undefined,
-    };
+      symbol: typeof entry.symbol === "string" ? entry.symbol : undefined,
+      category: typeof entry.category === "string" ? entry.category : undefined,
+      chains: Array.isArray(entry.chains) ? entry.chains.filter((chain): chain is string => typeof chain === "string") : [],
+      tvl,
+      change_1d: parseFiniteNumber(entry.change_1d),
+      change_7d: parseFiniteNumber(entry.change_7d),
+    }];
   });
+
+  if (value.length > 0 && protocols.length === 0) {
+    throw new Error("DeFiLlama returned malformed protocol data.");
+  }
+  return protocols;
 }
 
 export function parseDefiChains(value: unknown): DefiChain[] {
@@ -253,25 +253,22 @@ export function parseDefiChains(value: unknown): DefiChain[] {
     throw new Error("DeFiLlama returned an invalid chain list.");
   }
 
-  return value.map((entry) => {
-    if (
-      !isRecord(entry) ||
-      typeof entry.name !== "string" ||
-      typeof entry.tvl !== "number" ||
-      !Number.isFinite(entry.tvl) ||
-      (entry.tokenSymbol != null && typeof entry.tokenSymbol !== "string") ||
-      !isNullableFiniteNumber(entry.chainId)
-    ) {
-      throw new Error("DeFiLlama returned malformed chain data.");
-    }
-
-    return {
+  const chains = value.flatMap((entry): DefiChain[] => {
+    if (!isRecord(entry) || typeof entry.name !== "string") return [];
+    const tvl = parseFiniteNumber(entry.tvl);
+    if (tvl === null) return [];
+    return [{
       name: entry.name,
-      tvl: entry.tvl,
-      tokenSymbol: entry.tokenSymbol as string | undefined,
-      chainId: entry.chainId as number | null | undefined,
-    };
+      tvl,
+      tokenSymbol: typeof entry.tokenSymbol === "string" ? entry.tokenSymbol : undefined,
+      chainId: parseFiniteNumber(entry.chainId),
+    }];
   });
+
+  if (value.length > 0 && chains.length === 0) {
+    throw new Error("DeFiLlama returned malformed chain data.");
+  }
+  return chains;
 }
 
 export function normalizeChartData(chart: ChartResponse | undefined): ChartPoint[] {
