@@ -163,6 +163,29 @@ describe("CoinGecko API contracts", () => {
     ])).toEqual([
       { name: "Ethereum", tvl: 50_000_000, tokenSymbol: "ETH", chainId: 1 },
     ]);
+
+    expect(parseDefiProtocols([
+      { id: "aave", name: "Aave", tvl: "1000000", chains: ["Ethereum"], change_1d: "1.5" },
+      { id: "broken", name: "Incomplete protocol", tvl: null },
+    ])).toEqual([
+      {
+        id: "aave",
+        name: "Aave",
+        symbol: undefined,
+        category: undefined,
+        chains: ["Ethereum"],
+        tvl: 1_000_000,
+        change_1d: 1.5,
+        change_7d: null,
+      },
+    ]);
+
+    expect(parseDefiChains([
+      { name: "Ethereum", tvl: "50000000", tokenSymbol: "ETH", chainId: "1" },
+      { name: "Incomplete chain", tvl: "n/a" },
+    ])).toEqual([
+      { name: "Ethereum", tvl: 50_000_000, tokenSymbol: "ETH", chainId: 1 },
+    ]);
   });
 
   it("rejects malformed DeFiLlama datasets", () => {
