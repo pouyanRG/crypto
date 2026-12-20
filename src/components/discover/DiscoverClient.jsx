@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
-import useTrendingCoins from "../../lib/hooks/useTrendingCoins";
 import useCoinsMarket from "../../lib/hooks/useCoinsMarket";
 import { useDefiChains, useDefiProtocols } from "../../lib/hooks/useDefiData";
 import { filterAndSortCoins } from "../../lib/screener";
@@ -16,7 +15,6 @@ import Select from "../ui/Select";
 import NavIcon from "../layout/NavIcon";
 
 const TABS = [
-  { id: "trending", label: "Trending coins", icon: "flame" },
   { id: "defi", label: "DeFi / TVL", icon: "cube" },
   { id: "screener", label: "Screener", icon: "filter" },
 ];
@@ -56,145 +54,6 @@ function TabButton({ active, children, onClick, id, icon }) {
       {icon && <NavIcon name={icon} className="size-4 shrink-0 sm:size-5" />}
       {children}
     </button>
-  );
-}
-
-function TrendingPanel({ query }) {
-  const { data = [], isLoading, isError, refetch, isFetching } = query;
-
-  if (isError) {
-    return (
-      <ErrorState
-        title="Trending coins unavailable"
-        description="Unable to load trending search data. Please try again."
-        onRetry={refetch}
-      />
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
-            Trending coins
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
-            Coins most searched in the last 24 hours.
-          </p>
-        </div>
-        <Button variant="outline" size="sm" className="w-full sm:w-auto" onClick={() => refetch()} loading={isFetching}>
-          Refresh
-        </Button>
-      </div>
-
-      {isLoading ? (
-        <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-          Loading trending coins…
-        </p>
-      ) : data.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-          No trending coins are available right now.
-        </p>
-      ) : (
-        <>
-        <div className="hidden overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-border)] md:block">
-          <table className="min-w-full text-left text-sm">
-            <caption className="sr-only">Trending search coins</caption>
-            <thead className="border-b border-[var(--color-border)] text-[var(--color-text-muted)]">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-medium">Search rank</th>
-                <th scope="col" className="px-4 py-3 font-medium">Coin</th>
-                <th scope="col" className="px-4 py-3 text-right font-medium">Market rank</th>
-                <th scope="col" className="px-4 py-3 text-right font-medium">Price</th>
-                <th scope="col" className="px-4 py-3 text-right font-medium">24h</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.map((coin, index) => {
-                const change = coin.price_change_percentage_24h;
-                const changeTone =
-                  change == null
-                    ? "text-[var(--color-text-muted)]"
-                    : change > 0
-                      ? "text-[var(--color-up)]"
-                      : change < 0
-                        ? "text-[var(--color-down)]"
-                        : "text-[var(--color-text-muted)]";
-
-                return (
-                  <tr key={coin.id} className="border-b border-[var(--color-border)] last:border-0">
-                    <td className="px-4 py-3 text-[var(--color-text-muted)]">{index + 1}</td>
-                    <th scope="row" className="px-4 py-3 font-medium">
-                      <Link
-                        href={`/coin/${encodeURIComponent(coin.id)}`}
-                        className="text-[var(--color-text-primary)] hover:text-[var(--color-accent)]"
-                      >
-                        {coin.name}
-                        <span className="ml-2 text-xs uppercase text-[var(--color-text-muted)]">
-                          {coin.symbol}
-                        </span>
-                      </Link>
-                    </th>
-                    <td className="px-4 py-3 text-right font-tabular text-[var(--color-text-secondary)]">
-                      {coin.market_cap_rank == null ? "—" : `#${coin.market_cap_rank}`}
-                    </td>
-                    <td className="px-4 py-3 text-right font-tabular">
-                      {formatPrice(coin.price)}
-                    </td>
-                    <td className={clsx("px-4 py-3 text-right font-tabular", changeTone)}>
-                      {formatPercent(change)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        <ul className="space-y-3 md:hidden">
-          {data.map((coin, index) => {
-            const change = coin.price_change_percentage_24h;
-            const changeTone =
-              change == null
-                ? "text-[var(--color-text-muted)]"
-                : change > 0
-                  ? "text-[var(--color-up)]"
-                  : change < 0
-                    ? "text-[var(--color-down)]"
-                    : "text-[var(--color-text-muted)]";
-
-            return (
-              <li key={coin.id}>
-                <Card as="article" className="space-y-3 p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-hover)] text-xs font-semibold text-[var(--color-text-secondary)]">
-                        #{index + 1}
-                      </span>
-                      <Link
-                        href={`/coin/${encodeURIComponent(coin.id)}`}
-                        className="min-w-0 text-[var(--color-text-primary)] hover:text-[var(--color-accent)]"
-                      >
-                        <span className="block truncate font-medium">{coin.name}</span>
-                        <span className="text-xs uppercase text-[var(--color-text-muted)]">{coin.symbol}</span>
-                      </Link>
-                    </div>
-                    <span className="shrink-0 rounded-full bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-[var(--color-text-secondary)]">
-                      Rank {coin.market_cap_rank == null ? "—" : `#${coin.market_cap_rank}`}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border)] pt-3 text-sm">
-                    <span className="font-tabular text-[var(--color-text-primary)]">{formatPrice(coin.price)}</span>
-                    <span className={clsx("font-tabular", changeTone)}>{formatPercent(change)}</span>
-                  </div>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
-        </>
-      )}
-    </div>
   );
 }
 
@@ -745,8 +604,7 @@ function ScreenerPanel() {
 }
 
 export default function DiscoverClient() {
-  const [activeTab, setActiveTab] = useState("trending");
-  const trendingQuery = useTrendingCoins({ enabled: activeTab === "trending" });
+  const [activeTab, setActiveTab] = useState("defi");
 
   return (
     <section className="space-y-6">
@@ -781,9 +639,6 @@ export default function DiscoverClient() {
         aria-labelledby={`discover-tab-${activeTab}`}
         className="space-y-4"
       >
-        {activeTab === "trending" && (
-          <TrendingPanel query={trendingQuery} />
-        )}
         {activeTab === "defi" && <DefiPanel />}
         {activeTab === "screener" && <ScreenerPanel />}
       </div>
