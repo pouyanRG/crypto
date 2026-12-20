@@ -8,13 +8,22 @@ const ROW = 48;
 const PADDING = 16;
 
 // Keep the expanded surface inside the safe area, even when its trigger is closer to an edge.
-function placement(anchor, probe, count) {
+function placement(anchor, probe, count, settings = {}) {
   const rect = anchor.getBoundingClientRect();
   const safe = getComputedStyle(probe);
-  const inset = (side) => 16 + (parseFloat(safe.getPropertyValue(`padding-${side}`)) || 0);
+  const safeInset = (side) => parseFloat(safe.getPropertyValue(`padding-${side}`)) || 0;
+  const inset = (side) => 16 + safeInset(side);
   const left = inset("left"), right = inset("right"), top = inset("top"), bottom = inset("bottom");
-  const width = Math.min(WIDTH, Math.max(SIZE, window.innerWidth - left - right));
-  const height = Math.min(PADDING + count * ROW, Math.max(SIZE, window.innerHeight - top - bottom));
+  const isSheet = settings.mode === "dialog" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 639px)").matches;
+  const requestedWidth = settings.width ?? WIDTH;
+  const requestedHeight = settings.height ?? PADDING + count * ROW;
+  const width = isSheet
+    ? Math.max(SIZE, window.innerWidth - 24)
+    : Math.min(requestedWidth, Math.max(SIZE, window.innerWidth - left - right));
+  const sheetBottom = 88 + safeInset("bottom");
+  const height = isSheet
+    ? Math.min(window.innerHeight * 0.75, 544, Math.max(SIZE, window.innerHeight - top - sheetBottom))
+    : Math.min(requestedHeight, Math.max(SIZE, window.innerHeight - top - bottom));
   const rtl = getComputedStyle(anchor).direction === "rtl";
   const growRight = rect.left + SIZE / 2 < window.innerWidth / 2 || (rect.left + SIZE / 2 === window.innerWidth / 2 && rtl);
   const growDown = rect.top + height <= window.innerHeight - bottom || rect.top < window.innerHeight - rect.bottom;
@@ -22,14 +31,16 @@ function placement(anchor, probe, count) {
   return {
     closedLeft: rect.left,
     closedTop: rect.top,
-    openLeft: clamp(growRight ? rect.left : rect.right - width, left, window.innerWidth - right - width),
-    openTop: clamp(growDown ? rect.top : rect.bottom - height, top, window.innerHeight - bottom - height),
-    width, height, growRight, growDown, rtl,
+    openLeft: isSheet ? 12 : clamp(growRight ? rect.left : rect.right - width, left, window.innerWidth - right - width),
+    openTop: isSheet
+      ? clamp(window.innerHeight - sheetBottom - height, top, window.innerHeight - sheetBottom - height)
+      : clamp(growDown ? rect.top : rect.bottom - height, top, window.innerHeight - bottom - height),
+    width, height, growRight, growDown: isSheet ? false : growDown, rtl, isSheet,
   };
 }
 
 /** Shared morphing menu. Children are the existing menuitem links/buttons. */
-export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false, triggerLabel = "More options", triggerContent = null }) {
+export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false, triggerLabel = "More options", triggerContent = null, mode = "menu", panelWidth, panelHeight }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef(null);
@@ -40,11 +51,14 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
   const id = useId();
+  const panelId = `${id}-panel`;
   const count = Children.count(children);
 
   const updatePosition = useCallback(() => {
-    if (anchorRef.current && probeRef.current) setPosition(placement(anchorRef.current, probeRef.current, count));
-  }, [count]);
+    if (anchorRef.current && probeRef.current) {
+      setPosition(placement(anchorRef.current, probeRef.current, count, { mode, width: panelWidth, height: panelHeight }));
+    }
+  }, [count, mode, panelWidth, panelHeight]);
 
   useLayoutEffect(() => {
     updatePosition();
@@ -85,7 +99,8 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
   };
   useEffect(() => {
     if (!open) return undefined;
-    items()[0]?.focus({ preventScroll: true });
+    if (mode === "dialog") panelRef.current?.querySelector("[data-dialog-focus]")?.focus({ preventScroll: true });
+    else items()[0]?.focus({ preventScroll: true });
     const onPointerDown = (event) => {
       if (!panelRef.current?.contains(event.target)) close();
     };
@@ -101,7 +116,16 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open, close]);
+  }, [open, close, mode]);
+
+  useEffect(() => {
+    if (!open || mode !== "dialog" || !position?.isSheet) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open, mode, position?.isSheet]);
 
   const onMenuKeyDown = (event) => {
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
@@ -121,13 +145,21 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
       <div ref={anchorRef} className="glass-menu-anchor">
         <div
           ref={panelRef}
-          className={`panel glass-menu-panel ${className}`}
+          id={mode === "dialog" ? panelId : undefined}
+          className={`panel glass-menu-panel ${mode === "dialog" ? "glass-menu-dialog-panel" : ""} ${className}`}
+          data-mode={mode}
           data-state={open ? "open" : "closed"}
           data-direction={position?.growDown === false ? "up" : "down"}
           data-side={position?.growRight === false ? "right" : "left"}
+          role={mode === "dialog" && open ? "dialog" : undefined}
+          aria-label={mode === "dialog" && open ? menuLabel : undefined}
           style={{
-            left: open && position ? position.openLeft - position.closedLeft : 0,
-            top: open && position ? position.openTop - position.closedTop : 0,
+            left: mode === "dialog"
+              ? (open && position ? position.openLeft : position?.closedLeft ?? 0)
+              : (open && position ? position.openLeft - position.closedLeft : 0),
+            top: mode === "dialog"
+              ? (open && position ? position.openTop : position?.closedTop ?? 0)
+              : (open && position ? position.openTop - position.closedTop : 0),
             width: open && position ? position.width : SIZE,
             height: open && position ? position.height : SIZE,
           }}
@@ -137,9 +169,9 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
             type="button"
             className="trigger"
             aria-label={triggerLabel}
-            aria-haspopup="menu"
+            aria-haspopup={mode === "dialog" ? "dialog" : "menu"}
             aria-expanded={open}
-            aria-controls={id}
+            aria-controls={mode === "dialog" ? panelId : id}
             tabIndex={open ? -1 : 0}
             onClick={openMenu}
             onKeyDown={(event) => {
@@ -158,18 +190,20 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
           <div
             ref={menuRef}
             id={id}
-            role="menu"
-            aria-label={menuLabel}
+            role={mode === "dialog" ? undefined : "menu"}
+            aria-label={mode === "menu" ? menuLabel : undefined}
             aria-hidden={!open || undefined}
             inert={!open || undefined}
-            className="glass-menu-items"
+            className={`glass-menu-items ${mode === "dialog" ? "glass-menu-dialog-content" : ""}`}
+            data-mode={mode}
             data-scroll={position && position.height < PADDING + count * ROW ? "true" : undefined}
-            style={{
+            style={mode === "dialog" ? { width: "100%", height: "100%" } : {
               width: (position?.width ?? WIDTH) - 2,
               height: (position?.height ?? PADDING + count * ROW) - 2,
             }}
             onKeyDown={onMenuKeyDown}
             onClick={(event) => {
+              if (mode !== "menu") return;
               const item = event.target.closest('[role="menuitem"]');
               if (item && !item.matches(':disabled, [aria-disabled="true"]')) close();
             }}
@@ -178,6 +212,9 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
           </div>
         </div>
       </div>
+      {mode === "dialog" && open && position?.isSheet && (
+        <button type="button" className="glass-menu-dialog-backdrop" aria-label={`Close ${menuLabel}`} onClick={close} />
+      )}
       {caption && <span className={`glass-menu-caption ${active || open ? "mobile-tab-link-active" : ""}`}>{caption}</span>}
     </div>
   );

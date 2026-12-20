@@ -58,7 +58,7 @@ describe("ExchangesPanel filters", () => {
 
     expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Rating/ })).toHaveAttribute("aria-expanded", "true");
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /Rating/ }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /Country/ }));
 
     fireEvent.keyDown(document, { key: "Escape" });
 

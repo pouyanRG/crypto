@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import useExchangeVolumeCharts from "../../lib/hooks/useExchangeVolumeCharts";
 import { filterAndSortExchanges, getCountryOptions } from "../../lib/exchanges";
 import { formatCompact } from "../../lib/formatters";
 import Button from "../ui/Button";
+import GlassMenu from "../ui/GlassMenu";
 import Input from "../ui/Input";
 import ErrorState from "../ui/ErrorState";
 import ExchangeTable from "./ExchangeTable";
@@ -28,7 +29,7 @@ function ChevronIcon({ expanded }) {
   );
 }
 
-function FilterAccordion({ section, title, value, options, expanded, onToggle, onSelect, headerRef, listClassName = "" }) {
+function FilterAccordion({ section, title, value, options, expanded, onToggle, onSelect, listClassName = "" }) {
   const optionRefs = useRef([]);
   const panelId = `exchange-filter-${section}-options`;
   const activeLabel = options.find((option) => option.value === value)?.label ?? "";
@@ -50,8 +51,8 @@ function FilterAccordion({ section, title, value, options, expanded, onToggle, o
   return (
     <section className="border-t border-[var(--color-border)]">
       <button
-        ref={headerRef}
         type="button"
+        data-dialog-focus={section === "country" ? "true" : undefined}
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={onToggle}
@@ -105,57 +106,9 @@ const SORT_OPTIONS = [
 export default function ExchangesPanel({ query }) {
   const [filters, setFilters] = useState({ query: "", country: "", rating: "all", sortBy: "volume" });
   const [page, setPage] = useState(1);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [openSection, setOpenSection] = useState("rating");
-  const filterMenuRef = useRef(null);
-  const filterTriggerRef = useRef(null);
-  const filterDialogRef = useRef(null);
-  const sectionHeaderRefs = useRef({});
   const activeFilterCount = Number(Boolean(filters.country)) + Number(filters.rating !== "all") + Number(filters.sortBy !== "volume");
   const pageSize = 20;
-
-  const closeFilters = useCallback(() => {
-    setFiltersOpen(false);
-    filterTriggerRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    if (!filtersOpen) return undefined;
-    sectionHeaderRefs.current[openSection]?.focus();
-
-    const handlePointerDown = (event) => {
-      if (!filterMenuRef.current?.contains(event.target)) closeFilters();
-    };
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeFilters();
-      }
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [filtersOpen, openSection, closeFilters]);
-
-  useLayoutEffect(() => {
-    if (!filtersOpen || !filterTriggerRef.current || !filterDialogRef.current) return;
-    const trigger = filterTriggerRef.current.getBoundingClientRect();
-    const panel = filterDialogRef.current.getBoundingClientRect();
-    filterDialogRef.current.style.setProperty("--filter-origin-x", `${trigger.left + trigger.width / 2 - panel.left}px`);
-    filterDialogRef.current.style.setProperty("--filter-origin-y", `${trigger.top + trigger.height / 2 - panel.top}px`);
-  }, [filtersOpen]);
-
-  useEffect(() => {
-    if (!filtersOpen || typeof window.matchMedia !== "function" || !window.matchMedia("(max-width: 639px)").matches) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [filtersOpen]);
   const { data = [], isLoading, isError, refetch, isFetching } = query;
   const countries = useMemo(() => getCountryOptions(data), [data]);
   const exchanges = useMemo(() => filterAndSortExchanges(data, filters), [data, filters]);
@@ -207,85 +160,63 @@ export default function ExchangesPanel({ query }) {
             className="min-h-11 rounded-[var(--radius-md)] bg-[var(--color-bg-elevated)] text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-text-muted)]"
           />
         </div>
-        <div ref={filterMenuRef} className="relative shrink-0">
-          <Button
-            ref={filterTriggerRef}
-            variant="ghost"
-            size="icon"
-            aria-label="Filters"
-            aria-expanded={filtersOpen}
-            aria-haspopup="dialog"
-            aria-controls="exchange-filters"
-            onClick={() => (filtersOpen ? closeFilters() : setFiltersOpen(true))}
-            className="exchange-filter-trigger relative size-12 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-          >
-            <FilterIcon />
-            {activeFilterCount > 0 && <span className="absolute -end-1 -top-1 inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
-          </Button>
-          {filtersOpen && (
-            <>
-              <button
-                type="button"
-                aria-label="Close filters"
-                className="exchange-filter-backdrop fixed inset-0 z-40 bg-black/45 sm:hidden"
-                onClick={closeFilters}
-              />
-              <div
-                ref={filterDialogRef}
-                id="exchange-filters"
-                role="dialog"
-                aria-label="Filters"
-                className="exchange-filter-dialog fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 h-[min(75dvh,34rem)] max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:h-auto sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
-              >
-                <div className="flex min-h-11 items-center justify-between gap-3">
-                  <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="min-h-11 px-2 text-[var(--color-accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-                    onClick={() => {
-                      setFilters((current) => ({ ...current, country: "", rating: "all", sortBy: "volume" }));
-                      setPage(1);
-                    }}
-                  >
-                    Reset
-                  </Button>
-                </div>
-                <FilterAccordion
-                  section="country"
-                  title="Country"
-                  value={filters.country}
-                  options={countryOptions}
-                  expanded={openSection === "country"}
-                  headerRef={(element) => { sectionHeaderRefs.current.country = element; }}
-                  onToggle={() => setOpenSection((current) => current === "country" ? "" : "country")}
-                  onSelect={(value) => updateFilter("country", value)}
-                  listClassName="max-h-[190px] overflow-y-auto"
-                />
-                <FilterAccordion
-                  section="rating"
-                  title="Rating"
-                  value={filters.rating}
-                  options={RATING_OPTIONS}
-                  expanded={openSection === "rating"}
-                  headerRef={(element) => { sectionHeaderRefs.current.rating = element; }}
-                  onToggle={() => setOpenSection((current) => current === "rating" ? "" : "rating")}
-                  onSelect={(value) => updateFilter("rating", value)}
-                />
-                <FilterAccordion
-                  section="sort"
-                  title="Sort by"
-                  value={filters.sortBy}
-                  options={SORT_OPTIONS}
-                  expanded={openSection === "sort"}
-                  headerRef={(element) => { sectionHeaderRefs.current.sort = element; }}
-                  onToggle={() => setOpenSection((current) => current === "sort" ? "" : "sort")}
-                  onSelect={(value) => updateFilter("sortBy", value)}
-                />
-              </div>
-            </>
+        <GlassMenu
+          mode="dialog"
+          menuLabel="Filters"
+          triggerLabel="Filters"
+          anchorClassName="shrink-0"
+          panelWidth={336}
+          panelHeight={440}
+          triggerContent={(
+            <span className="relative flex size-full items-center justify-center">
+              <FilterIcon />
+              {activeFilterCount > 0 && <span className="absolute end-0 top-0 inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
+            </span>
           )}
-        </div>
+        >
+          <div className="flex min-h-11 items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="min-h-11 px-2 text-[var(--color-accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              onClick={() => {
+                setFilters((current) => ({ ...current, country: "", rating: "all", sortBy: "volume" }));
+                setPage(1);
+              }}
+            >
+              Reset
+            </Button>
+          </div>
+          <FilterAccordion
+            section="country"
+            title="Country"
+            value={filters.country}
+            options={countryOptions}
+            expanded={openSection === "country"}
+            onToggle={() => setOpenSection((current) => current === "country" ? "" : "country")}
+            onSelect={(value) => updateFilter("country", value)}
+            listClassName="max-h-[190px] overflow-y-auto"
+          />
+          <FilterAccordion
+            section="rating"
+            title="Rating"
+            value={filters.rating}
+            options={RATING_OPTIONS}
+            expanded={openSection === "rating"}
+            onToggle={() => setOpenSection((current) => current === "rating" ? "" : "rating")}
+            onSelect={(value) => updateFilter("rating", value)}
+          />
+          <FilterAccordion
+            section="sort"
+            title="Sort by"
+            value={filters.sortBy}
+            options={SORT_OPTIONS}
+            expanded={openSection === "sort"}
+            onToggle={() => setOpenSection((current) => current === "sort" ? "" : "sort")}
+            onSelect={(value) => updateFilter("sortBy", value)}
+          />
+        </GlassMenu>
         <Button variant="ghost" size="icon" className="size-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" aria-busy={isFetching || undefined} disabled={isFetching} onClick={() => refetch()}>
           {isFetching ? (
             <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" />
