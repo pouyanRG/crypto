@@ -34,6 +34,21 @@ describe("search icons", () => {
   });
 });
 
+describe("ExchangesPanel controls", () => {
+  it("shows only a spinner and disables refresh while refreshing", () => {
+    render(
+      <ExchangesPanel
+        query={{ data: [], isLoading: false, isError: false, isFetching: true, refetch: vi.fn() }}
+      />,
+    );
+    const refresh = screen.getByRole("button", { name: "Refresh exchanges" });
+    expect(refresh).toBeDisabled();
+    expect(refresh).toHaveAttribute("aria-busy", "true");
+    expect(refresh.querySelector("svg")).not.toBeInTheDocument();
+    expect(refresh.querySelector(".animate-spin")).toBeInTheDocument();
+  });
+});
+
 describe("ExchangesPanel filters", () => {
   it("opens with Rating expanded and closes on Escape, returning focus to Filter", () => {
     renderExchangesPanel();
