@@ -764,8 +764,12 @@ textarea,
 }
 
 @media (max-width: 767px) {
+  .app-content:has(> .market-page) {
+    padding-block-start: 0;
+  }
+
   .market-page {
-    padding-block-start: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+    padding-block-start: calc(env(safe-area-inset-top, 0px) + 0.75rem);
   }
 
   .market-page-heading {
