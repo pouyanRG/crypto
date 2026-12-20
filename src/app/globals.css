@@ -751,10 +751,13 @@ textarea,
   }
 
   .market-search input {
-    min-height: 3.25rem;
-    border-radius: 9999px;
-    background: #151822;
-    border-color: #252a39;
+    min-height: 3rem;
+    border-radius: 1.5rem;
+    background: rgba(44, 41, 56, 0.78);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
     font-size: 1rem;
     padding-inline-start: 2.75rem;
   }
@@ -799,6 +802,14 @@ textarea,
     background: #f4f5f8;
     color: #111218;
     box-shadow: none;
+  }
+
+  [data-theme="light"] .market-search input {
+    background: rgba(253, 252, 254, 0.88);
+    border-color: rgba(54, 47, 64, 0.2);
+    box-shadow: 0 12px 32px rgba(54, 47, 64, 0.12);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
   }
 }
 
