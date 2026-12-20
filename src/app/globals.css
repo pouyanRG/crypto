@@ -1381,6 +1381,17 @@ textarea,
 .market-summary:has(.glass-menu-slot[data-state="open"]),
 .market-summary:has(.glass-menu-slot[data-closing]) { overflow: visible; z-index: 50; }
 
+@keyframes exchange-filter-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.exchange-filter-options {
+  animation: exchange-filter-enter 180ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exchange-filter-options { animation: none; }
+}
+
 /* Live status chip */
 .market-status-chip {
   display: inline-flex;
@@ -1484,6 +1495,13 @@ textarea,
   background:
     radial-gradient(120% 120% at 50% 0%, rgba(140, 128, 164, 0.09), transparent 70%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(247, 245, 249, 0.9));
+}
+
+.market-summary-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .market-summary-label {

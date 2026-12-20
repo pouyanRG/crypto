@@ -46,18 +46,16 @@ describe("MarketHero", () => {
     expect(screen.getByText("Assets tracked").nextElementSibling).toHaveTextContent("2");
   });
 
-  it("places the account button and actions first, above the smaller market status row", () => {
+  it("places the market status beside the total market cap label", () => {
     const { container } = render(
       <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
     );
 
-    const topbar = container.querySelector(".dashboard-topbar");
-    const titleRow = container.querySelector(".dashboard-title-row");
-    const metaRow = container.querySelector(".dashboard-meta-row");
-    expect(topbar?.firstElementChild).toBe(titleRow);
-    expect(topbar?.children[1]).toBe(metaRow);
-    expect(metaRow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
-    expect(titleRow).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
+    const eyebrow = container.querySelector(".market-summary-eyebrow");
+    expect(eyebrow).toContainElement(screen.getByText("Total market cap"));
+    expect(eyebrow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
+    expect(container.querySelector(".dashboard-meta-row")).not.toBeInTheDocument();
+    expect(container.querySelector(".dashboard-title-row")).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
     expect(screen.getByRole("button", { name: "More options" }).closest(".dashboard-floating-controls")).toBeInTheDocument();
   });
 
