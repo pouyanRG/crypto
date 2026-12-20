@@ -276,8 +276,12 @@ export default function ExchangesPanel({ query }) {
             </>
           )}
         </div>
-        <Button variant="ghost" size="icon" className="size-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
-          <NavIcon name="refresh" className="size-5" />
+        <Button variant="ghost" size="icon" className="size-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" aria-busy={isFetching || undefined} disabled={isFetching} onClick={() => refetch()}>
+          {isFetching ? (
+            <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" />
+          ) : (
+            <NavIcon name="refresh" className="size-5" />
+          )}
         </Button>
       </div>
 
