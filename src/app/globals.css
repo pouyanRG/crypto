@@ -768,29 +768,95 @@ textarea,
     padding-block-start: calc(env(safe-area-inset-top, 0px) + 0.5rem);
   }
 
-  .market-page-title {
-    font-size: 1.75rem;
+  .market-page-heading {
+    display: none;
   }
 
-  .market-controls {
-    gap: 0.75rem;
+  .market-page > .market-controls {
+    margin-block-start: 0;
+    gap: 1.25rem;
+  }
+
+  .market-search-sort {
+    gap: 0.625rem;
+  }
+
+  .market-sort-trigger {
+    width: 4.125rem;
+    min-width: 4.125rem;
+    height: 4.125rem;
+    min-height: 4.125rem;
+    justify-content: center;
+    padding: 0;
+    border-radius: 9999px;
+    background: #151822;
+    border-color: #252a39;
+    color: #f5f6fa;
+  }
+
+  .market-sort-label {
+    justify-content: center;
+  }
+
+  .market-sort-label > span,
+  .market-sort-trigger > svg:last-child {
+    display: none;
+  }
+
+  .market-sort-label svg {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .market-search input {
-    min-height: 2.75rem;
-    border-radius: var(--radius-md);
-    background: var(--color-bg-elevated);
-    font-size: 0.875rem;
-    padding-inline-start: 2.5rem;
+    min-height: 4.125rem;
+    border-radius: 9999px;
+    background: #151822;
+    border-color: #252a39;
+    font-size: 1.25rem;
+    padding-inline-start: 3.5rem;
   }
 
   .market-search > div > div > span:first-child {
-    inset-inline-start: 0.75rem;
+    inset-inline-start: 1.25rem;
   }
 
   .market-search > div > div > span:first-child svg {
-    width: 1rem;
-    height: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .market-filter-tabs {
+    gap: 0.625rem;
+    padding: 0;
+  }
+
+  .market-filter-tabs > button {
+    width: auto;
+    min-width: max-content;
+    height: 3.5rem;
+    min-height: 3.5rem;
+    flex: 0 0 auto;
+    padding-inline: 1.25rem;
+    border: 1px solid #252a39;
+    border-radius: 9999px;
+    background: transparent;
+    color: #8992a9;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .market-filter-tabs > button[aria-selected="false"] {
+    background: transparent;
+    color: #8992a9;
+  }
+
+  .market-filter-tabs > button[aria-selected="true"] {
+    border-color: #f4f5f8;
+    background: #f4f5f8;
+    color: #111218;
+    box-shadow: none;
   }
 }
 
