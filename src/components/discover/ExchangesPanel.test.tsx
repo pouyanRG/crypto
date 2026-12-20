@@ -53,7 +53,7 @@ describe("ExchangesPanel filters", () => {
 
   it("resets filter values without clearing the search query", () => {
     renderExchangesPanel();
-    const search = screen.getByRole("textbox", { name: "Search exchanges by name or country" });
+    const search = screen.getByRole("searchbox", { name: "Search exchanges by name or country" });
     fireEvent.change(search, { target: { value: "kraken" } });
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     fireEvent.click(screen.getByRole("radio", { name: "High (9–10)" }));

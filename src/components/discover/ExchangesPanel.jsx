@@ -17,7 +17,7 @@ function SearchIcon() {
 }
 
 function FilterIcon() {
-  return <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4" /></svg>;
+  return <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4" /></svg>;
 }
 
 function ChevronIcon({ expanded }) {
@@ -187,33 +187,35 @@ export default function ExchangesPanel({ query }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
+        <div className="market-search min-w-0 flex-1">
           <Input
             id="exchange-search"
+            type="search"
             aria-label="Search exchanges by name or country"
             placeholder="Search by name or country"
+            clearLabel="Clear exchange search"
             value={filters.query}
             onChange={(event) => updateFilter("query", event.target.value)}
             onClear={() => updateFilter("query", "")}
             leadingIcon={<SearchIcon />}
             appearance="polished"
-            className="min-h-11 bg-[var(--color-surface)] placeholder:text-[var(--color-text-secondary)]"
+            className="min-h-11 rounded-[var(--radius-md)] bg-[var(--color-bg-elevated)] text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-text-muted)]"
           />
         </div>
         <div ref={filterMenuRef} className="relative shrink-0">
           <Button
             ref={filterTriggerRef}
-            variant="outline"
-            size="md"
+            variant="ghost"
+            size="icon"
             aria-label="Filters"
             aria-expanded={filtersOpen}
             aria-haspopup="dialog"
             aria-controls="exchange-filters"
             onClick={() => (filtersOpen ? closeFilters() : setFiltersOpen(true))}
+            className="relative size-12 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           >
             <FilterIcon />
-            <span className="hidden sm:inline">Filter</span>
-            {activeFilterCount > 0 && <span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
+            {activeFilterCount > 0 && <span className="absolute -end-1 -top-1 inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
           </Button>
           {filtersOpen && (
             <>
@@ -278,8 +280,8 @@ export default function ExchangesPanel({ query }) {
             </>
           )}
         </div>
-        <Button variant="outline" size="md" className="shrink-0" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
-          <NavIcon name="refresh" className="size-4" />
+        <Button variant="ghost" size="icon" className="size-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
+          <NavIcon name="refresh" className="size-5" />
         </Button>
       </div>
 
