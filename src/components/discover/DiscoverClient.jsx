@@ -113,16 +113,8 @@ function DefiPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
-            DeFi total value locked
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
-            Compare protocol and chain TVL. Chain-level values are shown separately and are not summed.
-          </p>
-        </div>
-        <Button variant="outline" size="sm" className="w-full sm:w-auto" onClick={() => refresh()} loading={isFetching}>
+      <div className="flex justify-end">
+        <Button variant="outline" size="sm" onClick={() => refresh()} loading={isFetching}>
           Refresh
         </Button>
       </div>
@@ -333,9 +325,6 @@ function DefiPanel() {
         </ul>
         </>
       )}
-      <p className="text-xs text-[var(--color-text-muted)]">
-        Showing up to 100 matches per view. TVL is an estimate from DeFiLlama and may vary by methodology; data refreshes about every five minutes.
-      </p>
     </div>
   );
 }
@@ -370,28 +359,20 @@ function ScreenerPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">Coin screener</h2>
-          <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
-            Filter and sort the top 250 coins by market cap. Filters run in your browser.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setFilters(INITIAL_SCREENER_FILTERS);
-              setPage(1);
-            }}
-          >
-            Clear filters
-          </Button>
-          <Button variant="outline" size="sm" className="flex-1 sm:flex-none" onClick={() => refetch()} loading={isFetching}>
-            Refresh
-          </Button>
-        </div>
+      <div className="flex justify-end gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setFilters(INITIAL_SCREENER_FILTERS);
+            setPage(1);
+          }}
+        >
+          Clear filters
+        </Button>
+        <Button variant="outline" size="sm" className="flex-1 sm:flex-none" onClick={() => refetch()} loading={isFetching}>
+          Refresh
+        </Button>
       </div>
 
       <Card as="div" className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
@@ -459,10 +440,9 @@ function ScreenerPanel() {
         </Select>
       </Card>
 
-      <div className="flex flex-col gap-1 text-xs text-[var(--color-text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:text-sm">
-        <p>{isLoading ? "Loading market data…" : `${filteredCoins.length} matching coins`}</p>
-        <p>Market data · refreshes every five minutes</p>
-      </div>
+      <p className="text-xs text-[var(--color-text-secondary)] sm:text-sm">
+        {isLoading ? "Loading market data…" : `${filteredCoins.length} matching coins`}
+      </p>
 
       {!isLoading && visibleCoins.length === 0 ? (
         <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
@@ -608,13 +588,10 @@ export default function DiscoverClient() {
 
   return (
     <section className="space-y-6">
-      <header className="space-y-2">
+      <header>
         <h1 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-[2rem]">
           Discover
         </h1>
-        <p className="text-sm leading-6 text-[var(--color-text-secondary)] sm:text-base">
-          Explore public market data. No personal financial data is collected.
-        </p>
       </header>
 
       <div className="w-full max-w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-1 sm:w-fit">
@@ -643,18 +620,6 @@ export default function DiscoverClient() {
         {activeTab === "screener" && <ScreenerPanel />}
       </div>
 
-      <p className="text-xs text-[var(--color-text-muted)]">
-        Additional DeFi metrics from{" "}
-        <a
-          href="https://defillama.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
-        >
-          DeFiLlama
-        </a>
-        . Rankings and estimates may be delayed or incomplete.
-      </p>
     </section>
   );
 }
