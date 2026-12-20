@@ -684,6 +684,72 @@ textarea,
   white-space: nowrap;
 }
 
+.glass-menu-slot.market-sort-glass-menu {
+  width: 5.625rem;
+  height: 2.75rem;
+}
+
+.market-sort-glass-menu .glass-menu-anchor {
+  width: 100%;
+  height: 100%;
+}
+
+.market-sort-glass-menu .panel.glass-menu-panel[data-state="closed"] {
+  border-radius: var(--radius-md);
+}
+
+.market-sort-glass-menu .glass-menu-panel .trigger {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 0.625rem;
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.market-sort-glass-menu .market-sort-label svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.market-sort-glass-menu .market-sort-chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.market-sort-glass-menu[data-state="open"] .market-sort-chevron {
+  transform: rotate(180deg);
+}
+
+.market-sort-glass-menu .glass-menu-items .market-sort-menuitem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.market-sort-glass-menu .glass-menu-items .market-sort-menuitem:last-child {
+  border-bottom: 0;
+}
+
+.market-sort-glass-menu .glass-menu-items .market-sort-menuitem-selected {
+  color: #dbe2ff;
+}
+
+.market-sort-check {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgba(170, 180, 212, 0.18);
+  color: #dbe2ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .market-sort-trigger[aria-expanded="true"] {
   border-color: var(--color-accent);
   color: var(--color-text-primary);
@@ -785,6 +851,11 @@ textarea,
     gap: 0.5rem;
   }
 
+  .glass-menu-slot.market-sort-glass-menu {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
   .market-sort-trigger {
     width: 3.25rem;
     min-width: 3.25rem;
@@ -798,6 +869,19 @@ textarea,
     color: #f5f6fa;
   }
 
+  .market-sort-glass-menu .panel.glass-menu-panel[data-state="closed"] {
+    border-radius: 9999px;
+  }
+
+  .market-sort-glass-menu .glass-menu-panel .trigger {
+    justify-content: center;
+    border-color: #252a39;
+    border-radius: 9999px;
+    padding: 0;
+    background: #151822;
+    color: #f5f6fa;
+  }
+
   .market-sort-label {
     justify-content: center;
   }
@@ -807,7 +891,7 @@ textarea,
     display: none;
   }
 
-  .market-sort-label svg {
+  .market-sort-glass-menu .market-sort-label svg {
     width: 1.25rem;
     height: 1.25rem;
   }
