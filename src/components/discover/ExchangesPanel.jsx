@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import useExchangeVolumeCharts from "../../lib/hooks/useExchangeVolumeCharts";
 import { filterAndSortExchanges, getCountryOptions } from "../../lib/exchanges";
 import { formatCompact } from "../../lib/formatters";
@@ -109,6 +109,7 @@ export default function ExchangesPanel({ query }) {
   const [openSection, setOpenSection] = useState("rating");
   const filterMenuRef = useRef(null);
   const filterTriggerRef = useRef(null);
+  const filterDialogRef = useRef(null);
   const sectionHeaderRefs = useRef({});
   const activeFilterCount = Number(Boolean(filters.country)) + Number(filters.rating !== "all") + Number(filters.sortBy !== "volume");
   const pageSize = 20;
@@ -138,6 +139,14 @@ export default function ExchangesPanel({ query }) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [filtersOpen, openSection, closeFilters]);
+
+  useLayoutEffect(() => {
+    if (!filtersOpen || !filterTriggerRef.current || !filterDialogRef.current) return;
+    const trigger = filterTriggerRef.current.getBoundingClientRect();
+    const panel = filterDialogRef.current.getBoundingClientRect();
+    filterDialogRef.current.style.setProperty("--filter-origin-x", `${trigger.left + trigger.width / 2 - panel.left}px`);
+    filterDialogRef.current.style.setProperty("--filter-origin-y", `${trigger.top + trigger.height / 2 - panel.top}px`);
+  }, [filtersOpen]);
 
   useEffect(() => {
     if (!filtersOpen || typeof window.matchMedia !== "function" || !window.matchMedia("(max-width: 639px)").matches) return undefined;
@@ -222,10 +231,11 @@ export default function ExchangesPanel({ query }) {
                 onClick={closeFilters}
               />
               <div
+                ref={filterDialogRef}
                 id="exchange-filters"
                 role="dialog"
                 aria-label="Filters"
-                className="exchange-filter-dialog fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
+                className="exchange-filter-dialog fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 h-[min(75dvh,34rem)] max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:h-auto sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
               >
                 <div className="flex min-h-11 items-center justify-between gap-3">
                   <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>

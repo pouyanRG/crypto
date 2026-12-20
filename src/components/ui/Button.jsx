@@ -25,7 +25,7 @@ export default function Button({ variant = "primary", size = "md", loading = fal
     <button
       {...props}
       type={type}
-      aria-busy={loading ? "true" : undefined}
+      aria-busy={loading ? "true" : props["aria-busy"]}
       disabled={disabled || loading}
       className={clsx(
         "inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] font-semibold tracking-[-0.01em] transition-[background-color,border-color,transform,opacity,box-shadow] duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
