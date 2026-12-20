@@ -1,6 +1,7 @@
 export const NAV_LINKS = [
   { href: "/", label: "Dashboard", icon: "dashboard" },
   { href: "/market", label: "Markets", icon: "markets" },
+  { href: "/exchanges", label: "Exchanges", icon: "bank" },
   { href: "/discover", label: "Discover", icon: "discover" },
   { href: "/compare", label: "Compare", icon: "compare" },
   { href: "/watchlist", label: "Watchlist", icon: "watchlist" },
