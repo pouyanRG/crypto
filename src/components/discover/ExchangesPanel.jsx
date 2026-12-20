@@ -208,7 +208,7 @@ export default function ExchangesPanel({ query }) {
             aria-haspopup="dialog"
             aria-controls="exchange-filters"
             onClick={() => (filtersOpen ? closeFilters() : setFiltersOpen(true))}
-            className="relative size-12 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            className="exchange-filter-trigger relative size-12 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           >
             <FilterIcon />
             {activeFilterCount > 0 && <span className="absolute -end-1 -top-1 inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
@@ -218,14 +218,14 @@ export default function ExchangesPanel({ query }) {
               <button
                 type="button"
                 aria-label="Close filters"
-                className="fixed inset-0 z-40 bg-black/45 sm:hidden"
+                className="exchange-filter-backdrop fixed inset-0 z-40 bg-black/45 sm:hidden"
                 onClick={closeFilters}
               />
               <div
                 id="exchange-filters"
                 role="dialog"
                 aria-label="Filters"
-                className="fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
+                className="exchange-filter-dialog fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
               >
                 <div className="flex min-h-11 items-center justify-between gap-3">
                   <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
