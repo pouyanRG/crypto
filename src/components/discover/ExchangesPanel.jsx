@@ -187,10 +187,11 @@ export default function ExchangesPanel({ query }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <div className="market-search min-w-0 flex-1">
+        <div className="market-search min-w-0 flex-1" dir="ltr">
           <Input
             id="exchange-search"
             type="search"
+            dir="ltr"
             aria-label="Search exchanges by name or country"
             placeholder="Search by name or country"
             clearLabel="Clear exchange search"

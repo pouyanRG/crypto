@@ -8,10 +8,11 @@ function SearchIcon() {
 
 export default function SearchBar({ value, onChange, placeholder = "Search coins" }) {
   return (
-    <div className="market-search min-w-0 flex-1">
+    <div className="market-search min-w-0 flex-1" dir="ltr">
       <Input
         id="market-search"
         type="search"
+        dir="ltr"
         aria-label="Search coins"
         value={value}
         onChange={(event) => onChange(event.target.value)}
