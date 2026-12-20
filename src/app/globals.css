@@ -1278,6 +1278,10 @@ textarea,
   overflow: hidden;
   z-index: 100;
 }
+/* Dialog panels use viewport coordinates computed after layout. Keep the SSR
+   placeholder off-screen until those coordinates are ready, preventing a
+   first-paint flash at viewport origin before the trigger is measured. */
+.panel.glass-menu-dialog-panel[data-positioned="false"] { visibility: hidden; }
 .glass-menu-dialog-content {
   position: absolute;
   inset: 0;

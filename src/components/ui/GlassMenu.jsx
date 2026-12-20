@@ -148,6 +148,7 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
           id={mode === "dialog" ? panelId : undefined}
           className={`panel glass-menu-panel ${mode === "dialog" ? "glass-menu-dialog-panel" : ""} ${className}`}
           data-mode={mode}
+          data-positioned={position ? "true" : "false"}
           data-state={open ? "open" : "closed"}
           data-direction={position?.growDown === false ? "up" : "down"}
           data-side={position?.growRight === false ? "right" : "left"}
