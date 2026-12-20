@@ -218,9 +218,8 @@ export default function ExchangesPanel({ query }) {
           />
         </GlassMenu>
         <Button variant="ghost" size="md" className="h-12 w-12 min-h-12 min-w-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] p-0 text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" aria-busy={isFetching || undefined} disabled={isFetching} onClick={() => refetch()}>
-          <span aria-hidden="true" className="relative grid size-5 place-items-center">
-            <NavIcon name="refresh" className={`size-5 transition-opacity duration-150 ${isFetching ? "opacity-0" : "opacity-100"}`} />
-            <span className={`absolute inset-0 size-5 rounded-full border-2 border-current border-t-transparent transition-opacity duration-150 ${isFetching ? "animate-spin opacity-100 motion-reduce:animate-none" : "pointer-events-none opacity-0"}`} />
+          <span aria-hidden="true" className="grid size-5 place-items-center">
+            <NavIcon name="refresh" className={`size-5 ${isFetching ? "animate-spin motion-reduce:animate-none" : ""}`} />
           </span>
         </Button>
       </div>

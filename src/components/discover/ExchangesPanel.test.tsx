@@ -44,8 +44,8 @@ describe("ExchangesPanel controls", () => {
     const refresh = screen.getByRole("button", { name: "Refresh exchanges" });
     expect(refresh).toBeDisabled();
     expect(refresh).toHaveAttribute("aria-busy", "true");
-    expect(refresh.querySelector("svg")).toHaveClass("opacity-0");
-    expect(refresh.querySelector(".animate-spin")).toBeInTheDocument();
+    expect(refresh.querySelector("svg")).toHaveClass("animate-spin");
+    expect(refresh.querySelector(".rounded-full.border-t-transparent")).not.toBeInTheDocument();
   });
 });
 
