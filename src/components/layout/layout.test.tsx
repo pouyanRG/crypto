@@ -63,9 +63,7 @@ describe("shared layout", () => {
     expect(mobileLinks.every((link) => link.className.includes("min-h-18"))).toBe(true);
     expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
 
-    const moreButton = within(mobileNav).getByRole("button", { name: "More options" });
-    expect(moreButton).toHaveClass("trigger");
-    expect(moreButton).toHaveAttribute("aria-expanded", "false");
+    expect(within(mobileNav).queryByRole("button", { name: "More options" })).not.toBeInTheDocument();
 
     const activeMobileLink = mobileLinks.find((link) => link.getAttribute("aria-current") === "page");
     expect(activeMobileLink).toBeDefined();
@@ -156,16 +154,11 @@ describe("shared layout", () => {
     expect(panel).toHaveStyle({ left: "10px", top: "-122px" });
   });
 
-  it("uses the shared menu for mobile navigation and retains its watchlist link", () => {
+  it("omits the overflow menu from mobile navigation", () => {
     render(<MobileTabBar />);
-    const trigger = screen.getByRole("button", { name: "More options" });
-    fireEvent.click(trigger);
-    const link = screen.getByRole("menuitem", { name: "Watchlist" });
-    expect(link).toHaveAttribute("href", "/watchlist");
-    expect(link.querySelector("svg")).toBeInTheDocument();
-    fireEvent.click(link);
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(trigger).toHaveFocus();
+    const mobileNav = screen.getByRole("navigation", { name: "Mobile navigation" });
+    expect(within(mobileNav).queryByRole("button", { name: "More options" })).not.toBeInTheDocument();
+    expect(within(mobileNav).queryByText("More")).not.toBeInTheDocument();
   });
 
   it("toggles the persisted theme through the shared store", () => {

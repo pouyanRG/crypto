@@ -1024,16 +1024,30 @@ textarea,
   }
 
   .market-summary .dashboard-title-row {
+    min-height: 48px;
     margin-left: calc(6px + env(safe-area-inset-left, 0px) - max(20px, env(safe-area-inset-left, 0px)));
     margin-right: calc(6px + env(safe-area-inset-right, 0px) - max(20px, env(safe-area-inset-right, 0px)));
   }
 
+  /* Keep the paired dashboard controls pinned to the viewport while the page scrolls. */
   .market-summary .dashboard-title-side {
+    position: fixed;
+    z-index: 50;
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+    left: max(6px, env(safe-area-inset-left, 0px));
     margin-block-start: 0;
+  }
+
+  .market-summary .dashboard-topbar-actions {
+    position: fixed;
+    z-index: 50;
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+    right: max(6px, env(safe-area-inset-right, 0px));
   }
 
   .market-summary .dashboard-glass-menu-anchor {
     inset-block-start: 0;
+    inset-inline-end: 0;
   }
 }
 
