@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import useExchangeVolumeCharts from "../../lib/hooks/useExchangeVolumeCharts";
 import { filterAndSortExchanges, getCountryOptions } from "../../lib/exchanges";
 import { formatCompact } from "../../lib/formatters";
@@ -25,7 +25,25 @@ export default function ExchangesPanel({ query }) {
   const [filters, setFilters] = useState({ query: "", country: "", rating: "all", sortBy: "volume" });
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterMenuRef = useRef(null);
+  const activeFilterCount = Number(Boolean(filters.country)) + Number(filters.rating !== "all") + Number(filters.sortBy !== "volume");
   const pageSize = 20;
+
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    const handlePointerDown = (event) => {
+      if (!filterMenuRef.current?.contains(event.target)) setFiltersOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setFiltersOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [filtersOpen]);
   const { data = [], isLoading, isError, refetch, isFetching } = query;
   const countries = useMemo(() => getCountryOptions(data), [data]);
   const exchanges = useMemo(() => filterAndSortExchanges(data, filters), [data, filters]);
@@ -75,7 +93,7 @@ export default function ExchangesPanel({ query }) {
             className="min-h-11 bg-[var(--color-surface)] placeholder:text-[var(--color-text-secondary)]"
           />
         </div>
-        <div className="relative shrink-0">
+        <div ref={filterMenuRef} className="relative shrink-0">
           <Button
             variant="outline"
             size="md"
@@ -86,9 +104,19 @@ export default function ExchangesPanel({ query }) {
           >
             <FilterIcon />
             <span className="hidden sm:inline">Filter</span>
+            {activeFilterCount > 0 && <span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
           </Button>
           {filtersOpen && (
-            <div id="exchange-filters" className="absolute end-0 top-full z-50 mt-2 grid w-[min(19rem,calc(100vw-2rem))] gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-xl">
+            <div id="exchange-filters" className="absolute end-0 top-full z-50 mt-2 grid w-[min(21rem,calc(100vw-2rem))] gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:p-5">
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
+                <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
+                <Button variant="ghost" size="sm" onClick={() => {
+                  setFilters((current) => ({ ...current, country: "", rating: "all", sortBy: "volume" }));
+                  setPage(1);
+                }}>
+                  Reset
+                </Button>
+              </div>
               <Select id="exchange-country" label="Country" value={filters.country} onChange={(event) => updateFilter("country", event.target.value)}>
                 <option value="">All countries</option>
                 {countries.map((country) => <option key={country} value={country}>{country}</option>)}
