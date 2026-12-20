@@ -1017,6 +1017,10 @@ textarea,
   /* Keep the two top controls 6px from the safe-area edges without changing
      the inset of the market summary content below them. */
   .market-hero .market-summary {
+    /* backdrop-filter creates a containing block for fixed descendants, making
+       the viewport-pinned controls scroll with this card on mobile browsers. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     padding-block-start: calc(env(safe-area-inset-top, 0px) + 6px);
     /* Safe-area insets are physical, regardless of text direction. */
     padding-left: max(20px, env(safe-area-inset-left, 0px));
