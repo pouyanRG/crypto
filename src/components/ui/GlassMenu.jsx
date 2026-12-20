@@ -29,7 +29,7 @@ function placement(anchor, probe, count) {
 }
 
 /** Shared morphing menu. Children are the existing menuitem links/buttons. */
-export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false }) {
+export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false, triggerLabel = "More options", triggerContent = null }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef(null);
@@ -136,7 +136,7 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
             ref={triggerRef}
             type="button"
             className="trigger"
-            aria-label="More options"
+            aria-label={triggerLabel}
             aria-haspopup="menu"
             aria-expanded={open}
             aria-controls={id}
@@ -149,9 +149,11 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
               }
             }}
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="12" cy="6" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="12" cy="18" r="2.2" />
-            </svg>
+            {triggerContent ?? (
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="6" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="12" cy="18" r="2.2" />
+              </svg>
+            )}
           </button>
           <div
             ref={menuRef}

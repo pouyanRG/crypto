@@ -39,6 +39,16 @@ const compactUsdFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
 });
 
+function SortDirectionIcon({ direction }) {
+  return (
+    <svg viewBox="0 0 20 20" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {direction === "asc"
+        ? <><path d="M6 16V4m0 0L3 7m3-3 3 3" /><path d="M14 4v12m0 0 3-3m-3 3-3-3" /></>
+        : <><path d="M6 4v12m0 0 3-3m-3 3-3-3" /><path d="M14 16V4m0 0-3 3m3-3 3 3" /></>}
+    </svg>
+  );
+}
+
 function sortCoins(coins, sort) {
   const field = SORT_FIELDS[sort.key] ?? SORT_FIELDS.market_cap;
   const direction = sort.direction === "asc" ? 1 : -1;
@@ -286,7 +296,11 @@ export default function MarketClient() {
         <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
           <SearchBar value={search} onChange={setSearch} />
 
-          <GlassMenu menuLabel="Sort coin list">
+          <GlassMenu
+            menuLabel="Sort coin list"
+            triggerLabel="Sort coin list options"
+            triggerContent={<SortDirectionIcon direction={direction} />}
+          >
             {SORT_OPTIONS.map(([value, label]) => {
               const isSelected = value === currentSortValue;
               return (
