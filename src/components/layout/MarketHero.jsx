@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import MiniAreaChart from "../widgets/MiniAreaChart";
 import AccountAction from "./AccountAction";
@@ -67,6 +69,9 @@ export default function MarketHero({
   loading = false,
   status = "waiting",
 }) {
+  const [portalReady, setPortalReady] = useState(false);
+  useEffect(() => setPortalReady(true), []);
+
   const isUp = (marketCapChange ?? 0) >= 0;
   const statusMeta = STATUS_COPY[status] ?? STATUS_COPY.waiting;
   const totalVolume = coins.reduce((sum, coin) => sum + (Number(coin.total_volume) || 0), 0);
@@ -78,14 +83,8 @@ export default function MarketHero({
       <div className="market-summary">
         <div className="dashboard-topbar">
           <div className="dashboard-title-row">
-            <div className="dashboard-title-side">
-              <AccountAction />
-            </div>
             {/* Visually removed from the hero, kept for screen readers so the page still has a level-one heading. */}
             <h1 id="market-overview-title" className="sr-only">Market Overview</h1>
-            <div className="dashboard-topbar-actions">
-              <DashboardActionsMenu coins={coins} loading={loading} />
-            </div>
           </div>
 
           <div className="dashboard-meta-row">
@@ -154,6 +153,15 @@ export default function MarketHero({
           </div>
         </div>
       </div>
+      {portalReady && createPortal(
+        <div className="dashboard-floating-controls">
+          <div className="dashboard-title-side"><AccountAction /></div>
+          <div className="dashboard-topbar-actions">
+            <DashboardActionsMenu coins={coins} loading={loading} />
+          </div>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 }
