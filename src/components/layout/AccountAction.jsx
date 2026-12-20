@@ -34,8 +34,9 @@ function SignInIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14" />
-      <path d="M10 8l4 4-4 4M14 12H4" />
+      <circle cx="8" cy="6" r="3.5" />
+      <path d="M2.5 19.5c.7-3.7 2.9-5.5 6.7-5.5h3.2M2.5 19.5h10.2" />
+      <path d="M10.5 11.5h10m-3.5-3.5 3.5 3.5-3.5 3.5" />
     </svg>
   );
 }
