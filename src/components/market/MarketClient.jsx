@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import useCoinsMarket from "../../lib/hooks/useCoinsMarket";
 import useTrendingCoins from "../../lib/hooks/useTrendingCoins";
 import { useAppStore } from "../../lib/store/useAppStore";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
+import GlassMenu from "../ui/GlassMenu";
 import SearchBar from "./SearchBar";
 import TabsBar from "./TabsBar";
 import MarketTable from "./MarketTable";
@@ -126,35 +127,11 @@ export default function MarketClient() {
   const { tab, sortKey, direction, page, q, update } = useMarketUrlState();
   const [search, setSearch] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
-  const [sortMenuOpen, setSortMenuOpen] = useState(false);
-  const sortMenuRef = useRef(null);
 
   if (q !== prevQ) {
     setPrevQ(q);
     setSearch(q);
   }
-
-  useEffect(() => {
-    if (!sortMenuOpen) return;
-
-    const handlePointerDown = (event) => {
-      if (sortMenuRef.current && !sortMenuRef.current.contains(event.target)) {
-        setSortMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSortMenuOpen(false);
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [sortMenuOpen]);
 
   useEffect(() => {
     if (search.trim() === q) return;
@@ -330,62 +307,44 @@ export default function MarketClient() {
         <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
           <SearchBar value={search} onChange={setSearch} />
 
-          <div ref={sortMenuRef} className="market-sort-control relative shrink-0">
-            <button
-              type="button"
-              aria-label={sortTriggerLabel}
-              title={sortTriggerLabel}
-              aria-haspopup="listbox"
-              aria-controls={sortMenuOpen ? "market-sort-options" : undefined}
-              aria-expanded={sortMenuOpen}
-              onClick={() => setSortMenuOpen((open) => !open)}
-              className="market-sort-trigger inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
-            >
-              <span className="market-sort-label">
-                <SortDirectionIcon direction={direction} />
-                <span>Sort</span>
-              </span>
-              <svg viewBox="0 0 20 20" aria-hidden="true" className={`size-3.5 shrink-0 text-[var(--color-text-secondary)] transition-transform duration-200 ${sortMenuOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m5 7.5 5 5 5-5" />
-              </svg>
-            </button>
-
-            {sortMenuOpen && (
-              <div
-                id="market-sort-options"
-                role="listbox"
-                aria-label="Sort coin list"
-                className="market-sort-menu absolute end-0 top-full z-30 mt-2 w-56 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_14px_28px_rgba(0,0,0,0.32)]"
-              >
-                {SORT_OPTIONS.map(([value, label], index) => {
-                  const isSelected = value === currentSortValue;
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => {
-                        const [key, dir] = value.split(":");
-                        update({ sort: key, dir });
-                        setSortMenuOpen(false);
-                      }}
-                      className={[
-                        "flex w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)]",
-                        isSelected
-                          ? "bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]"
-                          : "bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
-                        index !== SORT_OPTIONS.length - 1 && "border-b border-[var(--color-border-subtle)]",
-                      ].join(" ")}
-                    >
-                      <span className="tracking-[-0.01em]">{label}</span>
-                      {isSelected && <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent-muted)] text-xs font-bold text-[var(--color-accent-text)]">✓</span>}
-                    </button>
-                  );
-                })}
-              </div>
+          <GlassMenu
+            menuLabel="Sort coin list"
+            triggerLabel={sortTriggerLabel}
+            anchorClassName="market-sort-glass-menu"
+            triggerClassName="market-sort-trigger inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
+            menuWidth={264}
+            triggerContent={(
+              <>
+                <span className="market-sort-label">
+                  <SortDirectionIcon direction={direction} />
+                  <span>Sort</span>
+                </span>
+                <svg viewBox="0 0 20 20" aria-hidden="true" className="market-sort-chevron size-3.5 shrink-0 text-[var(--color-text-secondary)] transition-transform duration-200" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </>
             )}
-          </div>
+          >
+            {SORT_OPTIONS.map(([value, label]) => {
+              const isSelected = value === currentSortValue;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  role="menuitem"
+                  aria-current={isSelected ? "true" : undefined}
+                  onClick={() => {
+                    const [key, dir] = value.split(":");
+                    update({ sort: key, dir });
+                  }}
+                  className={`market-sort-menuitem ${isSelected ? "market-sort-menuitem-selected" : ""}`}
+                >
+                  <span>{label}</span>
+                  {isSelected && <span aria-hidden="true" className="market-sort-check">✓</span>}
+                </button>
+              );
+            })}
+          </GlassMenu>
         </div>
 
         <div className="market-controls-tabs min-w-0 md:order-first md:flex-none">
