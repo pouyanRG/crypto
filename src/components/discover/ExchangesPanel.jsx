@@ -17,9 +17,14 @@ function SearchIcon() {
   return <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75" /><path d="m13 13 4 4" /></svg>;
 }
 
+function FilterIcon() {
+  return <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4" /></svg>;
+}
+
 export default function ExchangesPanel({ query }) {
   const [filters, setFilters] = useState({ query: "", country: "", rating: "all", sortBy: "volume" });
   const [page, setPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const pageSize = 20;
   const { data = [], isLoading, isError, refetch, isFetching } = query;
   const countries = useMemo(() => getCountryOptions(data), [data]);
@@ -56,8 +61,8 @@ export default function ExchangesPanel({ query }) {
         <DiscoverStatCard icon="shieldCheck" value={averageTrustScore == null ? "—" : `${averageTrustScore.toFixed(1)}/10`} label="Average trust score" loading={isLoading} />
       </div>
 
-      <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="sm:col-span-2 lg:col-span-5 lg:col-start-1 lg:row-start-1">
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
           <Input
             id="exchange-search"
             aria-label="Search exchanges by name or country"
@@ -70,30 +75,40 @@ export default function ExchangesPanel({ query }) {
             className="min-h-11 bg-[var(--color-surface)] placeholder:text-[var(--color-text-secondary)]"
           />
         </div>
-        <div className="grid gap-1.5 lg:col-span-2 lg:col-start-1 lg:row-start-2">
-          <Select id="exchange-country" aria-label="Filter by country" leadingIcon={<NavIcon name="globe" className="size-4" />} value={filters.country} onChange={(event) => updateFilter("country", event.target.value)}>
-            <option value="">All countries</option>
-            {countries.map((country) => <option key={country} value={country}>{country}</option>)}
-          </Select>
+        <div className="relative shrink-0">
+          <Button
+            variant="outline"
+            size="md"
+            aria-label="Filters"
+            aria-expanded={filtersOpen}
+            aria-controls="exchange-filters"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <FilterIcon />
+            <span className="hidden sm:inline">Filter</span>
+          </Button>
+          {filtersOpen && (
+            <div id="exchange-filters" className="absolute end-0 top-full z-50 mt-2 grid w-[min(19rem,calc(100vw-2rem))] gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-xl">
+              <Select id="exchange-country" label="Country" value={filters.country} onChange={(event) => updateFilter("country", event.target.value)}>
+                <option value="">All countries</option>
+                {countries.map((country) => <option key={country} value={country}>{country}</option>)}
+              </Select>
+              <Select id="exchange-rating" label="Rating" value={filters.rating} onChange={(event) => updateFilter("rating", event.target.value)}>
+                <option value="all">All ratings</option>
+                <option value="high">High (9-10)</option>
+                <option value="medium">Medium (6-8)</option>
+                <option value="low">Low (0-5)</option>
+              </Select>
+              <Select id="exchange-sort" label="Sort by" value={filters.sortBy} onChange={(event) => updateFilter("sortBy", event.target.value)}>
+                <option value="volume">24h volume</option>
+                <option value="trust">Trust score</option>
+                <option value="name">Name</option>
+              </Select>
+            </div>
+          )}
         </div>
-        <div className="grid gap-1.5 lg:col-span-2 lg:col-start-3 lg:row-start-2">
-          <Select id="exchange-rating" aria-label="Filter by trust score" leadingIcon={<NavIcon name="star" className="size-4" />} value={filters.rating} onChange={(event) => updateFilter("rating", event.target.value)}>
-            <option value="all">All ratings</option>
-            <option value="high">High (9-10)</option>
-            <option value="medium">Medium (6-8)</option>
-            <option value="low">Low (0-5)</option>
-          </Select>
-        </div>
-        <div className="grid gap-1.5 lg:col-span-2 lg:col-start-5 lg:row-start-2">
-          <Select id="exchange-sort" aria-label="Sort exchanges" leadingIcon={<NavIcon name="sort" className="size-4" />} value={filters.sortBy} onChange={(event) => updateFilter("sortBy", event.target.value)}>
-            <option value="volume">Sort by: 24h volume</option>
-            <option value="trust">Trust score</option>
-            <option value="name">Name</option>
-          </Select>
-        </div>
-        <Button variant="outline" size="md" className="min-h-11 w-full sm:col-span-2 sm:w-auto lg:col-span-1 lg:col-start-6 lg:row-start-1" onClick={() => refetch()} loading={isFetching}>
+        <Button variant="outline" size="md" className="shrink-0" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
           <NavIcon name="refresh" className="size-4" />
-          Refresh
         </Button>
       </div>
 
