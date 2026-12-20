@@ -32,31 +32,12 @@ const SORT_FIELDS = {
   volume: "total_volume",
   market_cap: "market_cap",
 };
-const SORT_FIELD_LABELS = {
-  rank: "rank",
-  price: "price",
-  change_1h: "1-hour change",
-  change_24h: "24-hour change",
-  change_7d: "7-day change",
-  volume: "volume",
-  market_cap: "market cap",
-};
 const compactUsdFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
   notation: "compact",
   maximumFractionDigits: 1,
 });
-
-function SortDirectionIcon({ direction }) {
-  return (
-    <svg viewBox="0 0 20 20" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {direction === "asc"
-        ? <><path d="M6 16V4m0 0L3 7m3-3 3 3" /><path d="M14 4v12m0 0 3-3m-3 3-3-3" /></>
-        : <><path d="M6 4v12m0 0 3-3m-3 3-3-3" /><path d="M14 16V4m0 0-3 3m3-3 3 3" /></>}
-    </svg>
-  );
-}
 
 function sortCoins(coins, sort) {
   const field = SORT_FIELDS[sort.key] ?? SORT_FIELDS.market_cap;
@@ -261,8 +242,6 @@ export default function MarketClient() {
   };
 
   const currentSortValue = `${sortKey}:${direction}`;
-  const currentSortFieldLabel = SORT_FIELD_LABELS[sortKey] ?? "market cap";
-  const sortTriggerLabel = `Sort coins by ${currentSortFieldLabel}, ${direction === "asc" ? "ascending" : "descending"}`;
 
   const goToPage = (nextPage) => {
     update({ page: nextPage });
@@ -307,24 +286,7 @@ export default function MarketClient() {
         <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
           <SearchBar value={search} onChange={setSearch} />
 
-          <GlassMenu
-            menuLabel="Sort coin list"
-            triggerLabel={sortTriggerLabel}
-            anchorClassName="market-sort-glass-menu"
-            triggerClassName="market-sort-trigger inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] active:scale-[0.99]"
-            menuWidth={264}
-            triggerContent={(
-              <>
-                <span className="market-sort-label">
-                  <SortDirectionIcon direction={direction} />
-                  <span>Sort</span>
-                </span>
-                <svg viewBox="0 0 20 20" aria-hidden="true" className="market-sort-chevron size-3.5 shrink-0 text-[var(--color-text-secondary)] transition-transform duration-200" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m5 7.5 5 5 5-5" />
-                </svg>
-              </>
-            )}
-          >
+          <GlassMenu menuLabel="Sort coin list">
             {SORT_OPTIONS.map(([value, label]) => {
               const isSelected = value === currentSortValue;
               return (
@@ -337,10 +299,10 @@ export default function MarketClient() {
                     const [key, dir] = value.split(":");
                     update({ sort: key, dir });
                   }}
-                  className={`market-sort-menuitem ${isSelected ? "market-sort-menuitem-selected" : ""}`}
+                  className="inline-flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-200"
                 >
                   <span>{label}</span>
-                  {isSelected && <span aria-hidden="true" className="market-sort-check">✓</span>}
+                  {isSelected && <span aria-hidden="true" className="font-bold text-[var(--color-accent-text)]">✓</span>}
                 </button>
               );
             })}
