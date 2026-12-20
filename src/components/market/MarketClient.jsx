@@ -269,62 +269,64 @@ export default function MarketClient() {
 
   return (
     <section className="market-page space-y-4">
-      <div className="market-page-heading">
-        <h1 className="market-page-title text-2xl leading-tight font-semibold tracking-[var(--letter-spacing-heading)] text-[var(--color-text-primary)]">Markets</h1>
-        <p
-          className="market-page-summary"
-          aria-label={
-            coins.length > 0
-              ? `${coins.length} listed assets; 24-hour volume ${formattedListedVolume}`
-              : isLoading
-                ? "Loading 24-hour market volume"
-                : "24-hour market volume unavailable"
-          }
-        >
-          {coins.length > 0 && (
-            <>
-              <span>{coins.length} assets</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          <span>24h vol</span>
-          <strong>{coins.length > 0 ? formattedListedVolume : "—"}</strong>
-        </p>
-      </div>
-
-      <div className="market-controls flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
-        <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
-          <SearchBar value={search} onChange={setSearch} />
-
-          <GlassMenu
-            menuLabel="Sort coin list"
-            triggerLabel="Sort coin list options"
-            triggerContent={<SortDirectionIcon direction={direction} />}
+      <div className="market-sticky-header">
+        <div className="market-page-heading">
+          <h1 className="market-page-title text-2xl leading-tight font-semibold tracking-[var(--letter-spacing-heading)] text-[var(--color-text-primary)]">Markets</h1>
+          <p
+            className="market-page-summary"
+            aria-label={
+              coins.length > 0
+                ? `${coins.length} listed assets; 24-hour volume ${formattedListedVolume}`
+                : isLoading
+                  ? "Loading 24-hour market volume"
+                  : "24-hour market volume unavailable"
+            }
           >
-            {SORT_OPTIONS.map(([value, label]) => {
-              const isSelected = value === currentSortValue;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  role="menuitem"
-                  aria-current={isSelected ? "true" : undefined}
-                  onClick={() => {
-                    const [key, dir] = value.split(":");
-                    update({ sort: key, dir });
-                  }}
-                  className="inline-flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-200"
-                >
-                  <span>{label}</span>
-                  {isSelected && <span aria-hidden="true" className="font-bold text-[var(--color-accent-text)]">✓</span>}
-                </button>
-              );
-            })}
-          </GlassMenu>
+            {coins.length > 0 && (
+              <>
+                <span>{coins.length} assets</span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
+            <span>24h vol</span>
+            <strong>{coins.length > 0 ? formattedListedVolume : "—"}</strong>
+          </p>
         </div>
 
-        <div className="market-controls-tabs min-w-0 md:order-first md:flex-none">
-          <TabsBar active={tab} onChange={handleTabChange} />
+        <div className="market-controls flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="market-search-sort flex w-full min-w-0 items-center gap-2 md:w-auto md:flex-1">
+            <SearchBar value={search} onChange={setSearch} />
+
+            <GlassMenu
+              menuLabel="Sort coin list"
+              triggerLabel="Sort coin list options"
+              triggerContent={<SortDirectionIcon direction={direction} />}
+            >
+              {SORT_OPTIONS.map(([value, label]) => {
+                const isSelected = value === currentSortValue;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    role="menuitem"
+                    aria-current={isSelected ? "true" : undefined}
+                    onClick={() => {
+                      const [key, dir] = value.split(":");
+                      update({ sort: key, dir });
+                    }}
+                    className="inline-flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-200"
+                  >
+                    <span>{label}</span>
+                    {isSelected && <span aria-hidden="true" className="font-bold text-[var(--color-accent-text)]">✓</span>}
+                  </button>
+                );
+              })}
+            </GlassMenu>
+          </div>
+
+          <div className="market-controls-tabs min-w-0 md:order-first md:flex-none">
+            <TabsBar active={tab} onChange={handleTabChange} />
+          </div>
         </div>
       </div>
 

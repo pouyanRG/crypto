@@ -635,6 +635,22 @@ textarea,
   width: 100%;
 }
 
+.market-sticky-header {
+  position: sticky;
+  z-index: 40;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  background: var(--color-bg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.market-page > #market-results {
+  margin-block-start: 0;
+}
+
 .market-page-heading {
   display: flex;
   flex-wrap: wrap;
@@ -735,6 +751,12 @@ textarea,
 
   .market-page {
     padding-block-start: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+
+  .market-sticky-header {
+    top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    margin-inline: -12px;
+    padding-inline: 12px;
   }
 
   .market-page-heading {
