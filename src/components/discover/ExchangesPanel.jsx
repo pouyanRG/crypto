@@ -107,7 +107,14 @@ export default function ExchangesPanel({ query }) {
             {activeFilterCount > 0 && <span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--color-accent)] text-[11px] font-bold text-[var(--color-on-primary)]">{activeFilterCount}</span>}
           </Button>
           {filtersOpen && (
-            <div id="exchange-filters" className="absolute end-0 top-full z-50 mt-2 grid w-[min(21rem,calc(100vw-2rem))] gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:p-5">
+            <>
+              <button
+                type="button"
+                aria-label="Close filters"
+                className="fixed inset-0 z-40 bg-black/45 sm:hidden"
+                onClick={() => setFiltersOpen(false)}
+              />
+              <div id="exchange-filters" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 grid max-h-[min(75dvh,34rem)] gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:inset-x-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:gap-4 sm:overflow-visible sm:p-5">
               <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
                 <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
                 <Button variant="ghost" size="sm" onClick={() => {
@@ -132,7 +139,8 @@ export default function ExchangesPanel({ query }) {
                 <option value="trust">Trust score</option>
                 <option value="name">Name</option>
               </Select>
-            </div>
+              </div>
+            </>
           )}
         </div>
         <Button variant="outline" size="md" className="shrink-0" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
