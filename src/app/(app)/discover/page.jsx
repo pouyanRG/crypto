@@ -2,7 +2,7 @@ import DiscoverClient from "../../../components/discover/DiscoverClient";
 
 export const metadata = {
   title: "Discover",
-  description: "Explore trending coins, DeFi metrics, and market screening tools.",
+  description: "Explore DeFi metrics and screen cryptocurrency markets.",
 };
 
 export default function DiscoverPage() {
