@@ -837,7 +837,7 @@ textarea,
   }
 
   .market-filter-tabs > button[aria-selected="false"] {
-    background: transparent;
+    background: var(--color-bg);
     color: #8992a9;
   }
 
