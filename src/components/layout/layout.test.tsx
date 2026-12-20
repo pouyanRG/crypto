@@ -58,8 +58,9 @@ describe("shared layout", () => {
 
     const mobileNav = screen.getByRole("navigation", { name: "Mobile navigation" });
     const mobileLinks = within(mobileNav).getAllByRole("link");
-    expect(mobileLinks).toHaveLength(4);
-    expect(mobileLinks.map((link) => link.textContent)).toEqual(["Dashboard", "Markets", "Discover", "Compare"]);
+    expect(mobileLinks).toHaveLength(5);
+    expect(mobileLinks.map((link) => link.textContent)).toEqual(["Dashboard", "Markets", "Exchanges", "Discover", "Compare"]);
+    expect(within(mobileNav).getByRole("link", { name: "Exchanges" })).toHaveAttribute("href", "/exchanges");
     expect(mobileLinks.every((link) => link.className.includes("min-h-18"))).toBe(true);
     expect(mobileLinks.every((link) => link.className.includes("w-full"))).toBe(true);
 

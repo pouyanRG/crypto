@@ -656,9 +656,9 @@ textarea,
   transform: translateX(-50%);
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-bg) 96%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 82%, transparent) 32%,
-    color-mix(in srgb, var(--color-bg) 42%, transparent) 68%,
+    color-mix(in srgb, var(--color-bg) 100%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 90%, transparent) 32%,
+    color-mix(in srgb, var(--color-bg) 48%, transparent) 68%,
     transparent 100%
   );
   pointer-events: none;
@@ -702,6 +702,11 @@ textarea,
 .market-search-sort,
 .market-controls-tabs {
   min-width: 0;
+}
+
+.glass-menu-panel .trigger .market-sort-direction-icon {
+  filter: none;
+  color: var(--color-text-secondary);
 }
 
 .market-search input::placeholder {
