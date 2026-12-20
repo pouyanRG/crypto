@@ -774,18 +774,18 @@ textarea,
 
   .market-page > .market-controls {
     margin-block-start: 0;
-    gap: 1.25rem;
+    gap: 0.75rem;
   }
 
   .market-search-sort {
-    gap: 0.625rem;
+    gap: 0.5rem;
   }
 
   .market-sort-trigger {
-    width: 4.125rem;
-    min-width: 4.125rem;
-    height: 4.125rem;
-    min-height: 4.125rem;
+    width: 3.25rem;
+    min-width: 3.25rem;
+    height: 3.25rem;
+    min-height: 3.25rem;
     justify-content: center;
     padding: 0;
     border-radius: 9999px;
@@ -804,45 +804,45 @@ textarea,
   }
 
   .market-sort-label svg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .market-search input {
-    min-height: 4.125rem;
-    border-radius: 9999px;
-    background: #151822;
-    border-color: #252a39;
-    font-size: 1.25rem;
-    padding-inline-start: 3.5rem;
-  }
-
-  .market-search > div > div > span:first-child {
-    inset-inline-start: 1.25rem;
-  }
-
-  .market-search > div > div > span:first-child svg {
     width: 1.25rem;
     height: 1.25rem;
   }
 
+  .market-search input {
+    min-height: 3.25rem;
+    border-radius: 9999px;
+    background: #151822;
+    border-color: #252a39;
+    font-size: 1rem;
+    padding-inline-start: 2.75rem;
+  }
+
+  .market-search > div > div > span:first-child {
+    inset-inline-start: 1rem;
+  }
+
+  .market-search > div > div > span:first-child svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
   .market-filter-tabs {
-    gap: 0.625rem;
+    gap: 0.5rem;
     padding: 0;
   }
 
   .market-filter-tabs > button {
     width: auto;
     min-width: max-content;
-    height: 3.5rem;
-    min-height: 3.5rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
     flex: 0 0 auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
     border: 1px solid #252a39;
     border-radius: 9999px;
     background: transparent;
     color: #8992a9;
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
