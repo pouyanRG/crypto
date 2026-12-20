@@ -6,7 +6,7 @@ function SearchIcon() {
   return <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75" /><path d="m13 13 4 4" /></svg>;
 }
 
-export default function SearchBar({ value, onChange, placeholder = "Search coins..." }) {
+export default function SearchBar({ value, onChange, placeholder = "Search coins" }) {
   return (
     <div className="market-search min-w-0 flex-1">
       <Input

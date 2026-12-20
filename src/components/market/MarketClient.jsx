@@ -50,7 +50,9 @@ const compactUsdFormatter = new Intl.NumberFormat("en-US", {
 function SortDirectionIcon({ direction }) {
   return (
     <svg viewBox="0 0 20 20" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {direction === "asc" ? <path d="M10 16V4m-4 4 4-4 4 4" /> : <path d="M10 4v12m-4-4 4 4 4-4" />}
+      {direction === "asc"
+        ? <><path d="M6 16V4m0 0L3 7m3-3 3 3" /><path d="M14 4v12m0 0 3-3m-3 3-3-3" /></>
+        : <><path d="M6 4v12m0 0 3-3m-3 3-3-3" /><path d="M14 16V4m0 0-3 3m3-3 3 3" /></>}
     </svg>
   );
 }
