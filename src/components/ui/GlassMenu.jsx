@@ -8,22 +8,20 @@ const ROW = 48;
 const PADDING = 16;
 
 // Keep the expanded surface inside the safe area, even when its trigger is closer to an edge.
-function placement(anchor, probe, count, menuWidth = WIDTH) {
+function placement(anchor, probe, count) {
   const rect = anchor.getBoundingClientRect();
   const safe = getComputedStyle(probe);
   const inset = (side) => 16 + (parseFloat(safe.getPropertyValue(`padding-${side}`)) || 0);
   const left = inset("left"), right = inset("right"), top = inset("top"), bottom = inset("bottom");
-  const width = Math.min(menuWidth, Math.max(SIZE, window.innerWidth - left - right));
+  const width = Math.min(WIDTH, Math.max(SIZE, window.innerWidth - left - right));
   const height = Math.min(PADDING + count * ROW, Math.max(SIZE, window.innerHeight - top - bottom));
   const rtl = getComputedStyle(anchor).direction === "rtl";
-  const growRight = rect.left + rect.width / 2 < window.innerWidth / 2 || (rect.left + rect.width / 2 === window.innerWidth / 2 && rtl);
+  const growRight = rect.left + SIZE / 2 < window.innerWidth / 2 || (rect.left + SIZE / 2 === window.innerWidth / 2 && rtl);
   const growDown = rect.top + height <= window.innerHeight - bottom || rect.top < window.innerHeight - rect.bottom;
   const clamp = (value, min, max) => Math.max(min, Math.min(value, Math.max(min, max)));
   return {
     closedLeft: rect.left,
     closedTop: rect.top,
-    closedWidth: rect.width || SIZE,
-    closedHeight: rect.height || SIZE,
     openLeft: clamp(growRight ? rect.left : rect.right - width, left, window.innerWidth - right - width),
     openTop: clamp(growDown ? rect.top : rect.bottom - height, top, window.innerHeight - bottom - height),
     width, height, growRight, growDown, rtl,
@@ -31,7 +29,7 @@ function placement(anchor, probe, count, menuWidth = WIDTH) {
 }
 
 /** Shared morphing menu. Children are the existing menuitem links/buttons. */
-export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false, triggerLabel = "More options", triggerContent, triggerClassName = "", menuWidth = WIDTH }) {
+export default function GlassMenu({ children, menuLabel, className = "", anchorClassName = "", caption, active = false }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef(null);
@@ -45,8 +43,8 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
   const count = Children.count(children);
 
   const updatePosition = useCallback(() => {
-    if (anchorRef.current && probeRef.current) setPosition(placement(anchorRef.current, probeRef.current, count, menuWidth));
-  }, [count, menuWidth]);
+    if (anchorRef.current && probeRef.current) setPosition(placement(anchorRef.current, probeRef.current, count));
+  }, [count]);
 
   useLayoutEffect(() => {
     updatePosition();
@@ -130,15 +128,15 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
           style={{
             left: open && position ? position.openLeft - position.closedLeft : 0,
             top: open && position ? position.openTop - position.closedTop : 0,
-            width: open && position ? position.width : position?.closedWidth ?? SIZE,
-            height: open && position ? position.height : position?.closedHeight ?? SIZE,
+            width: open && position ? position.width : SIZE,
+            height: open && position ? position.height : SIZE,
           }}
         >
           <button
             ref={triggerRef}
             type="button"
-            className={`trigger ${triggerClassName}`}
-            aria-label={triggerLabel}
+            className="trigger"
+            aria-label="More options"
             aria-haspopup="menu"
             aria-expanded={open}
             aria-controls={id}
@@ -151,11 +149,9 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
               }
             }}
           >
-            {triggerContent ?? (
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="12" cy="6" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="12" cy="18" r="2.2" />
-              </svg>
-            )}
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="6" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="12" cy="18" r="2.2" />
+            </svg>
           </button>
           <div
             ref={menuRef}
