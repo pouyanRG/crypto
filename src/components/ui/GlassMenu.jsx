@@ -150,16 +150,17 @@ export default function GlassMenu({ children, menuLabel, className = "", anchorC
           data-mode={mode}
           data-positioned={position ? "true" : "false"}
           data-state={open ? "open" : "closed"}
+          data-closing={closing || undefined}
           data-direction={position?.growDown === false ? "up" : "down"}
           data-side={position?.growRight === false ? "right" : "left"}
           role={mode === "dialog" && open ? "dialog" : undefined}
           aria-label={mode === "dialog" && open ? menuLabel : undefined}
           style={{
             left: mode === "dialog"
-              ? (open && position ? position.openLeft : position?.closedLeft ?? 0)
+              ? (open && position ? position.openLeft : closing && position ? position.closedLeft : 0)
               : (open && position ? position.openLeft - position.closedLeft : 0),
             top: mode === "dialog"
-              ? (open && position ? position.openTop : position?.closedTop ?? 0)
+              ? (open && position ? position.openTop : closing && position ? position.closedTop : 0)
               : (open && position ? position.openTop - position.closedTop : 0),
             width: open && position ? position.width : SIZE,
             height: open && position ? position.height : SIZE,

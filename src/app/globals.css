@@ -1274,13 +1274,14 @@ textarea,
   transition: width .5s cubic-bezier(.34,1.35,.5,1), height .5s cubic-bezier(.34,1.35,.5,1), border-radius .5s cubic-bezier(.34,1.35,.5,1), left .5s cubic-bezier(.34,1.35,.5,1), top .5s cubic-bezier(.34,1.35,.5,1);
 }
 .panel.glass-menu-dialog-panel {
-  position: fixed;
+  position: absolute;
   overflow: hidden;
   z-index: 100;
 }
-/* Dialog panels use viewport coordinates computed after layout. Keep the SSR
-   placeholder off-screen until those coordinates are ready, preventing a
-   first-paint flash at viewport origin before the trigger is measured. */
+.panel.glass-menu-dialog-panel[data-state="open"],
+.panel.glass-menu-dialog-panel[data-closing="true"] { position: fixed; }
+/* Closed dialog triggers stay attached to their in-flow anchor. Only the open
+   morph uses viewport coordinates; hide the SSR placeholder until measured. */
 .panel.glass-menu-dialog-panel[data-positioned="false"] { visibility: hidden; }
 /* The closed Filters control matches the adjacent Refresh button; opening
    still uses the shared GlassMenu morph surface. */
