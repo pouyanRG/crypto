@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useExchangeVolumeCharts from "../../lib/hooks/useExchangeVolumeCharts";
 import { filterAndSortExchanges, getCountryOptions } from "../../lib/exchanges";
 import { formatCompact } from "../../lib/formatters";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import ErrorState from "../ui/ErrorState";
-import Select from "../ui/Select";
 import ExchangeTable from "./ExchangeTable";
 import ExchangeCard from "./ExchangeCard";
 import DiscoverStatCard from "./DiscoverStatCard";
@@ -21,27 +20,131 @@ function FilterIcon() {
   return <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4" /></svg>;
 }
 
+function ChevronIcon({ expanded }) {
+  return (
+    <svg viewBox="0 0 20 20" className={`size-4 shrink-0 transition-transform duration-[180ms] motion-reduce:transition-none ${expanded ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m5 7.5 5 5 5-5" />
+    </svg>
+  );
+}
+
+function FilterAccordion({ section, title, value, options, expanded, onToggle, onSelect, headerRef, listClassName = "" }) {
+  const optionRefs = useRef([]);
+  const panelId = `exchange-filter-${section}-options`;
+  const activeLabel = options.find((option) => option.value === value)?.label ?? "";
+  const isNonDefault = value !== options[0]?.value;
+
+  const handleOptionKeyDown = (event, index) => {
+    let nextIndex = null;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % options.length;
+    if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + options.length) % options.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = options.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const next = options[nextIndex];
+    onSelect(next.value);
+    optionRefs.current[nextIndex]?.focus();
+  };
+
+  return (
+    <section className="border-t border-[var(--color-border)]">
+      <button
+        ref={headerRef}
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        onClick={onToggle}
+        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+      >
+        <span className="font-semibold text-[var(--color-text-primary)]">{title}</span>
+        <span className="ms-auto flex min-w-0 items-center gap-2">
+          <span className={`truncate text-[13px] ${isNonDefault ? "font-bold text-[var(--color-accent-text)]" : "font-normal text-[var(--color-text-muted)]"}`}>{activeLabel}</span>
+          <ChevronIcon expanded={expanded} />
+        </span>
+      </button>
+      {expanded && (
+        <div id={panelId} role="radiogroup" aria-label={title} className={`exchange-filter-options pb-2 ${listClassName}`}>
+          {options.map((option, index) => {
+            const selected = option.value === value;
+            return (
+              <button
+                key={option.value}
+                ref={(element) => { optionRefs.current[index] = element; }}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => onSelect(option.value)}
+                onKeyDown={(event) => handleOptionKeyDown(event, index)}
+                className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 text-start text-sm text-[var(--color-text-primary)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] motion-reduce:transition-none ${selected ? "bg-[var(--color-accent-muted)] text-[var(--color-accent-text)]" : "hover:bg-[var(--color-surface-hover)]"}`}
+              >
+                <span>{option.label}</span>
+                {selected && <span aria-hidden="true" className="font-semibold">✓</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+const RATING_OPTIONS = [
+  { value: "all", label: "All" },
+  { value: "high", label: "High (9–10)" },
+  { value: "medium", label: "Medium (6–<9)" },
+  { value: "low", label: "Low (<6)" },
+];
+const SORT_OPTIONS = [
+  { value: "volume", label: "24h volume" },
+  { value: "trust", label: "Trust score" },
+  { value: "name", label: "Name" },
+];
+
 export default function ExchangesPanel({ query }) {
   const [filters, setFilters] = useState({ query: "", country: "", rating: "all", sortBy: "volume" });
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [openSection, setOpenSection] = useState("rating");
   const filterMenuRef = useRef(null);
+  const filterTriggerRef = useRef(null);
+  const sectionHeaderRefs = useRef({});
   const activeFilterCount = Number(Boolean(filters.country)) + Number(filters.rating !== "all") + Number(filters.sortBy !== "volume");
   const pageSize = 20;
 
+  const closeFilters = useCallback(() => {
+    setFiltersOpen(false);
+    filterTriggerRef.current?.focus();
+  }, []);
+
   useEffect(() => {
     if (!filtersOpen) return undefined;
+    sectionHeaderRefs.current[openSection]?.focus();
+
     const handlePointerDown = (event) => {
-      if (!filterMenuRef.current?.contains(event.target)) setFiltersOpen(false);
+      if (!filterMenuRef.current?.contains(event.target)) closeFilters();
     };
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setFiltersOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeFilters();
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [filtersOpen, openSection, closeFilters]);
+
+  useEffect(() => {
+    if (!filtersOpen || typeof window.matchMedia !== "function" || !window.matchMedia("(max-width: 639px)").matches) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
   }, [filtersOpen]);
   const { data = [], isLoading, isError, refetch, isFetching } = query;
@@ -60,6 +163,10 @@ export default function ExchangesPanel({ query }) {
     setFilters((current) => ({ ...current, [key]: value }));
     setPage(1);
   };
+  const countryOptions = useMemo(
+    () => [{ value: "", label: "All countries" }, ...countries.map((country) => ({ value: country, label: country }))],
+    [countries],
+  );
 
   if (isError) {
     return (
@@ -95,12 +202,14 @@ export default function ExchangesPanel({ query }) {
         </div>
         <div ref={filterMenuRef} className="relative shrink-0">
           <Button
+            ref={filterTriggerRef}
             variant="outline"
             size="md"
             aria-label="Filters"
             aria-expanded={filtersOpen}
+            aria-haspopup="dialog"
             aria-controls="exchange-filters"
-            onClick={() => setFiltersOpen((open) => !open)}
+            onClick={() => (filtersOpen ? closeFilters() : setFiltersOpen(true))}
           >
             <FilterIcon />
             <span className="hidden sm:inline">Filter</span>
@@ -112,33 +221,59 @@ export default function ExchangesPanel({ query }) {
                 type="button"
                 aria-label="Close filters"
                 className="fixed inset-0 z-40 bg-black/45 sm:hidden"
-                onClick={() => setFiltersOpen(false)}
+                onClick={closeFilters}
               />
-              <div id="exchange-filters" className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 grid max-h-[min(75dvh,34rem)] gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:inset-x-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:gap-4 sm:overflow-visible sm:p-5">
-              <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
-                <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
-                <Button variant="ghost" size="sm" onClick={() => {
-                  setFilters((current) => ({ ...current, country: "", rating: "all", sortBy: "volume" }));
-                  setPage(1);
-                }}>
-                  Reset
-                </Button>
-              </div>
-              <Select id="exchange-country" label="Country" value={filters.country} onChange={(event) => updateFilter("country", event.target.value)}>
-                <option value="">All countries</option>
-                {countries.map((country) => <option key={country} value={country}>{country}</option>)}
-              </Select>
-              <Select id="exchange-rating" label="Rating" value={filters.rating} onChange={(event) => updateFilter("rating", event.target.value)}>
-                <option value="all">All ratings</option>
-                <option value="high">High (9-10)</option>
-                <option value="medium">Medium (6-8)</option>
-                <option value="low">Low (0-5)</option>
-              </Select>
-              <Select id="exchange-sort" label="Sort by" value={filters.sortBy} onChange={(event) => updateFilter("sortBy", event.target.value)}>
-                <option value="volume">24h volume</option>
-                <option value="trust">Trust score</option>
-                <option value="name">Name</option>
-              </Select>
+              <div
+                id="exchange-filters"
+                role="dialog"
+                aria-label="Filters"
+                className="fixed start-3 end-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 max-h-[min(75dvh,34rem)] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:absolute sm:start-auto sm:bottom-auto sm:end-0 sm:top-full sm:mt-2 sm:max-h-[min(75vh,34rem)] sm:w-[21rem] sm:overflow-visible sm:p-5"
+              >
+                <div className="flex min-h-11 items-center justify-between gap-3">
+                  <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11 px-2 text-[var(--color-accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                    onClick={() => {
+                      setFilters((current) => ({ ...current, country: "", rating: "all", sortBy: "volume" }));
+                      setPage(1);
+                    }}
+                  >
+                    Reset
+                  </Button>
+                </div>
+                <FilterAccordion
+                  section="country"
+                  title="Country"
+                  value={filters.country}
+                  options={countryOptions}
+                  expanded={openSection === "country"}
+                  headerRef={(element) => { sectionHeaderRefs.current.country = element; }}
+                  onToggle={() => setOpenSection((current) => current === "country" ? "" : "country")}
+                  onSelect={(value) => updateFilter("country", value)}
+                  listClassName="max-h-[190px] overflow-y-auto"
+                />
+                <FilterAccordion
+                  section="rating"
+                  title="Rating"
+                  value={filters.rating}
+                  options={RATING_OPTIONS}
+                  expanded={openSection === "rating"}
+                  headerRef={(element) => { sectionHeaderRefs.current.rating = element; }}
+                  onToggle={() => setOpenSection((current) => current === "rating" ? "" : "rating")}
+                  onSelect={(value) => updateFilter("rating", value)}
+                />
+                <FilterAccordion
+                  section="sort"
+                  title="Sort by"
+                  value={filters.sortBy}
+                  options={SORT_OPTIONS}
+                  expanded={openSection === "sort"}
+                  headerRef={(element) => { sectionHeaderRefs.current.sort = element; }}
+                  onToggle={() => setOpenSection((current) => current === "sort" ? "" : "sort")}
+                  onSelect={(value) => updateFilter("sortBy", value)}
+                />
               </div>
             </>
           )}

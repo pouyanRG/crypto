@@ -87,22 +87,22 @@ export default function MarketHero({
             <h1 id="market-overview-title" className="sr-only">Market Overview</h1>
           </div>
 
-          <div className="dashboard-meta-row">
-            <span
-              className="market-status-chip"
-              data-state={statusMeta.state}
-              role="status"
-              aria-label={`Market data status: ${statusMeta.label}`}
-            >
-              <span className="market-status-dot" aria-hidden="true" />
-              {statusMeta.label}
-            </span>
-          </div>
         </div>
 
         <div className="market-summary-body">
           <div className="market-summary-head">
-            <p className="market-summary-label">Total market cap</p>
+            <div className="market-summary-eyebrow">
+              <p className="market-summary-label">Total market cap</p>
+              <span
+                className="market-status-chip"
+                data-state={statusMeta.state}
+                role="status"
+                aria-label={`Market data status: ${statusMeta.label}`}
+              >
+                <span className="market-status-dot" aria-hidden="true" />
+                {statusMeta.label}
+              </span>
+            </div>
             <p className="market-summary-value font-display" aria-busy={loading || undefined}>
               <span aria-hidden={loading ? true : undefined}>{loading ? "—" : formatMarketCap(marketCap)}</span>
               <span className="sr-only">
