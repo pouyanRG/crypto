@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ExchangesPanel from "./ExchangesPanel";
+import SearchBar from "../market/SearchBar";
 
 vi.mock("../../lib/hooks/useExchangeVolumeCharts", () => ({
   default: () => ({ byId: {} }),
@@ -17,6 +18,20 @@ function renderExchangesPanel() {
 afterEach(() => {
   cleanup();
   document.body.style.overflow = "";
+});
+
+describe("search icons", () => {
+  it("renders the magnifying-glass icon in both search boxes at the physical left", () => {
+    const { container, rerender } = renderExchangesPanel();
+    const exchangeSearch = container.querySelector("#exchange-search");
+    expect(exchangeSearch?.className).toContain("pl-10");
+    expect(exchangeSearch?.parentElement?.querySelector("span.left-3 svg")).toBeInTheDocument();
+
+    rerender(<SearchBar value="" onChange={vi.fn()} />);
+    const marketSearch = container.querySelector("#market-search");
+    expect(marketSearch?.className).toContain("pl-10");
+    expect(marketSearch?.parentElement?.querySelector("span.left-3 svg")).toBeInTheDocument();
+  });
 });
 
 describe("ExchangesPanel filters", () => {
