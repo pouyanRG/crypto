@@ -180,12 +180,6 @@ export default function ExchangesPanel({ query }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <DiscoverStatCard icon="bank" value={isError ? "—" : formatCompact(data.length)} label="Exchanges tracked" loading={isLoading} />
-        <DiscoverStatCard icon="barChart" value={isError || !data.length ? "—" : `${formatCompact(combinedVolume)} BTC`} label="24h trading volume" loading={isLoading} />
-        <DiscoverStatCard icon="shieldCheck" value={averageTrustScore == null ? "—" : `${averageTrustScore.toFixed(1)}/10`} label="Average trust score" loading={isLoading} />
-      </div>
-
       <div className="flex items-center gap-2">
         <div className="market-search min-w-0 flex-1" dir="ltr">
           <Input
@@ -285,6 +279,13 @@ export default function ExchangesPanel({ query }) {
         <Button variant="ghost" size="icon" className="size-12 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-glass-strong)] text-[var(--color-text-primary)] shadow-[var(--shadow-float)] backdrop-blur-xl hover:bg-[var(--color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]" aria-label="Refresh exchanges" onClick={() => refetch()} loading={isFetching}>
           <NavIcon name="refresh" className="size-5" />
         </Button>
+      </div>
+
+
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <DiscoverStatCard icon="bank" value={isError ? "—" : formatCompact(data.length)} label="Exchanges tracked" loading={isLoading} />
+        <DiscoverStatCard icon="barChart" value={isError || !data.length ? "—" : `${formatCompact(combinedVolume)} BTC`} label="24h trading volume" loading={isLoading} />
+        <DiscoverStatCard icon="shieldCheck" value={averageTrustScore == null ? "—" : `${averageTrustScore.toFixed(1)}/10`} label="Average trust score" loading={isLoading} />
       </div>
 
       <div className="flex flex-col gap-1 text-xs text-[var(--color-text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:text-sm">
