@@ -58,7 +58,7 @@ describe("MarketHero", () => {
     expect(topbar?.children[1]).toBe(metaRow);
     expect(metaRow).toContainElement(screen.getByRole("status", { name: "Market data status: Live market" }));
     expect(titleRow).toContainElement(screen.getByRole("heading", { level: 1, name: "Market Overview" }));
-    expect(titleRow).toContainElement(screen.getByRole("button", { name: "More options" }));
+    expect(screen.getByRole("button", { name: "More options" }).closest(".dashboard-floating-controls")).toBeInTheDocument();
   });
 
   it("drops the portfolio eyebrow copy from the hero", () => {
@@ -72,8 +72,8 @@ describe("MarketHero", () => {
       <MarketHero marketCap={1_700_000_000_000} marketCapChange={1.82} coins={coins} status="live" />,
     );
 
-    const leftSlot = container.querySelector(".dashboard-title-side");
     const account = screen.getByRole("link", { name: "Sign in" });
+    const leftSlot = account.closest(".dashboard-title-side");
     expect(leftSlot).toContainElement(account);
     expect(account).toHaveAttribute("href", "/login");
     expect(account).toHaveClass("dashboard-account-action");

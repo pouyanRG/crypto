@@ -1033,26 +1033,38 @@ textarea,
     margin-right: calc(6px + env(safe-area-inset-right, 0px) - max(20px, env(safe-area-inset-right, 0px)));
   }
 
-  /* Keep the paired dashboard controls pinned to the viewport while the page scrolls. */
-  .market-summary .dashboard-title-side {
+  /* Rendered into document.body to escape every page stacking context. */
+  .dashboard-floating-controls {
     position: fixed;
-    z-index: 50;
-    top: calc(env(safe-area-inset-top, 0px) + 6px);
-    left: max(6px, env(safe-area-inset-left, 0px));
-    margin-block-start: 0;
+    z-index: 2147483647;
+    inset: 0;
+    pointer-events: none;
   }
 
-  .market-summary .dashboard-topbar-actions {
-    position: fixed;
-    z-index: 50;
+  .dashboard-floating-controls .dashboard-title-side,
+  .dashboard-floating-controls .dashboard-topbar-actions {
+    position: absolute;
     top: calc(env(safe-area-inset-top, 0px) + 6px);
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .dashboard-floating-controls .dashboard-title-side {
+    left: max(6px, env(safe-area-inset-left, 0px));
+  }
+
+  .dashboard-floating-controls .dashboard-topbar-actions {
     right: max(6px, env(safe-area-inset-right, 0px));
   }
 
-  .market-summary .dashboard-glass-menu-anchor {
+  .dashboard-floating-controls .dashboard-glass-menu-anchor {
     inset-block-start: 0;
     inset-inline-end: 0;
   }
+}
+
+@media (min-width: 768px) {
+  .dashboard-floating-controls { display: none; }
 }
 
 .dashboard-meta-row {
