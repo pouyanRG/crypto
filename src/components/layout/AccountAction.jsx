@@ -58,7 +58,7 @@ export default function AccountAction() {
       className="dashboard-account-action"
       data-state={signedIn ? "signed-in" : "signed-out"}
     >
-      {signedIn ? <ProfileIcon /> : <SignInIcon />}
+      {signedIn ? <ProfileIcon /> : <><SignInIcon /><span className="dashboard-account-action-label">Sign in</span></>}
     </Link>
   );
 }

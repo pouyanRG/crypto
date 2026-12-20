@@ -1180,6 +1180,35 @@ textarea,
   color: #fff;
 }
 
+.dashboard-account-action[data-state="signed-out"] {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0 1.35rem;
+  border: 1px solid rgba(112, 191, 255, .62);
+  border-radius: 9999px;
+  background: linear-gradient(110deg, rgba(7, 102, 158, .48), rgba(30, 67, 142, .62));
+  box-shadow: 0 0 12px rgba(34, 157, 255, .28), inset 0 0 18px rgba(65, 162, 255, .12);
+  backdrop-filter: blur(14px);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.dashboard-account-action[data-state="signed-out"]:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(110deg, rgba(7, 121, 181, .62), rgba(39, 80, 160, .72));
+  box-shadow: 0 0 18px rgba(34, 157, 255, .38), inset 0 0 18px rgba(65, 162, 255, .16);
+}
+.dashboard-account-action-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.dashboard-account-action[data-state="signed-out"] svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
 .dashboard-account-action svg {
   filter: drop-shadow(0 0 1.5px rgba(255,255,255,.55));
 }
@@ -1329,6 +1358,12 @@ textarea,
 [data-theme="light"] .glass-menu-panel .trigger,
 [data-theme="light"] .glass-menu-items [role="menuitem"] {
   color: #1b1922;
+}
+[data-theme="light"] .dashboard-account-action[data-state="signed-out"] {
+  color: #fff;
+  border-color: rgba(112, 191, 255, .62);
+  background: linear-gradient(110deg, rgba(7, 102, 158, .92), rgba(30, 67, 142, .96));
+  box-shadow: 0 0 12px rgba(34, 157, 255, .28), inset 0 0 18px rgba(65, 162, 255, .12);
 }
 [data-theme="light"] .dashboard-account-action svg,
 [data-theme="light"] .glass-menu-panel[data-state="closed"] .trigger svg { filter: none; }
