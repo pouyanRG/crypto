@@ -25,18 +25,18 @@ function ProfileIcon() {
 function SignInIcon() {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 48 48"
       aria-hidden="true"
       className="size-6"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2.8"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <circle cx="8" cy="6" r="3.5" />
-      <path d="M2.5 19.5c.7-3.7 2.9-5.5 6.7-5.5h3.2M2.5 19.5h10.2" />
-      <path d="M10.5 11.5h10m-3.5-3.5 3.5 3.5-3.5 3.5" />
+      <circle cx="15" cy="11" r="6" />
+      <path d="M3 40c1.5-7 5.5-10 13-10h6M3 40h20" />
+      <path d="M19 23h22m-8-8 8 8-8 8" />
     </svg>
   );
 }
