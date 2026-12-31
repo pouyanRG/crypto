@@ -6,6 +6,23 @@ export const metadata = {
     "Access your Crypto workspace and stay ahead of the market with digital asset intelligence.",
 };
 
-export default function LoginPage() {
-  return <LoginScreen />;
+const authErrorMessages = {
+  confirmation:
+    "We could not confirm your email link. Request a new confirmation email or sign in if you already confirmed.",
+  auth: "We could not complete authentication. Please try again.",
+};
+
+export default async function LoginPage({ searchParams }) {
+  const params = await searchParams;
+  const errorCode = typeof params.error === "string" ? params.error : null;
+  const initialError = errorCode
+    ? authErrorMessages[errorCode] || authErrorMessages.auth
+    : null;
+
+  return (
+    <LoginScreen
+      initialError={initialError}
+      next={typeof params.next === "string" ? params.next : "/"}
+    />
+  );
 }
