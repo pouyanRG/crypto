@@ -48,19 +48,48 @@ function SignInIcon() {
  * the sign-in screen (signed out) — never a menu.
  */
 export default function AccountAction() {
-  const { user } = useAuthUser();
+  const { user, loading, error } = useAuthUser();
+
+  if (loading) {
+    return (
+      <span
+        className="dashboard-account-action"
+        data-state="loading"
+        role="status"
+        aria-label="Checking sign-in status"
+        title="Checking sign-in status"
+      >
+        <ProfileIcon />
+        <span className="sr-only">Checking sign-in status</span>
+      </span>
+    );
+  }
+
   const signedIn = Boolean(user);
   const target = signedIn ? ACCOUNT_LINK.signedIn : ACCOUNT_LINK.signedOut;
+  const statusLabel = signedIn
+    ? "Signed in — open your profile"
+    : error || target.label;
 
   return (
     <Link
       href={target.href}
       aria-label={target.label}
-      title={target.label}
+      title={statusLabel}
       className="dashboard-account-action"
       data-state={signedIn ? "signed-in" : "signed-out"}
     >
-      {signedIn ? <ProfileIcon /> : <><SignInIcon /><span className="dashboard-account-action-label">Sign in</span></>}
+      {signedIn ? (
+        <>
+          <ProfileIcon />
+          <span className="sr-only">Signed in</span>
+        </>
+      ) : (
+        <>
+          <SignInIcon />
+          <span className="dashboard-account-action-label">Sign in</span>
+        </>
+      )}
     </Link>
   );
 }

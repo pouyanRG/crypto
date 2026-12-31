@@ -2,6 +2,9 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { getSafeRedirectPath } from "../../lib/authRedirect";
+import { useAuth } from "./AuthContext";
 import "./login-screen.css";
 
 function GoogleGlyph() {
@@ -98,13 +101,146 @@ function VisibilityIcon({ visible }) {
   );
 }
 
-export default function LoginScreen() {
+/** @param {{ initialError?: string | null, next?: string }} props */
+export default function LoginScreen({ initialError = null, next = "/" }) {
+  const router = useRouter();
+  const { supabase, loading: authLoading, error: authError } = useAuth();
   const emailId = useId();
   const passwordId = useId();
   const [mode, setMode] = useState("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(initialError);
+  const [notice, setNotice] = useState(null);
 
   const isSignIn = mode === "signin";
+  const destination = getSafeRedirectPath(next);
+  const busy = submitting || authLoading;
+  const displayedError = error || authError;
+
+  const getCallbackUrl = () => {
+    const url = new URL("/auth/callback", window.location.origin);
+    url.searchParams.set("next", destination);
+    return url.toString();
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (busy) return;
+
+    setError(null);
+    setNotice(null);
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail || !password) {
+      setError("Enter your email address and password.");
+      return;
+    }
+    if (!isSignIn && password.length < 8) {
+      setError("Your password must be at least 8 characters long.");
+      return;
+    }
+    if (!supabase) {
+      setError(
+        authError ||
+          "Authentication is not configured. Add the Supabase environment variables and try again.",
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      if (isSignIn) {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
+
+        if (signInError) {
+          setError(signInError.message);
+          return;
+        }
+
+        router.push(destination);
+        router.refresh();
+      } else {
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: normalizedEmail,
+          password,
+          options: { emailRedirectTo: getCallbackUrl() },
+        });
+
+        if (signUpError) {
+          setError(signUpError.message);
+          return;
+        }
+
+        if (data.session) {
+          // Some projects have email confirmation disabled. In that case the
+          // sign-up response already contains a session.
+          router.push(destination);
+          router.refresh();
+        } else {
+          setNotice(
+            "Check your email to confirm your account, then sign in with your new password.",
+          );
+        }
+      }
+    } catch (caughtError) {
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    if (busy) return;
+    setError(null);
+    setNotice(null);
+
+    if (!supabase) {
+      setError(
+        authError ||
+          "Authentication is not configured. Add the Supabase environment variables and try again.",
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: getCallbackUrl(), skipBrowserRedirect: true },
+      });
+
+      if (oauthError) {
+        setError(oauthError.message);
+      } else if (data.url) {
+        window.location.assign(data.url);
+      }
+    } catch (caughtError) {
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Unable to start Google sign-in. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const switchMode = () => {
+    setMode(isSignIn ? "signup" : "signin");
+    setPassword("");
+    setError(null);
+    setNotice(null);
+  };
 
   return (
     <div className="auth-page">
@@ -117,7 +253,12 @@ export default function LoginScreen() {
             Access your workspace and stay ahead of the market.
           </p>
 
-          <button type="button" className="auth-google">
+          <button
+            type="button"
+            className="auth-google"
+            onClick={handleGoogleSignIn}
+            disabled={busy}
+          >
             <GoogleGlyph />
             Continue with Google
           </button>
@@ -128,8 +269,9 @@ export default function LoginScreen() {
 
           <form
             className="auth-form"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={handleSubmit}
             noValidate
+            aria-busy={submitting}
           >
             <div className="auth-field">
               <label className="auth-label" htmlFor={emailId}>
@@ -145,6 +287,9 @@ export default function LoginScreen() {
                   name="email"
                   autoComplete="email"
                   placeholder="you@example.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
                 />
               </div>
             </div>
@@ -163,6 +308,9 @@ export default function LoginScreen() {
                   name="password"
                   autoComplete={isSignIn ? "current-password" : "new-password"}
                   placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
                 />
                 <button
                   type="button"
@@ -184,8 +332,25 @@ export default function LoginScreen() {
               )}
             </div>
 
-            <button type="submit" className="auth-submit">
-              {isSignIn ? "Sign in" : "Create account"}
+            {displayedError && (
+              <p className="auth-message auth-message-error" role="alert">
+                {displayedError}
+              </p>
+            )}
+            {notice && (
+              <p className="auth-message auth-message-success" role="status">
+                {notice}
+              </p>
+            )}
+
+            <button type="submit" className="auth-submit" disabled={busy}>
+              {submitting
+                ? isSignIn
+                  ? "Signing in…"
+                  : "Creating account…"
+                : isSignIn
+                  ? "Sign in"
+                  : "Create account"}
             </button>
           </form>
 
@@ -194,7 +359,8 @@ export default function LoginScreen() {
             <button
               type="button"
               className="auth-mode-link"
-              onClick={() => setMode(isSignIn ? "signup" : "signin")}
+              onClick={switchMode}
+              disabled={busy}
             >
               {isSignIn ? "Create an account" : "Sign in"}
             </button>

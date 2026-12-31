@@ -475,3 +475,26 @@
 .auth-control input:focus-visible {
   outline: none;
 }
+
+/* ---------- auth feedback ---------- */
+
+.auth-message {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-message-error {
+  color: var(--auth-title);
+}
+
+.auth-message-success {
+  color: var(--auth-link);
+}
+
+.auth-submit:disabled,
+.auth-google:disabled,
+.auth-mode-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

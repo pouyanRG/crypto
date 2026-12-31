@@ -10,6 +10,31 @@ under **Project Settings →  Environment Variables** for Preview and Production
 Do not prefix this variable with `NEXT_PUBLIC_`, commit `.env.local`, or paste the
 key into client-side code.
 
+### Supabase Auth
+
+Copy `.env.example` to `.env.local` and set:
+
+- `NEXT_PUBLIC_SUPABASE_URL` to your Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to your publishable key. The legacy
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` name is also supported.
+
+Never put a service-role key in a `NEXT_PUBLIC_` variable or commit it. In
+Supabase, enable the Email provider and email confirmation. Add this redirect
+URL to the project's allowed redirect URLs, replacing the origin with the
+environment you are using:
+
+```text
+https://your-domain.example/auth/callback
+```
+
+The app uses `@supabase/ssr` cookie sessions, refreshes them in `src/proxy.ts`,
+and protects `/profile` and `/watchlist` on the server. The callback route also
+handles the PKCE `code` flow and email `token_hash` confirmation.
+
+For Vercel, add the same public variables under **Project Settings → Environment
+Variables** for Preview and Production (or Development). Do not store the
+service-role key there unless a separate server-only integration requires it.
+
 ## Getting Started
 
 First, run the development server:
